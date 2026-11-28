@@ -120,7 +120,7 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
 
 <div class="header">
   <h1>Tổng Hợp Dữ Liệu Các Phòng Ban — TCR Holdings</h1>
-  <p>Kỳ báo cáo: T8 — T11/2026 &nbsp;|&nbsp; Ngày lập: 28/11/2026 &nbsp;|&nbsp; Nguồn: 71 Google Sheets, 8 phòng ban &nbsp;|&nbsp; Master Data v2.0</p>
+  <p>Kỳ báo cáo: T8 — T11/2026 &nbsp;|&nbsp; Ngày lập: 28/11/2026 &nbsp;|&nbsp; Nguồn: 71 Google Sheets, 8 phòng ban &nbsp;|&nbsp; Master Data v2.1</p>
 </div>
 
 <!-- KPI Summary -->
@@ -151,9 +151,9 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
     <div class="sub"><span class="tag tag-green">+27%</span> từ T1 (115 NV)</div>
   </div>
   <div class="kpi">
-    <div class="label">Ecom Seller Accounts</div>
-    <div class="value">29</div>
-    <div class="sub">TikTok · Shopee · Lazada</div>
+    <div class="label">Công nợ phải thu T11</div>
+    <div class="value">48,1 <span style="font-size:0.9rem">tỷ</span></div>
+    <div class="sub"><span class="tag tag-green">-28,7%</span> so T10 (67,4 tỷ)</div>
   </div>
 </div>
 
@@ -162,10 +162,10 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   <strong>Cảnh báo từ CFO:</strong> Nợ gốc Q1/2027 ~67,8 tỷ (T1: 50,65 tỷ chưa có KH đáo hạn). Cash runway chỉ 1-3 tuần. DSCR &lt; 1x. Cần hồ sơ đáo hạn trước 20/12.
 </div>
 <div class="alert alert-amber">
-  <strong>3 cảnh báo tự động:</strong> (1) Marvis TikTok Ads vượt dự toán +11,4% (319M/286M). (2) Ecom T10 vượt Plan +14,4% (25,6 tỷ / 22,3 tỷ). (3) Dr. Althea sụt giảm -55,7% (6,5→2,9 tỷ T8→T10).
+  <strong>4 cảnh báo tự động:</strong> (1) Marvis TikTok Ads vượt dự toán +11,4% (319M/286M). (2) Ecom T10 vượt Plan +14,4% (25,6 tỷ / 22,3 tỷ). (3) Dr. Althea sụt giảm -55,7% (6,5→2,9 tỷ T8→T10). (4) AR tập trung: Hasaki 9,38 tỷ (20% tổng), Top 3 = 38%.
 </div>
 <div class="alert alert-blue">
-  <strong>Master Data:</strong> 71 spreadsheets theo dõi, 44 đọc được, 26 bị khoá, 5 file Office. Cảnh báo tự động khi DT thay đổi >5%, Ads vượt >10%, Lương >3%.
+  <strong>Master Data:</strong> 71 spreadsheets theo dõi, 45 đọc được, 25 bị khoá, 5 file Office. Cảnh báo tự động khi DT thay đổi >5%, Ads vượt >10%, Lương >3%.
 </div>
 
 <!-- 1. Revenue by Channel -->
@@ -396,9 +396,60 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   </div>
 </div>
 
-<!-- 8. MT -->
+<!-- 8. Accounts Receivable -->
 <div class="section">
-  <div class="section-header"><div class="section-num">8</div><h2>Modern Trade (MT)</h2></div>
+  <div class="section-header"><div class="section-num">8</div><h2>Công Nợ Phải Thu Khách Hàng (TK 131)</h2></div>
+  <div class="alert alert-amber">
+    <strong>Rủi ro tập trung:</strong> Hasaki chiếm 9,38 tỷ (20% tổng AR). Top 3 KH chiếm 38% tổng công nợ. DSO trung bình ~30 ngày.
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Kỳ</th><th class="text-right">TCR+Saka+Aura</th><th class="text-right">Holdings</th><th class="text-right">Tổng AR</th><th class="text-right">AR/DT</th><th>Xu hướng</th></tr></thead>
+      <tbody>
+        <tr><td>T8/2026</td><td class="text-right">52,85 tỷ</td><td class="text-right">5,39 tỷ</td><td class="text-right bold">58,24 tỷ</td><td class="text-right">1,01x</td><td class="text-muted">Baseline</td></tr>
+        <tr><td>T9/2026</td><td class="text-right">54,97 tỷ</td><td class="text-right">6,94 tỷ</td><td class="text-right bold">61,91 tỷ</td><td class="text-right">1,00x</td><td><span class="tag tag-amber">+6,3%</span></td></tr>
+        <tr><td>T10/2026</td><td class="text-right">61,38 tỷ</td><td class="text-right">6,00 tỷ</td><td class="text-right bold text-red">67,38 tỷ</td><td class="text-right">0,99x</td><td><span class="tag tag-red">Peak</span></td></tr>
+        <tr><td>T11* (27/11)</td><td class="text-right">41,59 tỷ</td><td class="text-right">6,33 tỷ</td><td class="text-right bold text-green">48,05 tỷ</td><td class="text-right">—</td><td><span class="tag tag-green">-28,7%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="two-col">
+    <div>
+      <h3>Top 10 KH theo dư nợ cuối T11</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Khách hàng</th><th>Kênh</th><th class="text-right">Dư nợ</th></tr></thead>
+          <tbody>
+            <tr><td class="bold">Hasaki Vietnam</td><td><span class="tag tag-blue">MT</span></td><td class="text-right text-red">9,38 tỷ</td></tr>
+            <tr><td class="bold">BB Perfume</td><td><span class="tag tag-amber">Sỉ</span></td><td class="text-right">4,43 tỷ</td></tr>
+            <tr><td>Beauty Mall (Holdings)</td><td><span class="tag tag-amber">Sỉ</span></td><td class="text-right">4,39 tỷ</td></tr>
+            <tr><td>Shopee Armaf</td><td><span class="tag tag-green">Ecom</span></td><td class="text-right">2,31 tỷ</td></tr>
+            <tr><td>Shopee Marvis</td><td><span class="tag tag-green">Ecom</span></td><td class="text-right">2,19 tỷ</td></tr>
+            <tr><td>TikTok Marvis</td><td><span class="tag tag-green">Ecom</span></td><td class="text-right">2,00 tỷ</td></tr>
+            <tr><td>AEON Long Biên</td><td><span class="tag tag-blue">MT</span></td><td class="text-right">1,84 tỷ</td></tr>
+            <tr><td>DDHG Global</td><td><span class="tag tag-amber">Sỉ</span></td><td class="text-right">1,33 tỷ</td></tr>
+            <tr><td>Liên Á Châu</td><td><span class="tag tag-blue">MT</span></td><td class="text-right">1,09 tỷ</td></tr>
+            <tr><td>Watsons VN</td><td><span class="tag tag-blue">MT</span></td><td class="text-right">1,05 tỷ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>AR theo kênh bán (T11)</h3>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">MT</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--accent)">~16,8 tỷ</div></div><div class="bar-val">40%</div></div>
+        <div class="bar-row"><div class="bar-label">Sỉ</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:#6366F1">~14,2 tỷ</div></div><div class="bar-val">34%</div></div>
+        <div class="bar-row"><div class="bar-label">Ecom</div><div class="bar-track"><div class="bar-fill" style="width:52%;background:#8B5CF6">~8,7 tỷ</div></div><div class="bar-val">21%</div></div>
+        <div class="bar-row"><div class="bar-label">Holdings</div><div class="bar-track"><div class="bar-fill" style="width:38%;background:#EC4899">6,33 tỷ</div></div><div class="bar-val">13%</div></div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.75rem"><strong>Insight:</strong> T11 thu tiền > bán mới (Có 45,7 tỷ > Nợ 35 tỷ) → AR giảm 19 tỷ so T10. MT có DSO cao nhất (~4 tháng). Ecom DSO thấp nhất nhờ sàn thanh toán nhanh.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 9. MT -->
+<div class="section">
+  <div class="section-header"><div class="section-num">9</div><h2>Modern Trade (MT)</h2></div>
   <div class="alert alert-amber">
     <strong>Hiệu quả thấp:</strong> 47+ khách hàng (Guardian, Hasaki, GO, Lotte, Watsons, Sociolla, Pharmacity, FPT Long Châu...) nhưng DT chỉ chiếm 11% tổng. CFO khuyến nghị đánh giá giữ/cắt/thay đổi trước 15/12.
   </div>
@@ -415,9 +466,9 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   </div>
 </div>
 
-<!-- 9. Wholesale -->
+<!-- 10. Wholesale -->
 <div class="section">
-  <div class="section-header"><div class="section-num">9</div><h2>Kinh Doanh Sỉ</h2></div>
+  <div class="section-header"><div class="section-num">10</div><h2>Kinh Doanh Sỉ</h2></div>
   <div class="alert alert-green">
     <strong>Kênh mạnh nhất:</strong> Chiếm 47% tổng doanh thu, tăng đều 29→32 tỷ/tháng. Đã có Forecast 2027 và data KH phân loại theo brand.
   </div>
@@ -447,9 +498,9 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   </div>
 </div>
 
-<!-- 10. Legal -->
+<!-- 11. Legal -->
 <div class="section">
-  <div class="section-header"><div class="section-num">10</div><h2>Pháp Chế & Mua Hàng</h2></div>
+  <div class="section-header"><div class="section-num">11</div><h2>Pháp Chế & Mua Hàng</h2></div>
   <div class="two-col">
     <div>
       <h3>Pháp chế</h3>
@@ -475,43 +526,43 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   </div>
 </div>
 
-<!-- 11. Files Access -->
+<!-- 12. Files Access -->
 <div class="section">
-  <div class="section-header"><div class="section-num">11</div><h2>Files Chưa Truy Cập Được (26 file khoá + 5 Office)</h2></div>
+  <div class="section-header"><div class="section-num">12</div><h2>Files Chưa Truy Cập Được (25 file khoá + 5 Office)</h2></div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Phòng ban</th><th class="text-right">Khoá</th><th class="text-right">Office</th><th>Files tiêu biểu</th><th>Ưu tiên</th></tr></thead>
       <tbody>
         <tr><td class="bold">Ecom</td><td class="text-right text-red">13</td><td class="text-right">—</td><td>Plan Vagisil/Hetras, Ads Daily, Plan Ads 2026, CSKH, Content MKT</td><td><span class="tag tag-red">Cao</span></td></tr>
         <tr><td class="bold">Mua Hàng</td><td class="text-right text-red">6</td><td class="text-right">—</td><td>Công nợ NCC, Hàng về, Forecast 2027, Khung order</td><td><span class="tag tag-red">Cao</span></td></tr>
-        <tr><td class="bold">TC-KT</td><td class="text-right text-red">4</td><td class="text-right text-amber">2</td><td>BC công nợ, Hợp đồng, Lương AURA/FRA, CASH GPS</td><td><span class="tag tag-red">Cao</span></td></tr>
+        <tr><td class="bold">TC-KT</td><td class="text-right text-red">3</td><td class="text-right text-amber">2</td><td>Hợp đồng, Lương AURA/FRA, CASH GPS</td><td><span class="tag tag-red">Cao</span></td></tr>
         <tr><td class="bold">HCNS</td><td class="text-right text-red">3</td><td class="text-right">—</td><td>BC HCNS T10, Data nhân sự, Data lương</td><td><span class="tag tag-amber">Trung bình</span></td></tr>
         <tr><td class="bold">MT</td><td class="text-right">—</td><td class="text-right text-amber">1</td><td>MT Store List (.xlsx)</td><td><span class="tag tag-blue">Thấp</span></td></tr>
         <tr><td class="bold">Sỉ</td><td class="text-right">—</td><td class="text-right text-amber">2</td><td>Báo cáo tháng (.pptx), Armaf order (.xlsx)</td><td><span class="tag tag-blue">Thấp</span></td></tr>
-        <tr style="background:var(--accent-light)"><td class="bold">Tổng</td><td class="text-right bold text-red">26</td><td class="text-right bold text-amber">5</td><td colspan="2">Cần cấp Viewer cho AI Office account</td></tr>
+        <tr style="background:var(--accent-light)"><td class="bold">Tổng</td><td class="text-right bold text-red">25</td><td class="text-right bold text-amber">5</td><td colspan="2">Cần cấp Viewer cho AI Office account</td></tr>
       </tbody>
     </table>
   </div>
 </div>
 
-<!-- 12. Master Data Coverage -->
+<!-- 13. Master Data Coverage -->
 <div class="section">
-  <div class="section-header"><div class="section-num">12</div><h2>Master Data Coverage</h2></div>
+  <div class="section-header"><div class="section-num">13</div><h2>Master Data Coverage</h2></div>
   <div class="two-col">
     <div>
       <h3>Link Registry</h3>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem">
         <div class="stat-row"><span>Tổng Spreadsheet IDs</span><span class="bold">71</span></div>
-        <div class="stat-row"><span>Đọc được</span><span class="bold text-green">44</span></div>
-        <div class="stat-row"><span>Permission Denied</span><span class="bold text-red">26</span></div>
+        <div class="stat-row"><span>Đọc được</span><span class="bold text-green">45</span></div>
+        <div class="stat-row"><span>Permission Denied</span><span class="bold text-red">25</span></div>
         <div class="stat-row"><span>File Office (.xlsx/.pptx)</span><span class="bold text-amber">5</span></div>
         <div class="stat-row"><span>Link ngoài (DataStudio, Drive)</span><span class="bold text-muted">2</span></div>
         <div class="progress-bar">
           <span style="font-size:0.75rem;color:var(--fg-muted)">Coverage</span>
           <div class="progress-track">
-            <div class="progress-fill" style="width:62%;background:var(--green)"></div>
+            <div class="progress-fill" style="width:63%;background:var(--green)"></div>
           </div>
-          <span style="font-size:0.75rem;font-weight:600">62%</span>
+          <span style="font-size:0.75rem;font-weight:600">63%</span>
         </div>
       </div>
     </div>
@@ -522,7 +573,7 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
         <div class="stat-row"><span>HCNS</span><span><span class="tag tag-green">29 links</span> 3 denied</span></div>
         <div class="stat-row"><span>Sỉ</span><span><span class="tag tag-amber">23 links</span> 15 denied</span></div>
         <div class="stat-row"><span>MKT</span><span><span class="tag tag-green">15 links</span> tất cả OK</span></div>
-        <div class="stat-row"><span>Tài chính</span><span><span class="tag tag-green">13 links</span> 4 denied</span></div>
+        <div class="stat-row"><span>Tài chính</span><span><span class="tag tag-green">13 links</span> 3 denied</span></div>
         <div class="stat-row"><span>Mua Hàng</span><span><span class="tag tag-red">6 links</span> tất cả denied</span></div>
         <div class="stat-row"><span>MT</span><span><span class="tag tag-green">6 links</span> tất cả OK</span></div>
         <div class="stat-row"><span>GT</span><span><span class="tag tag-blue">0 links</span> partial read</span></div>
@@ -533,5 +584,5 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
 </div>
 
 <div class="footer">
-  TCR AI Office &nbsp;|&nbsp; 71 spreadsheets · 8 phòng ban · Master Data v2.0 &nbsp;|&nbsp; 28/11/2026
+  TCR AI Office &nbsp;|&nbsp; 71 spreadsheets · 8 phòng ban · Master Data v2.1 &nbsp;|&nbsp; 28/11/2026
 </div>

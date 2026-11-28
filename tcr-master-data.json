@@ -4,7 +4,7 @@
     "created_at": "2026-11-28T00:00:00+07:00",
     "last_updated": "2026-11-28T14:00:00+07:00",
     "description": "Master Data Cache — TCR Holdings. So sánh thay đổi & tránh đọc lại file nặng.",
-    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất"]
+    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)"]
   },
   "sources": {
     "master_listing": {"spreadsheet_id": "1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk", "status": "read", "sheets_count": 8},
@@ -27,6 +27,7 @@
       "salary_saka": {"id": "1_clDv53qryZIX_jsWXj1rhm6-bXmcZAAV-6M5nXAWVM", "status": "read", "extracted": true},
       "salary_aura": {"id": "134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM", "status": "permission_denied"},
       "salary_fra": {"id": "1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY", "status": "permission_denied"},
+      "bc_cong_no": {"id": "1GKYFnfqhQYNT-DLcXOgNN75isdkBEk9lQE94_Z53DvA", "status": "read", "extracted": true, "last_read": "2026-11-28", "sheets": 83},
       "hcns_salary_summary": {"id": "1uAD5y_XK-5Gb8diGZtfTDklw2NBQj_10aSRb-8sW6No", "status": "read", "extracted": true},
       "hcns_hr_plan": {"id": "1_NQZRfahSTmsJE9jk0pJSgYK3w4gdJIunt2vvPPeUxE", "status": "read", "extracted": true},
       "mt_contact_list": {"id": "1-r428wVnTzlOaMmyqso_KWFVxz37dhiDFPmoxwNSDPY", "status": "read", "extracted": true},
@@ -95,14 +96,38 @@
     },
     "mt_customers": {"total": 47, "major": ["Guardian", "Hasaki", "GO", "MEGA Market", "Lotte", "Watsons", "Sociolla", "Pharmacity"]},
     "ecom_teams": {"teams": 7, "seller_accounts": 29, "platforms": ["TikTok", "Shopee", "Lazada"], "affiliate_brands": 7},
-    "warehouse": {"source_id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "total_orders": 3628}
+    "warehouse": {"source_id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "total_orders": 3628},
+    "accounts_receivable": {
+      "source_id": "1GKYFnfqhQYNT-DLcXOgNN75isdkBEk9lQE94_Z53DvA",
+      "last_read": "2026-11-28",
+      "account": "131 - Phải thu KH",
+      "closing_by_month": {
+        "2026-08": {"total": 58239261704, "tcr_saka_aura": 52846860224, "holdings": 5392401480},
+        "2026-09": {"total": 61910411231, "tcr_saka_aura": 54971019286, "holdings": 6939391945},
+        "2026-10": {"total": 67383414494, "tcr_saka_aura": 61381256504, "holdings": 6002157990},
+        "2026-11": {"total": 48052895369, "tcr_saka_aura": 41590585239, "holdings": 6334070134, "astrid": 128239996, "note": "27/11, chưa hết tháng"}
+      },
+      "ar_revenue_ratio": {"T8": 1.01, "T9": 1.00, "T10": 0.99, "dso_days": 30},
+      "top_10_T11": [
+        {"name": "Hasaki", "channel": "MT", "ar": 9380045459},
+        {"name": "BB Perfume", "channel": "Sỉ", "ar": 4426006065},
+        {"name": "Beauty Mall (Holdings)", "channel": "Sỉ", "ar": 4389744912},
+        {"name": "Shopee Armaf", "channel": "Ecom", "ar": 2313923180},
+        {"name": "Shopee Marvis", "channel": "Ecom", "ar": 2191566835},
+        {"name": "TikTok Marvis", "channel": "Ecom", "ar": 1997700596},
+        {"name": "AEON Long Biên", "channel": "MT", "ar": 1843096219},
+        {"name": "DDHG Global", "channel": "Sỉ", "ar": 1331787675},
+        {"name": "Liên Á Châu", "channel": "MT", "ar": 1091727962},
+        {"name": "Watsons", "channel": "MT", "ar": 1046966768}
+      ],
+      "concentration_risk": "Hasaki 9.38 tỷ (20% tổng AR). BB Perfume + Beauty Mall 8.82 tỷ (18%)"
+    }
   },
   "access_issues": {
-    "permission_denied_count": 26,
+    "permission_denied_count": 25,
     "permission_denied": [
       {"id": "134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM", "title": "Bảng lương AURA", "dept": "TC-KT"},
       {"id": "1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY", "title": "Bảng lương FRA", "dept": "TC-KT"},
-      {"id": "1GKYFnfqhQYNT-DLcXOgNN75isdkBEk9lQE94_Z53DvA", "title": "BC công nợ", "dept": "TC-KT"},
       {"id": "1BuYi4S_C5Z45lQcJKeGi0YhjVnxa_GbC1-NZL3BYuv8", "title": "Hợp đồng", "dept": "TC-KT"},
       {"id": "17tc-u4M1kvQJfbbCx37r67Mhzy9fhM1x26BADujXkRw", "title": "Công nợ NCC", "dept": "Mua Hàng"},
       {"id": "1ViYa8_F9CtgWC42DYh3557DijwtA7r_oGtSBL6L7kl4", "title": "Hàng về 2026", "dept": "Mua Hàng"},
@@ -136,7 +161,8 @@
     "current_alerts": [
       {"type": "ads_overrun", "detail": "Marvis TikTok: 319M/286M budget (+11.4%)"},
       {"type": "ecom_over_plan", "detail": "T10 Ecom: 25.6B actual vs 22.3B plan (+14.4%)"},
-      {"type": "brand_decline", "detail": "Dr. Althea: 6.47B→2.87B (-55.7% T8→T10)"}
+      {"type": "brand_decline", "detail": "Dr. Althea: 6.47B→2.87B (-55.7% T8→T10)"},
+      {"type": "ar_concentration", "detail": "Hasaki chiếm 9.38 tỷ AR (20% tổng). Top 3 KH = 38% AR."}
     ]
   },
   "links_registry": {
@@ -144,8 +170,8 @@
     "last_scan": "2026-11-28",
     "departments_scanned": "8/8",
     "total_unique_ids": 71,
-    "readable": 44,
-    "permission_denied": 26,
+    "readable": 45,
+    "permission_denied": 25,
     "office_files": 5,
     "external": 2
   }
