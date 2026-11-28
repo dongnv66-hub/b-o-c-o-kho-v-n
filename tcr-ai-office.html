@@ -1,0 +1,1090 @@
+<title>TCR AI Office</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: dashboard grid — stats bar, then department cards in responsive columns */
+:root {
+  --bg: #FAFBFD;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F5F7FA;
+  --bg-dept: #F0F2F7;
+  --fg: #0F1729;
+  --fg-secondary: #5A6178;
+  --fg-muted: #8B90A0;
+  --accent: #1B65D6;
+  --accent-soft: #E8F0FE;
+  --gold: #C5942A;
+  --gold-soft: #FDF4E0;
+  --success: #16864E;
+  --success-soft: #E6F7EE;
+  --warning: #B45309;
+  --warning-soft: #FEF3E2;
+  --border: #E2E5ED;
+  --border-light: #ECEEF3;
+  --shadow-sm: 0 1px 3px rgba(15,23,41,0.06);
+  --shadow-md: 0 4px 12px rgba(15,23,41,0.08);
+  --shadow-lg: 0 8px 24px rgba(15,23,41,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1021;
+    --bg-card: #151A2E;
+    --bg-card-hover: #1C2240;
+    --bg-dept: #111628;
+    --fg: #E8EAF0;
+    --fg-secondary: #9CA1B5;
+    --fg-muted: #6B7190;
+    --accent: #5B9AFF;
+    --accent-soft: #1B2A4A;
+    --gold: #E5B44A;
+    --gold-soft: #2A2210;
+    --success: #34D880;
+    --success-soft: #0D2A1B;
+    --warning: #F5A623;
+    --warning-soft: #2A1E0A;
+    --border: #252B42;
+    --border-light: #1E2338;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1021;
+  --bg-card: #151A2E;
+  --bg-card-hover: #1C2240;
+  --bg-dept: #111628;
+  --fg: #E8EAF0;
+  --fg-secondary: #9CA1B5;
+  --fg-muted: #6B7190;
+  --accent: #5B9AFF;
+  --accent-soft: #1B2A4A;
+  --gold: #E5B44A;
+  --gold-soft: #2A2210;
+  --success: #34D880;
+  --success-soft: #0D2A1B;
+  --warning: #F5A623;
+  --warning-soft: #2A1E0A;
+  --border: #252B42;
+  --border-light: #1E2338;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-block: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-icon svg { width: 28px; height: 28px; }
+
+.brand h1 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--fg-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  min-width: 220px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+
+.search-box input::placeholder { color: var(--fg-muted); }
+
+.search-box svg { width: 16px; height: 16px; color: var(--fg-muted); flex-shrink: 0; }
+
+/* Stats Bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--fg-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value.accent { color: var(--accent); }
+.stat-value.gold { color: var(--gold); }
+.stat-value.success { color: var(--success); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.tab {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab:hover { color: var(--fg-secondary); }
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Department Section */
+.dept-section {
+  margin-bottom: 28px;
+}
+
+.dept-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dept-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.dept-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dept-count {
+  font-size: 12px;
+  color: var(--fg-muted);
+  background: var(--bg-dept);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* Agent Cards Grid */
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.agent-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.agent-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border);
+}
+
+.agent-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.agent-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.agent-info { min-width: 0; flex: 1; }
+
+.agent-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.agent-role {
+  font-size: 13px;
+  color: var(--fg-secondary);
+}
+
+.agent-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-left: auto;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.status-active {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.status-ready {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.agent-desc {
+  font-size: 13px;
+  color: var(--fg-secondary);
+  line-height: 1.55;
+}
+
+.agent-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-dept);
+  color: var(--fg-secondary);
+  font-weight: 500;
+}
+
+.agent-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+  margin-top: auto;
+}
+
+.agent-skill {
+  font-size: 11px;
+  color: var(--fg-muted);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.btn-launch {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-launch:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Filter panel */
+.view-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+.filter-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+.agent-count-label {
+  font-size: 13px;
+  color: var(--fg-muted);
+  margin-left: auto;
+}
+
+/* Org chart view */
+.org-chart {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+}
+
+.org-chart.active { display: flex; }
+.agents-view.active { display: block; }
+.agents-view { display: none; }
+
+.org-level {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.org-node {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  min-width: 180px;
+}
+
+.org-node.ceo { border-color: var(--gold); border-width: 2px; }
+
+.org-node-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.org-node-role {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.org-connector {
+  width: 2px;
+  height: 20px;
+  background: var(--border);
+}
+
+.org-h-line {
+  height: 2px;
+  background: var(--border);
+  width: 60%;
+  max-width: 600px;
+}
+
+@media (max-width: 600px) {
+  .brand h1 { font-size: 20px; }
+  .search-box { min-width: 0; width: 100%; }
+  .header-actions { width: 100%; }
+  .agents-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stat-value { font-size: 22px; }
+}
+</style>
+
+<div class="page-header">
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <div>
+      <h1>TCR AI Office</h1>
+      <div class="brand-sub">Trung tam quan ly Agent AI — Cong ty TCR</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="Tim kiem agent...">
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="stat-label">Tong Agent</div>
+    <div class="stat-value accent" id="totalAgents">0</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Dang Hoat Dong</div>
+    <div class="stat-value success" id="activeAgents">0</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Phong Ban</div>
+    <div class="stat-value gold" id="totalDepts">0</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Skill Tich Hop</div>
+    <div class="stat-value" id="totalSkills">0</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-view="agents">Danh Sach Agent</button>
+  <button class="tab" data-view="org">So Do To Chuc</button>
+</div>
+
+<div class="agents-view active" id="agentsView">
+  <div class="view-controls">
+    <button class="filter-chip active" data-filter="all">Tat Ca</button>
+    <button class="filter-chip" data-filter="csuite">Ban Dieu Hanh</button>
+    <button class="filter-chip" data-filter="legal">Phap Che</button>
+    <button class="filter-chip" data-filter="finance">Tai Chinh</button>
+    <button class="filter-chip" data-filter="hr">Nhan Su</button>
+    <button class="filter-chip" data-filter="marketing">Marketing</button>
+    <button class="filter-chip" data-filter="product">San Pham</button>
+    <button class="filter-chip" data-filter="data">Du Lieu</button>
+    <span class="agent-count-label" id="agentCountLabel"></span>
+  </div>
+  <div id="agentsList"></div>
+</div>
+
+<div class="org-chart" id="orgView">
+  <div class="org-level">
+    <div class="org-node ceo">
+      <div class="org-node-title">CEO AI Agent</div>
+      <div class="org-node-role">Quan ly Doanh nghiep</div>
+    </div>
+  </div>
+  <div class="org-connector"></div>
+  <div class="org-h-line"></div>
+  <div class="org-level" id="orgLevel2"></div>
+  <div class="org-h-line"></div>
+  <div class="org-level" id="orgLevel3"></div>
+</div>
+
+<script>
+const DEPARTMENTS = [
+  {
+    id: 'csuite',
+    name: 'Ban Dieu Hanh (C-Suite)',
+    icon: '⭐',
+    color: 'var(--gold)',
+    bgColor: 'var(--gold-soft)',
+    agents: [
+      {
+        name: 'CEO AI Agent',
+        role: 'Tong Giam Doc AI',
+        desc: 'Quan ly chien luoc kinh doanh tong the, ra quyet dinh dieu hanh, phan tich co hoi thi truong va dat muc tieu tang truong.',
+        status: 'active',
+        skill: 'ceo-business-management',
+        tags: ['Chien luoc', 'Dieu hanh', 'Ra quyet dinh'],
+        avatar: '👑'
+      },
+      {
+        name: 'CMO AI Agent',
+        role: 'Giam Doc Marketing TCR',
+        desc: 'Xay dung chien luoc marketing, quan ly thuong hieu, toi uu hoa kenh truyen thong va do luong hieu qua chien dich.',
+        status: 'active',
+        skill: 'cmo-tcr',
+        tags: ['Marketing', 'Thuong hieu', 'Growth'],
+        avatar: '📢'
+      },
+      {
+        name: 'CFO AI Agent',
+        role: 'Quan Tri Dong Tien TCR',
+        desc: 'Quan ly dong tien, lap ke hoach tai chinh, phan tich doanh thu-chi phi va toi uu hoa hieu qua su dung von.',
+        status: 'active',
+        skill: 'quan-tri-dong-tien-tcr',
+        tags: ['Tai chinh', 'Dong tien', 'Ngan sach'],
+        avatar: '💰'
+      },
+      {
+        name: 'CHRO AI Agent',
+        role: 'Giam Doc Nhan Su TCR',
+        desc: 'Quan ly nhan su toan dien: tuyen dung, dao tao, danh gia hieu suat, chinh sach luong thuong va phat trien to chuc.',
+        status: 'active',
+        skill: 'giam-doc-nhan-su-tcr',
+        tags: ['Nhan su', 'Tuyen dung', 'Van hoa'],
+        avatar: '👥'
+      }
+    ]
+  },
+  {
+    id: 'legal',
+    name: 'Phong Phap Che',
+    icon: '⚖️',
+    color: 'var(--accent)',
+    bgColor: 'var(--accent-soft)',
+    agents: [
+      {
+        name: 'Phap Che Doanh Nghiep',
+        role: 'Tu Van Phap Luat DN',
+        desc: 'Tu van phap ly doanh nghiep: hop dong, tranh chap, tuan thu phap luat, bao ve quyen loi phap ly cua cong ty.',
+        status: 'active',
+        skill: 'phap-che-doanh-nghiep',
+        tags: ['Hop dong', 'Tuan thu', 'Tranh chap'],
+        avatar: '📜'
+      },
+      {
+        name: 'Phap Che Co Phan',
+        role: 'Tu Van Co Phan & Dau Tu',
+        desc: 'Tu van ve co phan, co dong, phat hanh co phieu, quan he co dong va cac van de phap ly lien quan dau tu.',
+        status: 'active',
+        skill: 'phap-che-co-phan',
+        tags: ['Co phan', 'Co dong', 'Dau tu'],
+        avatar: '🏛️'
+      },
+      {
+        name: 'Tu Van Luat Ca Nhan',
+        role: 'Ho Tro Phap Ly Ca Nhan',
+        desc: 'Tu van phap luat ca nhan cho thanh vien cong ty: hop dong lao dong, thue ca nhan, bao hiem, quyen loi.',
+        status: 'ready',
+        skill: 'tu-van-luat-ca-nhan',
+        tags: ['Ca nhan', 'Lao dong', 'Bao hiem'],
+        avatar: '👨‍⚖️'
+      }
+    ]
+  },
+  {
+    id: 'finance',
+    name: 'Phong Tai Chinh - Ke Toan',
+    icon: '📊',
+    color: '#16864E',
+    bgColor: 'var(--success-soft)',
+    agents: [
+      {
+        name: 'Phan Tich Tai Chinh',
+        role: 'Bao Cao Tai Chinh',
+        desc: 'Lap va phan tich bao cao tai chinh, bang can doi ke toan, bao cao ket qua kinh doanh va luu chuyen tien te.',
+        status: 'active',
+        skill: 'finance:financial-statements',
+        tags: ['BCTC', 'Phan tich', 'Bao cao'],
+        avatar: '📈'
+      },
+      {
+        name: 'Ke Toan Tong Hop',
+        role: 'But Toan & Doi Soat',
+        desc: 'Nhap but toan, doi soat so sach, kiem tra chenh lech tai khoan va dam bao tinh chinh xac cua so ke toan.',
+        status: 'active',
+        skill: 'finance:journal-entry',
+        tags: ['But toan', 'Doi soat', 'So sach'],
+        avatar: '📗'
+      },
+      {
+        name: 'Phan Tich Bien Dong',
+        role: 'So Sanh & Danh Gia',
+        desc: 'Phan tich bien dong chi phi, doanh thu giua cac ky, xac dinh nguyen nhan va de xuat giai phap toi uu.',
+        status: 'ready',
+        skill: 'finance:variance-analysis',
+        tags: ['Bien dong', 'So sanh', 'Toi uu'],
+        avatar: '🔍'
+      },
+      {
+        name: 'Kiem Toan Noi Bo',
+        role: 'Ho Tro Kiem Toan',
+        desc: 'Ho tro quy trinh kiem toan, kiem tra SOX compliance, danh gia rui ro va de xuat cai tien quy trinh.',
+        status: 'ready',
+        skill: 'finance:audit-support',
+        tags: ['Kiem toan', 'SOX', 'Rui ro'],
+        avatar: '✅'
+      },
+      {
+        name: 'Quan Ly Khoa So',
+        role: 'Close Management',
+        desc: 'Quan ly quy trinh khoa so cuoi ky: checklist, deadline, phan cong nhiem vu va theo doi tien do.',
+        status: 'ready',
+        skill: 'finance:close-management',
+        tags: ['Khoa so', 'Deadline', 'Checklist'],
+        avatar: '🔒'
+      },
+      {
+        name: 'Quan Ly Chi Phi Ads',
+        role: 'TMDT & Quang Cao',
+        desc: 'Theo doi va toi uu chi phi quang cao TMDT, phan tich ROAS, CPA va de xuat phan bo ngan sach hieu qua.',
+        status: 'active',
+        skill: 'quan-ly-chi-phi-ads-tmdt',
+        tags: ['Ads', 'TMDT', 'ROAS'],
+        avatar: '🛒'
+      },
+      {
+        name: 'Phan Tich Chung Khoan',
+        role: 'VN Stock Analyst',
+        desc: 'Phan tich co phieu Viet Nam, dinh gia doanh nghiep, theo doi thi truong va de xuat chien luoc dau tu.',
+        status: 'active',
+        skill: 'vn-stock-analyst',
+        tags: ['Chung khoan', 'Dinh gia', 'Dau tu'],
+        avatar: '📉'
+      }
+    ]
+  },
+  {
+    id: 'hr',
+    name: 'Phong Nhan Su',
+    icon: '👥',
+    color: '#9333EA',
+    bgColor: '#F3E8FF',
+    agents: [
+      {
+        name: 'Van Hoa Doanh Nghiep',
+        role: 'Xay Dung Van Hoa TCR',
+        desc: 'Xay dung va duy tri van hoa doanh nghiep, gia tri cot loi, chuong trinh gan ket nhan vien va moi truong lam viec.',
+        status: 'active',
+        skill: 'van-hoa-doanh-nghiep-tcr',
+        tags: ['Van hoa', 'Gia tri', 'Gan ket'],
+        avatar: '🏠'
+      },
+      {
+        name: 'Tuyen Dung Pipeline',
+        role: 'Quan Ly Tuyen Dung',
+        desc: 'Quan ly pipeline tuyen dung, loc ho so, sap xep phong van va theo doi trang thai ung vien.',
+        status: 'ready',
+        skill: 'human-resources:recruiting-pipeline',
+        tags: ['Tuyen dung', 'Ung vien', 'Pipeline'],
+        avatar: '🎯'
+      },
+      {
+        name: 'Danh Gia Nhan Vien',
+        role: 'Performance Review',
+        desc: 'Ho tro danh gia hieu suat nhan vien: mau danh gia, tong hop feedback, de xuat muc tieu phat trien.',
+        status: 'ready',
+        skill: 'human-resources:performance-review',
+        tags: ['Danh gia', 'KPI', 'Phat trien'],
+        avatar: '🏆'
+      },
+      {
+        name: 'Phan Tich Luong',
+        role: 'Comp & Benefits',
+        desc: 'Phan tich co cau luong, so sanh thi truong, de xuat dieu chinh va toi uu hoa chinh sach phuc loi.',
+        status: 'ready',
+        skill: 'human-resources:comp-analysis',
+        tags: ['Luong', 'Phuc loi', 'Thi truong'],
+        avatar: '💵'
+      },
+      {
+        name: 'Onboarding Agent',
+        role: 'Tiep Nhan Nhan Vien Moi',
+        desc: 'Huong dan quy trinh onboarding, checklist nhiem vu, gioi thieu van hoa va ho tro nhan vien moi hoa nhap.',
+        status: 'ready',
+        skill: 'human-resources:onboarding',
+        tags: ['Onboarding', 'Hoa nhap', 'Checklist'],
+        avatar: '🚀'
+      },
+      {
+        name: 'To Chuc Nhan Su',
+        role: 'Org Planning',
+        desc: 'Lap ke hoach to chuc, co cau phong ban, headcount planning va phan tich nhu cau nhan luc.',
+        status: 'ready',
+        skill: 'human-resources:org-planning',
+        tags: ['To chuc', 'Headcount', 'Co cau'],
+        avatar: '📋'
+      }
+    ]
+  },
+  {
+    id: 'marketing',
+    name: 'Phong Marketing',
+    icon: '📣',
+    color: '#DC2626',
+    bgColor: '#FEE2E2',
+    agents: [
+      {
+        name: 'Chien Luoc Chien Dich',
+        role: 'Campaign Planning',
+        desc: 'Len ke hoach chien dich marketing: muc tieu, kenh, ngan sach, timeline va KPI do luong hieu qua.',
+        status: 'active',
+        skill: 'marketing:campaign-plan',
+        tags: ['Chien dich', 'Ke hoach', 'KPI'],
+        avatar: '🎯'
+      },
+      {
+        name: 'Sang Tao Noi Dung',
+        role: 'Content Creation',
+        desc: 'Sang tao noi dung da nen tang: bai viet, social media, email marketing, landing page va tai lieu truyen thong.',
+        status: 'active',
+        skill: 'marketing:content-creation',
+        tags: ['Content', 'Social', 'Copywriting'],
+        avatar: '✍️'
+      },
+      {
+        name: 'SEO Analyst',
+        role: 'Phan Tich SEO',
+        desc: 'Kiem tra va toi uu SEO: phan tich tu khoa, on-page, technical SEO va de xuat cai tien thu hang.',
+        status: 'ready',
+        skill: 'marketing:seo-audit',
+        tags: ['SEO', 'Tu khoa', 'Thu hang'],
+        avatar: '🔎'
+      },
+      {
+        name: 'Email Marketing',
+        role: 'Automation & Sequence',
+        desc: 'Thiet ke chuoi email tu dong: welcome, nurture, re-engagement va phan tich ti le mo, click, chuyen doi.',
+        status: 'ready',
+        skill: 'marketing:email-sequence',
+        tags: ['Email', 'Automation', 'Nurture'],
+        avatar: '📧'
+      },
+      {
+        name: 'Bao Cao Marketing',
+        role: 'Performance Report',
+        desc: 'Tong hop va phan tich hieu qua marketing: traffic, conversion, CAC, LTV va ROI theo kenh.',
+        status: 'ready',
+        skill: 'marketing:performance-report',
+        tags: ['Bao cao', 'ROI', 'Analytics'],
+        avatar: '📊'
+      },
+      {
+        name: 'Thuong Hieu',
+        role: 'Brand Review',
+        desc: 'Danh gia tinh nhat quan thuong hieu, huong dan brand guidelines va dam bao chat luong hien thi.',
+        status: 'ready',
+        skill: 'marketing:brand-review',
+        tags: ['Brand', 'Nhat quan', 'Guidelines'],
+        avatar: '🎨'
+      }
+    ]
+  },
+  {
+    id: 'product',
+    name: 'Phong San Pham',
+    icon: '💡',
+    color: '#0891B2',
+    bgColor: '#E0F7FA',
+    agents: [
+      {
+        name: 'Viet Spec San Pham',
+        role: 'PRD & Spec Writer',
+        desc: 'Viet tai lieu yeu cau san pham (PRD), user stories, acceptance criteria va technical spec chi tiet.',
+        status: 'active',
+        skill: 'product-management:write-spec',
+        tags: ['PRD', 'User story', 'Spec'],
+        avatar: '📝'
+      },
+      {
+        name: 'Sprint Planning',
+        role: 'Lap Ke Hoach Sprint',
+        desc: 'Ho tro lap ke hoach sprint: chia task, estimate, phan cong va can doi capacity cua team.',
+        status: 'ready',
+        skill: 'product-management:sprint-planning',
+        tags: ['Sprint', 'Agile', 'Planning'],
+        avatar: '🏃'
+      },
+      {
+        name: 'Phan Tich Metrics',
+        role: 'Product Metrics Review',
+        desc: 'Phan tich metrics san pham: DAU, MAU, retention, funnel conversion va de xuat cai tien.',
+        status: 'ready',
+        skill: 'product-management:metrics-review',
+        tags: ['Metrics', 'Retention', 'Growth'],
+        avatar: '📊'
+      },
+      {
+        name: 'Nghien Cuu Nguoi Dung',
+        role: 'User Research Synthesis',
+        desc: 'Tong hop ket qua nghien cuu nguoi dung, phan tich insight, tao persona va customer journey map.',
+        status: 'ready',
+        skill: 'product-management:synthesize-research',
+        tags: ['Research', 'Insight', 'Persona'],
+        avatar: '🧐'
+      },
+      {
+        name: 'Roadmap Agent',
+        role: 'Cap Nhat Roadmap',
+        desc: 'Quan ly va cap nhat product roadmap, uu tien feature, theo doi tien do va bao cao stakeholder.',
+        status: 'ready',
+        skill: 'product-management:roadmap-update',
+        tags: ['Roadmap', 'Priority', 'Timeline'],
+        avatar: '🗺️'
+      }
+    ]
+  },
+  {
+    id: 'data',
+    name: 'Phong Du Lieu & Phan Tich',
+    icon: '🖥️',
+    color: '#7C3AED',
+    bgColor: '#EDE9FE',
+    agents: [
+      {
+        name: 'Phan Tich Du Lieu',
+        role: 'Data Analysis',
+        desc: 'Phan tich du lieu kinh doanh: EDA, thong ke mo ta, tuong quan va tao bao cao tu dong.',
+        status: 'active',
+        skill: 'data:analyze',
+        tags: ['Analysis', 'EDA', 'Thong ke'],
+        avatar: '🧮'
+      },
+      {
+        name: 'Truc Quan Hoa',
+        role: 'Data Visualization',
+        desc: 'Tao bieu do va dashboard truc quan: chart, graph, heatmap va interactive report.',
+        status: 'ready',
+        skill: 'data:data-visualization',
+        tags: ['Chart', 'Dashboard', 'Visual'],
+        avatar: '🌐'
+      },
+      {
+        name: 'SQL Agent',
+        role: 'Truy Van Du Lieu',
+        desc: 'Viet va toi uu truy van SQL, lay du lieu tu co so du lieu va tao bao cao tu cac bang du lieu.',
+        status: 'ready',
+        skill: 'data:write-query',
+        tags: ['SQL', 'Query', 'Database'],
+        avatar: '🗄️'
+      },
+      {
+        name: 'Kiem Tra Du Lieu',
+        role: 'Data Validation',
+        desc: 'Kiem tra chat luong du lieu: phat hien loi, trung lap, thieu du lieu va dam bao tinh nhat quan.',
+        status: 'ready',
+        skill: 'data:validate-data',
+        tags: ['Validation', 'Quality', 'Clean'],
+        avatar: '🛡️'
+      }
+    ]
+  }
+];
+
+function renderAgents(filterDept = 'all', searchQuery = '') {
+  const container = document.getElementById('agentsList');
+  container.innerHTML = '';
+  let totalVisible = 0;
+
+  const filtered = filterDept === 'all' ? DEPARTMENTS : DEPARTMENTS.filter(d => d.id === filterDept);
+
+  filtered.forEach(dept => {
+    const agents = dept.agents.filter(a => {
+      if (!searchQuery) return true;
+      const q = searchQuery.toLowerCase();
+      return a.name.toLowerCase().includes(q) || a.role.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || a.tags.some(t => t.toLowerCase().includes(q));
+    });
+
+    if (agents.length === 0) return;
+    totalVisible += agents.length;
+
+    const section = document.createElement('div');
+    section.className = 'dept-section';
+    section.innerHTML = `
+      <div class="dept-header">
+        <div class="dept-badge" style="background:${dept.bgColor};color:${dept.color}">${dept.icon}</div>
+        <span class="dept-name">${dept.name}</span>
+        <span class="dept-count">${agents.length} agent</span>
+      </div>
+      <div class="agents-grid">
+        ${agents.map(a => `
+          <div class="agent-card">
+            <div class="agent-top">
+              <div class="agent-avatar" style="background:${dept.bgColor}">${a.avatar}</div>
+              <div class="agent-info">
+                <div class="agent-name">${a.name}</div>
+                <div class="agent-role">${a.role}</div>
+              </div>
+              <span class="agent-status ${a.status === 'active' ? 'status-active' : 'status-ready'}">
+                <span class="status-dot"></span>
+                ${a.status === 'active' ? 'Hoat dong' : 'San sang'}
+              </span>
+            </div>
+            <div class="agent-desc">${a.desc}</div>
+            <div class="agent-tags">${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            <div class="agent-footer">
+              <span class="agent-skill">/${a.skill}</span>
+              <button class="btn-launch" onclick="alert('Go slash: /${a.skill}')">Khoi Chay</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(section);
+  });
+
+  document.getElementById('agentCountLabel').textContent = `Hien thi ${totalVisible} agent`;
+}
+
+function updateStats() {
+  const allAgents = DEPARTMENTS.flatMap(d => d.agents);
+  const activeCount = allAgents.filter(a => a.status === 'active').length;
+  const skillCount = new Set(allAgents.map(a => a.skill)).size;
+
+  document.getElementById('totalAgents').textContent = allAgents.length;
+  document.getElementById('activeAgents').textContent = activeCount;
+  document.getElementById('totalDepts').textContent = DEPARTMENTS.length;
+  document.getElementById('totalSkills').textContent = skillCount;
+}
+
+function renderOrgChart() {
+  const level2 = document.getElementById('orgLevel2');
+  const level3 = document.getElementById('orgLevel3');
+
+  const csuiteAgents = DEPARTMENTS.find(d => d.id === 'csuite').agents.filter(a => a.name !== 'CEO AI Agent');
+  level2.innerHTML = csuiteAgents.map(a => `
+    <div class="org-node">
+      <div class="org-node-title">${a.avatar} ${a.name}</div>
+      <div class="org-node-role">${a.role}</div>
+    </div>
+  `).join('');
+
+  const deptNodes = DEPARTMENTS.filter(d => d.id !== 'csuite');
+  level3.innerHTML = deptNodes.map(d => `
+    <div class="org-node">
+      <div class="org-node-title">${d.icon} ${d.name}</div>
+      <div class="org-node-role">${d.agents.length} agent</div>
+    </div>
+  `).join('');
+}
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    const view = tab.dataset.view;
+    document.getElementById('agentsView').classList.toggle('active', view === 'agents');
+    document.getElementById('orgView').classList.toggle('active', view === 'org');
+  });
+});
+
+// Filter chips
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderAgents(chip.dataset.filter, document.getElementById('searchInput').value);
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  const activeFilter = document.querySelector('.filter-chip.active').dataset.filter;
+  renderAgents(activeFilter, e.target.value);
+});
+
+// Init
+updateStats();
+renderAgents();
+renderOrgChart();
+</script>
