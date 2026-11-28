@@ -2,7 +2,7 @@
   "_meta": {
     "version": "1.0",
     "created_at": "2026-11-28T00:00:00+07:00",
-    "last_updated": "2026-11-28T00:00:00+07:00",
+    "last_updated": "2026-11-28T12:00:00+07:00",
     "description": "Master Data Cache — TCR Holdings. Lưu trữ dữ liệu số đã đọc từ Google Sheets để so sánh thay đổi và tránh đọc lại file nặng.",
     "usage": "So sánh giá trị mới đọc với cache này. Nếu chênh lệch > 5%, cảnh báo. Chỉ cần đọc lại sheet khi cần dữ liệu mới hơn last_updated."
   },
@@ -19,7 +19,9 @@
         "spreadsheet_id": "1kX3bTg2C8U9I6gmNU8s77wkxLu8x2j3pA8FIRu5iN9g",
         "status": "read",
         "sheets": ["Chế độ chính sách", "HC MUA HÀNG", "Tuyển dụng", "Pháp chế"],
-        "links_found": "pending_recheck"
+        "links_found": 29,
+        "links_accessible": 2,
+        "links_denied": 3
       },
       "tai_chinh": {
         "spreadsheet_id": "1okAzicstpfsR0PzWeaj9X87bD0LDg4d0OWFCjc4zWOc",
@@ -29,35 +31,45 @@
       "mua_hang": {
         "spreadsheet_id": "1ZRCU_VL2tQjjOpBUYiJAHU5YWzIijjre6QIy4JmhLdY",
         "status": "read",
-        "links_found": "pending_recheck"
+        "links_found": 6,
+        "links_accessible": 0,
+        "note": "All 6 Mua Hang spreadsheets permission denied"
       },
       "ecom": {
         "spreadsheet_id": "1UjTgFxb5WevLQ1sTgFB6VyEzVGVOrwyiOtK5Vxmd3so",
         "status": "read",
         "sheets": ["Team VHS", "OBM Vagisil+Hetras", "OBM Demedic", "Ads", "CSKH", "Livestream", "Affiliate"],
-        "links_found": "pending_recheck"
+        "links_found": 35,
+        "links_new": 28,
+        "links_known": 2,
+        "links_external": 2
       },
       "mkt": {
         "spreadsheet_id": "1kLMgzx2JZoV38bOe6Mc5MW9UOJ0QvphOX3dH7nWBxNc",
         "status": "read",
         "sheets_count": 8,
-        "links_found": "pending_recheck"
+        "links_found": 15,
+        "links_all_known": true
       },
       "gt": {
         "spreadsheet_id": "1gd5KMNcvFLTfAUh_W1Yb7Wf5oZAICu3UxMHxPnII6JY",
         "status": "read_partial",
         "note": "A Vương xin nghỉ về quê - chưa có dữ liệu đầy đủ",
-        "links_found": "pending_recheck"
+        "links_found": 0
       },
       "mt": {
         "spreadsheet_id": "16M1BllrYED6zFe91HRsDXDuf49NYGHOKhSEofwWZ1bM",
         "status": "read",
-        "links_found": "pending_recheck"
+        "links_found": 6,
+        "links_all_known": true
       },
       "si": {
         "spreadsheet_id": "1QfGYtYSPOt7PgglhDk9ieDUvCVwKLq9KB8qMXmFVkqo",
         "status": "read",
-        "links_found": "pending_recheck"
+        "links_found": 23,
+        "links_new_readable": 15,
+        "links_office_pptx": 10,
+        "links_office_xlsx": 3
       }
     },
     "data_spreadsheets": {
@@ -145,6 +157,23 @@
         "title": "Theo dõi hợp đồng",
         "status": "permission_denied",
         "data_extracted": false
+      },
+      "hcns_salary_summary": {
+        "spreadsheet_id": "1uAD5y_XK-5Gb8diGZtfTDklw2NBQj_10aSRb-8sW6No",
+        "title": "Tổng hợp báo cáo chi lương thưởng",
+        "status": "read",
+        "data_extracted": true,
+        "last_read": "2026-11-28",
+        "sheets": ["2025", "2026"]
+      },
+      "hcns_hr_plan": {
+        "spreadsheet_id": "1_NQZRfahSTmsJE9jk0pJSgYK3w4gdJIunt2vvPPeUxE",
+        "title": "Báo cáo kế hoạch nhân sự 2026",
+        "status": "read",
+        "data_extracted": true,
+        "last_read": "2026-11-28",
+        "sheets_count": 45,
+        "key_sheets": ["TỔNG HỢP 2026", "Theo dõi biên chi phí NS", "BL_1-10.2026"]
       },
       "mt_contact_list": {
         "spreadsheet_id": "1-r428wVnTzlOaMmyqso_KWFVxz37dhiDFPmoxwNSDPY",
@@ -309,8 +338,48 @@
     },
 
     "salary": {
-      "source": "multiple",
+      "source": "multiple_incl_hcns",
       "last_read": "2026-11-28",
+      "comprehensive_10m_2026": {
+        "source": "hcns_salary_summary",
+        "total_revenue_10m_net": 638686254614,
+        "total_hr_cost_10m": 22304400977,
+        "hr_cost_revenue_ratio": "3.49%",
+        "total_headcount_annual_sum": 1376,
+        "cost_breakdown_annual": {
+          "salary": 15015891251,
+          "commission": 4113944552,
+          "meal_allowance": 618150000,
+          "overtime": 291192499,
+          "phone": 66252421,
+          "fuel": 48163462,
+          "travel": 28196200
+        },
+        "monthly_summary": [
+          {"month": "T1", "headcount": 115, "total_cost": 2062271596, "revenue": 78650244499, "ratio": "2.62%"},
+          {"month": "T2", "headcount": 115, "total_cost": 1982829082, "revenue": 65351088626, "ratio": "3.03%"},
+          {"month": "T3", "headcount": 126, "total_cost": 2404112022, "revenue": 79393408053, "ratio": "3.03%"},
+          {"month": "T4", "headcount": 135, "total_cost": 2281805694, "revenue": 61303185170, "ratio": "3.72%"},
+          {"month": "T5", "headcount": 137, "total_cost": 2211506242, "revenue": 54831598748, "ratio": "4.03%"},
+          {"month": "T6", "headcount": 145, "total_cost": 2221779827, "revenue": 56110141391, "ratio": "3.96%"},
+          {"month": "T7", "headcount": 146, "total_cost": 2386168891, "revenue": 56778416259, "ratio": "4.20%"},
+          {"month": "T8", "headcount": 149, "total_cost": 2286063268, "revenue": 57650564384, "ratio": "3.97%"},
+          {"month": "T9", "headcount": 136, "total_cost": 2189725703, "revenue": 61554073893, "ratio": "3.56%"},
+          {"month": "T10", "headcount": 146, "total_cost": 2278138653, "revenue": 67063533591, "ratio": "3.40%"}
+        ],
+        "cost_by_channel_t1": {
+          "ecom": {"cost": 598824702, "ratio_total": "1.00%", "ratio_dept": "2.91%"},
+          "gt": {"cost": 83573042, "ratio_total": "0.14%", "ratio_dept": "2.49%"},
+          "mt": {"cost": 124072700, "ratio_total": "0.21%", "ratio_dept": "1.70%"},
+          "si": {"cost": 101382009, "ratio_total": "0.17%", "ratio_dept": "0.36%"},
+          "ttc": {"cost": 77736741, "ratio_total": "0.13%"},
+          "support_back_office": {"cost": 915283550, "ratio_total": "1.53%"},
+          "livestream": {"cost": 234051052, "revenue": 4045517793, "ratio_dept": "5.79%"},
+          "affiliate": {"cost": 104952338},
+          "mcn": {"cost": 42951718, "ratio_total": "0.07%"}
+        },
+        "quarterly_cost": {"Q1": 6283888552, "Q2": 6555618030, "Q3": 7061219495}
+      },
       "by_entity": {
         "TCR_Distributing": {
           "monthly_cost": 1684058515,
@@ -350,18 +419,17 @@
           ],
           "source_status": "read"
         },
-        "AURA": {
-          "monthly_cost": null,
-          "source_status": "permission_denied"
-        },
-        "FRA": {
-          "monthly_cost": null,
-          "source_status": "permission_denied"
-        }
+        "AURA": {"monthly_cost": null, "source_status": "permission_denied"},
+        "FRA": {"monthly_cost": null, "source_status": "permission_denied"}
       },
       "total_readable": 1886000000,
       "entities_readable": 3,
-      "entities_total": 5
+      "entities_total": 5,
+      "payroll_t10_snapshot": {
+        "total_employees": 146,
+        "total_official_salary": 1675920000,
+        "company": "TCR DISTRIBUTING"
+      }
     },
 
     "mt_customers": {
@@ -388,7 +456,16 @@
       {"id": "134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM", "title": "Bảng lương AURA", "dept": "TC-KT"},
       {"id": "1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY", "title": "Bảng lương FRA", "dept": "TC-KT"},
       {"id": "1GKYFnfqhQYNT-DLcXOgNN75isdkBEk9lQE94_Z53DvA", "title": "Báo cáo công nợ hàng ngày", "dept": "TC-KT"},
-      {"id": "1BuYi4S_C5Z45lQcJKeGi0YhjVnxa_GbC1-NZL3BYuv8", "title": "Theo dõi hợp đồng", "dept": "TC-KT"}
+      {"id": "1BuYi4S_C5Z45lQcJKeGi0YhjVnxa_GbC1-NZL3BYuv8", "title": "Theo dõi hợp đồng", "dept": "TC-KT"},
+      {"id": "17tc-u4M1kvQJfbbCx37r67Mhzy9fhM1x26BADujXkRw", "title": "Công nợ NCC", "dept": "Mua Hàng"},
+      {"id": "1ViYa8_F9CtgWC42DYh3557DijwtA7r_oGtSBL6L7kl4", "title": "Hàng về 2026", "dept": "Mua Hàng"},
+      {"id": "1aY6XXRzpSPAQA5bwvpHezb6k6h17-D6vIvfT0pAUUT0", "title": "FORECAST 2027 MH", "dept": "Mua Hàng"},
+      {"id": "1-A03xZ1JrAJDoMzYH0hzsuKZoesO0DxjKIT8h_ASzL4", "title": "Khung thời gian order 2027", "dept": "Mua Hàng"},
+      {"id": "1WU98LgWY1aHiaOncwsywpMQuhZqvUe7jEeehc5HBhos", "title": "Marvis Bill", "dept": "Mua Hàng"},
+      {"id": "1kxObXawPeYxy27nhKJh-ZDU7Re26IRQgnOIqvcmQitk", "title": "Marvis invoice 2025", "dept": "Mua Hàng"},
+      {"id": "1vAloXncU7fufN-ZtNiqnvm8x2kjX1NfvGLC_NPSlIXQ", "title": "T10 BC HCNS Tổng Hợp", "dept": "HCNS"},
+      {"id": "1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI", "title": "Tổng hợp dữ liệu nhân sự", "dept": "HCNS"},
+      {"id": "1HcbxtJcYsI_DTsym1XOD60qtV8hIoJj5BVZ2Fd2bKzw", "title": "Data lương", "dept": "HCNS"}
     ],
     "office_files": [
       {"id": "1RBvJFXyBNim3VHG2Rlzs9WOqGUUg0hBR", "title": "CASH GPS dự báo dòng tiền", "type": "xlsx"},
@@ -413,8 +490,19 @@
   },
 
   "links_registry": {
-    "_note": "Sẽ được cập nhật sau khi 3 agents quét xong toàn bộ links từ 8 phòng ban",
-    "status": "pending_update",
+    "status": "complete",
+    "scan_date": "2026-11-28",
+    "total_unique_spreadsheets": 93,
+    "by_department_new_links": {
+      "ecom": 28,
+      "si": 15,
+      "mua_hang": 6,
+      "hcns": 2,
+      "mkt": 0,
+      "mt": 0,
+      "gt": 0,
+      "tckt": 0
+    },
     "known_spreadsheet_ids": [
       "1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk",
       "1kX3bTg2C8U9I6gmNU8s77wkxLu8x2j3pA8FIRu5iN9g",
@@ -454,7 +542,65 @@
       "1Wu2Lv4yzCDmpW1PJCptK5JzLSEqVz9N7",
       "1rnXAM1-w7MQGvyHabC0jQNDpLkznYSWV",
       "1UtjPbT2rhE8YAwUzlZv4AoLtTExve2b7",
-      "1AELuUDSQ5Kaw_KZFqvwpLjoEDS8TJx8D"
+      "1AELuUDSQ5Kaw_KZFqvwpLjoEDS8TJx8D",
+      "1Dz3hhICWw7h55A51weHsqX1IIOXewue54XF_Lm57LU8",
+      "1S15GsYrARCa3Xsxmk-Wd4gqyI4ucphl9jTTrgJjE2ug",
+      "1q0IjyJGkRwGZHYyjVQ2gnp6m4FFYQhEy6cm4P8HEY24",
+      "1mVyMwA50leqXBIe4edPtscABDuGCxOwOytcgnpoNFbE",
+      "1yEJ8DsrN1UhSa9RsqaO_B2arNPZVni5AvxmycK5dzJI",
+      "1k7dlFzPTpHfKudwsTENF_dvPL0gvPWUZ9HtDn2Nf92A",
+      "1ynFxcgj5DEoJ96d7qU3xw09sScBDUhSSS7QLxIJ1xII",
+      "1DLZvraYv7NU6U5cYl4WTOHBGddfpEg_MqhN6unQy440",
+      "1T2luwMjFOIxROonHxYmbQxeKDiiezNdeh5fw_KQPk7U",
+      "12cs0SHWLzUUen9UWYYp3orgJ2qa6NW0n-PWD1JGD8iM",
+      "1bzm5KLqKC38XVhRuF9O2YwVExkzfI9KvFLtw-Gy38AM",
+      "1vyqZA2FZnyPx8i8DsbQIvz1n78V1dsUdFDXDUwI6EKc",
+      "12rvfxmFg4Us0QyRXT7h7ZxDM8CQoueAsjxhpDz9XG8s",
+      "1UGAoo8Fq534qyQgEa0-xaGa0HPi46XW2-PnXSZvp8JQ",
+      "1ZYkHJrg85d25zhyV4Z0ebIEcZ406Ow__gSoixYnPL4Q",
+      "1YTJLi6AciIL0etSQbrkOit3jbg9s81f6HMlm-v7idQM",
+      "1wEf3c6_qusJGC7KLlVWnhxorsUuhVUowvq6gjLQopig",
+      "1XFQtcL2-5ubuaGLRevmImqVNDKLnaePHCrOQTUDKTcQ",
+      "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc",
+      "1Mv9UTlzDeuZKHTn_Izdvjsk0G7kwQIprbpihWcumd5k",
+      "1S5LpyHEFnpvWi8DY3Tt514UpYe2HzdVd90KDNvsApX0",
+      "1225YsnL3J4adPelmwHaMoTgYfOaV89PsRypDDcMk7eo",
+      "1o8UpidxePn8lAM8a70JnlgHzubkks3FOkJwxSiVz2aQ",
+      "1D1e9MhbY2GNb5bVUIv8DGFGp086tIDiufN7V26lbWAs",
+      "1EtBuDdQi42bfLlukvK34qiO7SIPiad2lQi_SYsC4XmM",
+      "1H4yqgs4KagyLhZWbsobOjsjqrluEjJu5kjB059bPSMo",
+      "1s4neS1A-RDWiOtiV6Mzy5DSUblvByvWbhdcaobrx90Y",
+      "1SlIjpyxx02ymDGsg8CAQ3jI_JeeDBJXbYhGgM2ZRrqw",
+      "1KhD5R1PU5L9RxTL0xVcSUeXzS7GY8yyDaT5J8agTAvw",
+      "1sXtJzWItNAgfp8bBlN2Ig4zQ8sa13LzajlnhSUNshxY",
+      "1AfgU1_cXI5pgL_e-tHP0TmNYXcZqOWFWoQXRqZ2h85s",
+      "1DpG6JEXGbFE2vUsUJfi9ZuWkVtNTzTrXhLjlSbR-TuE",
+      "1nCNtYomQJofzsd7dc1wgRQAKxjST_VflayaadvbIAx8",
+      "1NSgkQXLZ33QkJeawP_JYYisxDlxc96oBl27rVsKiE38",
+      "1NHUOSIz-XJpA78aCHor4Xn7tYHMoL7bxzuAqnh8ztVI",
+      "1NdOOmojNX9NlF_wtmOL35gpJLi6k3CE7JzZeNgBk4YU",
+      "1R_4UzGtMg48oaxu7HTWYFXsCcA3cFwt19VwFQxbQGyk",
+      "1Mjq-1o0Ihk0r9AUcLiBUVjQ5KI9C-I5l6_itay4bSfI",
+      "1ddN36aQlYRU76squjKDjS3yUzSFMFrcR60zSOAwJ7JY",
+      "1VlojKtrlTnhBhlxgpvBl0RFdtmarfbZuNvSBjhUnpb4",
+      "1dwRaJYi5QWXyVaXuWpuxxp_ptkCRKL75JFQeqlDxaXw",
+      "180u9ZnfH36gXbvlk8AFGP-aLXAbxnQVLwm8mN-nBePY",
+      "1AAQQGJkH_RqsrAdbxPeXRxEiauDrQefTSfI6Jj6O4OQ",
+      "1qdrMxbGICAm96K5ajfA-xi04iKOZNcqxmeOLGHjPk0k",
+      "1T3K0ZUDbv8MMbn3aWbQElvPH3WKz_1vHWjqtacNIWqU",
+      "12TkgRw4RrAEHvrB7XgX5uKSizhefVTYj984TBy2rZjY",
+      "1084HEPm2O81N5AOmpkz_Fc7oE0uvEh1ZNt7wJwlT68M",
+      "17tc-u4M1kvQJfbbCx37r67Mhzy9fhM1x26BADujXkRw",
+      "1ViYa8_F9CtgWC42DYh3557DijwtA7r_oGtSBL6L7kl4",
+      "1aY6XXRzpSPAQA5bwvpHezb6k6h17-D6vIvfT0pAUUT0",
+      "1-A03xZ1JrAJDoMzYH0hzsuKZoesO0DxjKIT8h_ASzL4",
+      "1WU98LgWY1aHiaOncwsywpMQuhZqvUe7jEeehc5HBhos",
+      "1kxObXawPeYxy27nhKJh-ZDU7Re26IRQgnOIqvcmQitk",
+      "1uAD5y_XK-5Gb8diGZtfTDklw2NBQj_10aSRb-8sW6No",
+      "1_NQZRfahSTmsJE9jk0pJSgYK3w4gdJIunt2vvPPeUxE",
+      "1vAloXncU7fufN-ZtNiqnvm8x2kjX1NfvGLC_NPSlIXQ",
+      "1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI",
+      "1HcbxtJcYsI_DTsym1XOD60qtV8hIoJj5BVZ2Fd2bKzw"
     ]
   }
 }
