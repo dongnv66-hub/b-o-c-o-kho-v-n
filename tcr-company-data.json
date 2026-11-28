@@ -127,64 +127,74 @@
         "obm_vagisil_hetras": {
           "name": "OBM Vagisil + Hetras (Nga)",
           "documents": [
-            {"type": "File Plan hàng tháng", "brands": ["Vagisil", "Hetras"]},
-            {"type": "Checklist campaign"},
-            {"type": "Quy trình order traffic"},
-            {"type": "Quy trình đo lường hiệu quả booking branding"}
+            {"type": "File Plan Vagisil (1)", "id": "1k7dlFzPTpHfKudwsTENF_dvPL0gvPWUZ9HtDn2Nf92A", "status": "permission_denied"},
+            {"type": "File Plan Vagisil (2)", "id": "1ynFxcgj5DEoJ96d7qU3xw09sScBDUhSSS7QLxIJ1xII", "status": "permission_denied"},
+            {"type": "File Plan Vagisil (3)", "id": "12cs0SHWLzUUen9UWYYp3orgJ2qa6NW0n-PWD1JGD8iM", "status": "permission_denied"},
+            {"type": "File Plan Hetras (1)", "id": "1DLZvraYv7NU6U5cYl4WTOHBGddfpEg_MqhN6unQy440", "status": "permission_denied"},
+            {"type": "File Plan Hetras (2)", "id": "1T2luwMjFOIxROonHxYmbQxeKDiiezNdeh5fw_KQPk7U", "status": "permission_denied"},
+            {"type": "Checklist campaign", "id": "1bzm5KLqKC38XVhRuF9O2YwVExkzfI9KvFLtw-Gy38AM", "status": "permission_denied"},
+            {"type": "Quy trình order traffic", "id": "1iFRm9UxHhljdgr-2wJCYmzVPM2QMb4ZT", "status": "office_file"},
+            {"type": "Quy trình đo lường booking branding", "id": "1vJUtrv2ZVkiifp3s4wh3nbzgecy0Mh6V", "status": "office_file"}
           ]
         },
         "team_vhs": {
           "name": "Team VHS (Hà & Chi)",
           "documents": [
-            {"type": "Ecommerce Plan 2026"},
-            {"type": "Báo cáo sales ecommerce hàng ngày"},
-            {"type": "Checklist tài khoản Ecom TCR"},
-            {"type": "Tổng hợp quy trình VHS"},
-            {"type": "Sản lượng Ecom 2026"}
+            {"type": "Ecommerce Plan 2026-Ver2", "id": "1Dz3hhICWw7h55A51weHsqX1IIOXewue54XF_Lm57LU8", "status": "read"},
+            {"type": "REPORT_SALES_ECOMMERCE-Ver2", "id": "1S15GsYrARCa3Xsxmk-Wd4gqyI4ucphl9jTTrgJjE2ug", "status": "read"},
+            {"type": "Checklist tài khoản Ecom TCR-Ver2", "id": "1q0IjyJGkRwGZHYyjVQ2gnp6m4FFYQhEy6cm4P8HEY24", "status": "read"},
+            {"type": "Tổng hợp quy trình VHS-Ver2", "id": "1mVyMwA50leqXBIe4edPtscABDuGCxOwOytcgnpoNFbE"},
+            {"type": "Sản lượng Ecom 2026-Ver2", "id": "1yEJ8DsrN1UhSa9RsqaO_B2arNPZVni5AvxmycK5dzJI"}
           ]
         },
         "ads": {
           "name": "Team Ads",
           "documents": [
-            {"type": "REPORT SALES ECOMMERCE", "description": "Chi phí, doanh thu từng nhãn theo ngày/tháng/quý"},
-            {"type": "Report Ads Daily", "description": "Chi phí kênh vệ tinh, Hetras"},
-            {"type": "Plan Ads Ecom 2026", "description": "Mục tiêu và kết quả QC Armaf, Marvis, Vagisil, Hetras"},
-            {"type": "Report Content Marketing", "description": "Hiệu quả Content quảng cáo"},
-            {"type": "REPORT LIVESTREAM", "description": "Hiệu quả Livestream qua các phiên"},
-            {"type": "Dashboard Livestream Inhouse", "link": "https://datastudio.google.com/u/0/reporting/640ee42a-b08e-42bc-8c85-d13ac0f5e543/page/p_nxf8r9yt8d/edit"}
+            {"type": "REPORT SALES ECOMMERCE", "id": "1vyqZA2FZnyPx8i8DsbQIvz1n78V1dsUdFDXDUwI6EKc"},
+            {"type": "Report Ads Daily", "id": "12rvfxmFg4Us0QyRXT7h7ZxDM8CQoueAsjxhpDz9XG8s", "status": "permission_denied"},
+            {"type": "Plan Ads Ecom 2026", "id": "1UGAoo8Fq534qyQgEa0-xaGa0HPi46XW2-PnXSZvp8JQ", "status": "permission_denied"},
+            {"type": "Report Content Marketing", "id": "1ZYkHJrg85d25zhyV4Z0ebIEcZ406Ow__gSoixYnPL4Q", "status": "permission_denied"},
+            {"type": "REPORT LIVESTREAM", "id": "1YTJLi6AciIL0etSQbrkOit3jbg9s81f6HMlm-v7idQM"},
+            {"type": "Dashboard Livestream Inhouse", "external": true, "type_link": "datastudio"}
           ]
         },
         "cskh": {
           "name": "Chăm Sóc Khách Hàng",
           "documents": [
-            {"type": "Thông tin sản phẩm TCR"},
-            {"type": "BC Xử lý đơn hàng & CSKH", "description": "Khiếu nại hàng tháng"},
-            {"type": "Báo cáo kho MB", "description": "Phân loại hàng hoàn kho HN"}
+            {"type": "Thông tin sản phẩm TCR", "id": "1wEf3c6_qusJGC7KLlVWnhxorsUuhVUowvq6gjLQopig"},
+            {"type": "BC Xử lý đơn hàng & CSKH", "id": "1XFQtcL2-5ubuaGLRevmImqVNDKLnaePHCrOQTUDKTcQ", "status": "permission_denied"},
+            {"type": "Báo cáo kho MB", "id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "status": "read"}
           ]
         },
         "livestream": {
           "name": "Team Livestream",
           "documents": [
-            {"type": "Report Livestream TCR 2026"},
-            {"type": "File training sản phẩm"},
-            {"type": "Quy trình tuyển dụng & đào tạo host"},
-            {"type": "Quy trình nhân viên Livestream fulltime"},
-            {"type": "Điểm hòa vốn Livestream 2026"}
+            {"type": "Report Livestream TCR 2026", "id": "1YTJLi6AciIL0etSQbrkOit3jbg9s81f6HMlm-v7idQM"},
+            {"type": "File training sản phẩm", "external": true, "type_link": "drive_folder"},
+            {"type": "Quy trình tuyển dụng Host", "id": "1Mv9UTlzDeuZKHTn_Izdvjsk0G7kwQIprbpihWcumd5k", "status": "permission_denied"},
+            {"type": "Quy trình NV Livestream", "id": "1S5LpyHEFnpvWi8DY3Tt514UpYe2HzdVd90KDNvsApX0", "status": "permission_denied"},
+            {"type": "Điểm hòa vốn Live 2026", "id": "1225YsnL3J4adPelmwHaMoTgYfOaV89PsRypDDcMk7eo", "status": "permission_denied"}
           ]
         },
         "affiliate": {
           "name": "Team Affiliate",
           "documents": [
-            {"type": "Báo cáo daily AFF"},
-            {"type": "Báo cáo AFF hàng tháng"},
-            {"type": "Listing brands", "brands": ["Vagisil", "Armaf", "La Rive", "Marvis", "Dr. Althea", "Dermedic", "Deo Klear"]}
+            {"type": "Báo cáo daily AFF", "id": "1o8UpidxePn8lAM8a70JnlgHzubkks3FOkJwxSiVz2aQ"},
+            {"type": "Báo cáo AFF tổng hợp", "id": "1D1e9MhbY2GNb5bVUIv8DGFGp086tIDiufN7V26lbWAs", "status": "read"},
+            {"type": "[TCR] Vagisil - Affiliate", "id": "1EtBuDdQi42bfLlukvK34qiO7SIPiad2lQi_SYsC4XmM"},
+            {"type": "[TCR] Armaf - Affiliate", "id": "1H4yqgs4KagyLhZWbsobOjsjqrluEjJu5kjB059bPSMo"},
+            {"type": "[TCR] La Rive - Affiliate", "id": "1s4neS1A-RDWiOtiV6Mzy5DSUblvByvWbhdcaobrx90Y"},
+            {"type": "[TCR] Marvis - Affiliate", "id": "1SlIjpyxx02ymDGsg8CAQ3jI_JeeDBJXbYhGgM2ZRrqw"},
+            {"type": "[TCR] Dr. Althea - Affiliate", "id": "1KhD5R1PU5L9RxTL0xVcSUeXzS7GY8yyDaT5J8agTAvw"},
+            {"type": "[TCR] Dermedic - Affiliate", "id": "1sXtJzWItNAgfp8bBlN2Ig4zQ8sa13LzajlnhSUNshxY"},
+            {"type": "[TCR] Deo Klear - Affiliate", "id": "1AfgU1_cXI5pgL_e-tHP0TmNYXcZqOWFWoQXRqZ2h85s"}
           ]
         },
         "obm_demedic": {
           "name": "OBM Demedic & Dr.Althea (V.Anh)",
           "documents": [
             {"type": "Dermedic - File Plan Định Kỳ", "description": "Plan tổng thể Marketing + Tài Chính theo quý"},
-            {"type": "Dermedic - Target & Mục tiêu Ecom", "description": "Theo từng tháng"},
+            {"type": "Dermedic - Target Ecom", "id": "1DpG6JEXGbFE2vUsUJfi9ZuWkVtNTzTrXhLjlSbR-TuE"},
             {"type": "Dermedic - File Forecast xin hàng"},
             {"type": "Dermedic - Checklist Campaign", "status": "Chưa update"},
             {"type": "Dr.Althea - File Plan Định Kỳ"}
@@ -326,5 +336,7 @@
   "master_link": "https://docs.google.com/spreadsheets/d/1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk/edit",
   "data_loaded_at": "2026-11-28",
   "total_departments": 8,
-  "total_documents_cataloged": "100+"
+  "total_documents_cataloged": "100+",
+  "links_scan_status": "complete_8_of_8_departments",
+  "total_spreadsheet_ids_known": 71
 }
