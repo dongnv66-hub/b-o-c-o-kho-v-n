@@ -523,51 +523,51 @@ body {
     </div>
     <div>
       <h1>TCR AI Office</h1>
-      <div class="brand-sub">Trung tam quan ly Agent AI — Cong ty TCR</div>
+      <div class="brand-sub">Trung tâm quản lý Agent AI — Công ty TCR</div>
     </div>
   </div>
   <div class="header-actions">
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="text" id="searchInput" placeholder="Tim kiem agent...">
+      <input type="text" id="searchInput" placeholder="Tìm kiếm agent...">
     </div>
   </div>
 </div>
 
 <div class="stats-bar">
   <div class="stat-card">
-    <div class="stat-label">Tong Agent</div>
+    <div class="stat-label">Tổng Agent</div>
     <div class="stat-value accent" id="totalAgents">0</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">Dang Hoat Dong</div>
+    <div class="stat-label">Đang Hoạt Động</div>
     <div class="stat-value success" id="activeAgents">0</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">Phong Ban</div>
+    <div class="stat-label">Phòng Ban</div>
     <div class="stat-value gold" id="totalDepts">0</div>
   </div>
   <div class="stat-card">
-    <div class="stat-label">Skill Tich Hop</div>
+    <div class="stat-label">Skill Tích Hợp</div>
     <div class="stat-value" id="totalSkills">0</div>
   </div>
 </div>
 
 <div class="tabs">
-  <button class="tab active" data-view="agents">Danh Sach Agent</button>
-  <button class="tab" data-view="org">So Do To Chuc</button>
+  <button class="tab active" data-view="agents">Danh Sách Agent</button>
+  <button class="tab" data-view="org">Sơ Đồ Tổ Chức</button>
 </div>
 
 <div class="agents-view active" id="agentsView">
   <div class="view-controls">
-    <button class="filter-chip active" data-filter="all">Tat Ca</button>
-    <button class="filter-chip" data-filter="csuite">Ban Dieu Hanh</button>
-    <button class="filter-chip" data-filter="legal">Phap Che</button>
-    <button class="filter-chip" data-filter="finance">Tai Chinh</button>
-    <button class="filter-chip" data-filter="hr">Nhan Su</button>
+    <button class="filter-chip active" data-filter="all">Tất Cả</button>
+    <button class="filter-chip" data-filter="csuite">Ban Điều Hành</button>
+    <button class="filter-chip" data-filter="legal">Pháp Chế</button>
+    <button class="filter-chip" data-filter="finance">Tài Chính</button>
+    <button class="filter-chip" data-filter="hr">Nhân Sự</button>
     <button class="filter-chip" data-filter="marketing">Marketing</button>
-    <button class="filter-chip" data-filter="product">San Pham</button>
-    <button class="filter-chip" data-filter="data">Du Lieu</button>
+    <button class="filter-chip" data-filter="product">Sản Phẩm</button>
+    <button class="filter-chip" data-filter="data">Dữ Liệu</button>
     <span class="agent-count-label" id="agentCountLabel"></span>
   </div>
   <div id="agentsList"></div>
@@ -577,7 +577,7 @@ body {
   <div class="org-level">
     <div class="org-node ceo">
       <div class="org-node-title">CEO AI Agent</div>
-      <div class="org-node-role">Quan ly Doanh nghiep</div>
+      <div class="org-node-role">Quản lý Doanh nghiệp</div>
     </div>
   </div>
   <div class="org-connector"></div>
@@ -591,240 +591,240 @@ body {
 const DEPARTMENTS = [
   {
     id: 'csuite',
-    name: 'Ban Dieu Hanh (C-Suite)',
+    name: 'Ban Điều Hành (C-Suite)',
     icon: '⭐',
     color: 'var(--gold)',
     bgColor: 'var(--gold-soft)',
     agents: [
       {
         name: 'CEO AI Agent',
-        role: 'Tong Giam Doc AI',
-        desc: 'Quan ly chien luoc kinh doanh tong the, ra quyet dinh dieu hanh, phan tich co hoi thi truong va dat muc tieu tang truong.',
+        role: 'Tổng Giám Đốc AI',
+        desc: 'Quản lý chiến lược kinh doanh tổng thể, ra quyết định điều hành, phân tích cơ hội thị trường và đặt mục tiêu tăng trưởng.',
         status: 'active',
         skill: 'ceo-business-management',
-        tags: ['Chien luoc', 'Dieu hanh', 'Ra quyet dinh'],
+        tags: ['Chiến lược', 'Điều hành', 'Ra quyết định'],
         avatar: '👑'
       },
       {
         name: 'CMO AI Agent',
-        role: 'Giam Doc Marketing TCR',
-        desc: 'Xay dung chien luoc marketing, quan ly thuong hieu, toi uu hoa kenh truyen thong va do luong hieu qua chien dich.',
+        role: 'Giám Đốc Marketing TCR',
+        desc: 'Xây dựng chiến lược marketing, quản lý thương hiệu, tối ưu hóa kênh truyền thông và đo lường hiệu quả chiến dịch.',
         status: 'active',
         skill: 'cmo-tcr',
-        tags: ['Marketing', 'Thuong hieu', 'Growth'],
+        tags: ['Marketing', 'Thương hiệu', 'Growth'],
         avatar: '📢'
       },
       {
         name: 'CFO AI Agent',
-        role: 'Quan Tri Dong Tien TCR',
-        desc: 'Quan ly dong tien, lap ke hoach tai chinh, phan tich doanh thu-chi phi va toi uu hoa hieu qua su dung von.',
+        role: 'Quản Trị Dòng Tiền TCR',
+        desc: 'Quản lý dòng tiền, lập kế hoạch tài chính, phân tích doanh thu-chi phí và tối ưu hóa hiệu quả sử dụng vốn.',
         status: 'active',
         skill: 'quan-tri-dong-tien-tcr',
-        tags: ['Tai chinh', 'Dong tien', 'Ngan sach'],
+        tags: ['Tài chính', 'Dòng tiền', 'Ngân sách'],
         avatar: '💰'
       },
       {
         name: 'CHRO AI Agent',
-        role: 'Giam Doc Nhan Su TCR',
-        desc: 'Quan ly nhan su toan dien: tuyen dung, dao tao, danh gia hieu suat, chinh sach luong thuong va phat trien to chuc.',
+        role: 'Giám Đốc Nhân Sự TCR',
+        desc: 'Quản lý nhân sự toàn diện: tuyển dụng, đào tạo, đánh giá hiệu suất, chính sách lương thưởng và phát triển tổ chức.',
         status: 'active',
         skill: 'giam-doc-nhan-su-tcr',
-        tags: ['Nhan su', 'Tuyen dung', 'Van hoa'],
+        tags: ['Nhân sự', 'Tuyển dụng', 'Văn hóa'],
         avatar: '👥'
       }
     ]
   },
   {
     id: 'legal',
-    name: 'Phong Phap Che',
+    name: 'Phòng Pháp Chế',
     icon: '⚖️',
     color: 'var(--accent)',
     bgColor: 'var(--accent-soft)',
     agents: [
       {
-        name: 'Phap Che Doanh Nghiep',
-        role: 'Tu Van Phap Luat DN',
-        desc: 'Tu van phap ly doanh nghiep: hop dong, tranh chap, tuan thu phap luat, bao ve quyen loi phap ly cua cong ty.',
+        name: 'Pháp Chế Doanh Nghiệp',
+        role: 'Tư Vấn Pháp Luật DN',
+        desc: 'Tư vấn pháp lý doanh nghiệp: hợp đồng, tranh chấp, tuân thủ pháp luật, bảo vệ quyền lợi pháp lý của công ty.',
         status: 'active',
         skill: 'phap-che-doanh-nghiep',
-        tags: ['Hop dong', 'Tuan thu', 'Tranh chap'],
+        tags: ['Hợp đồng', 'Tuân thủ', 'Tranh chấp'],
         avatar: '📜'
       },
       {
-        name: 'Phap Che Co Phan',
-        role: 'Tu Van Co Phan & Dau Tu',
-        desc: 'Tu van ve co phan, co dong, phat hanh co phieu, quan he co dong va cac van de phap ly lien quan dau tu.',
+        name: 'Pháp Chế Cổ Phần',
+        role: 'Tư Vấn Cổ Phần & Đầu Tư',
+        desc: 'Tư vấn về cổ phần, cổ đông, phát hành cổ phiếu, quan hệ cổ đông và các vấn đề pháp lý liên quan đầu tư.',
         status: 'active',
         skill: 'phap-che-co-phan',
-        tags: ['Co phan', 'Co dong', 'Dau tu'],
+        tags: ['Cổ phần', 'Cổ đông', 'Đầu tư'],
         avatar: '🏛️'
       },
       {
-        name: 'Tu Van Luat Ca Nhan',
-        role: 'Ho Tro Phap Ly Ca Nhan',
-        desc: 'Tu van phap luat ca nhan cho thanh vien cong ty: hop dong lao dong, thue ca nhan, bao hiem, quyen loi.',
+        name: 'Tư Vấn Luật Cá Nhân',
+        role: 'Hỗ Trợ Pháp Lý Cá Nhân',
+        desc: 'Tư vấn pháp luật cá nhân cho thành viên công ty: hợp đồng lao động, thuế cá nhân, bảo hiểm, quyền lợi.',
         status: 'ready',
         skill: 'tu-van-luat-ca-nhan',
-        tags: ['Ca nhan', 'Lao dong', 'Bao hiem'],
+        tags: ['Cá nhân', 'Lao động', 'Bảo hiểm'],
         avatar: '👨‍⚖️'
       }
     ]
   },
   {
     id: 'finance',
-    name: 'Phong Tai Chinh - Ke Toan',
+    name: 'Phòng Tài Chính - Kế Toán',
     icon: '📊',
     color: '#16864E',
     bgColor: 'var(--success-soft)',
     agents: [
       {
-        name: 'Phan Tich Tai Chinh',
-        role: 'Bao Cao Tai Chinh',
-        desc: 'Lap va phan tich bao cao tai chinh, bang can doi ke toan, bao cao ket qua kinh doanh va luu chuyen tien te.',
+        name: 'Phân Tích Tài Chính',
+        role: 'Báo Cáo Tài Chính',
+        desc: 'Lập và phân tích báo cáo tài chính, bảng cân đối kế toán, báo cáo kết quả kinh doanh và lưu chuyển tiền tệ.',
         status: 'active',
         skill: 'finance:financial-statements',
-        tags: ['BCTC', 'Phan tich', 'Bao cao'],
+        tags: ['BCTC', 'Phân tích', 'Báo cáo'],
         avatar: '📈'
       },
       {
-        name: 'Ke Toan Tong Hop',
-        role: 'But Toan & Doi Soat',
-        desc: 'Nhap but toan, doi soat so sach, kiem tra chenh lech tai khoan va dam bao tinh chinh xac cua so ke toan.',
+        name: 'Kế Toán Tổng Hợp',
+        role: 'Bút Toán & Đối Soát',
+        desc: 'Nhập bút toán, đối soát sổ sách, kiểm tra chênh lệch tài khoản và đảm bảo tính chính xác của sổ kế toán.',
         status: 'active',
         skill: 'finance:journal-entry',
-        tags: ['But toan', 'Doi soat', 'So sach'],
+        tags: ['Bút toán', 'Đối soát', 'Sổ sách'],
         avatar: '📗'
       },
       {
-        name: 'Phan Tich Bien Dong',
-        role: 'So Sanh & Danh Gia',
-        desc: 'Phan tich bien dong chi phi, doanh thu giua cac ky, xac dinh nguyen nhan va de xuat giai phap toi uu.',
+        name: 'Phân Tích Biến Động',
+        role: 'So Sánh & Đánh Giá',
+        desc: 'Phân tích biến động chi phí, doanh thu giữa các kỳ, xác định nguyên nhân và đề xuất giải pháp tối ưu.',
         status: 'ready',
         skill: 'finance:variance-analysis',
-        tags: ['Bien dong', 'So sanh', 'Toi uu'],
+        tags: ['Biến động', 'So sánh', 'Tối ưu'],
         avatar: '🔍'
       },
       {
-        name: 'Kiem Toan Noi Bo',
-        role: 'Ho Tro Kiem Toan',
-        desc: 'Ho tro quy trinh kiem toan, kiem tra SOX compliance, danh gia rui ro va de xuat cai tien quy trinh.',
+        name: 'Kiểm Toán Nội Bộ',
+        role: 'Hỗ Trợ Kiểm Toán',
+        desc: 'Hỗ trợ quy trình kiểm toán, kiểm tra SOX compliance, đánh giá rủi ro và đề xuất cải tiến quy trình.',
         status: 'ready',
         skill: 'finance:audit-support',
-        tags: ['Kiem toan', 'SOX', 'Rui ro'],
+        tags: ['Kiểm toán', 'SOX', 'Rủi ro'],
         avatar: '✅'
       },
       {
-        name: 'Quan Ly Khoa So',
+        name: 'Quản Lý Khóa Sổ',
         role: 'Close Management',
-        desc: 'Quan ly quy trinh khoa so cuoi ky: checklist, deadline, phan cong nhiem vu va theo doi tien do.',
+        desc: 'Quản lý quy trình khóa sổ cuối kỳ: checklist, deadline, phân công nhiệm vụ và theo dõi tiến độ.',
         status: 'ready',
         skill: 'finance:close-management',
-        tags: ['Khoa so', 'Deadline', 'Checklist'],
+        tags: ['Khóa sổ', 'Deadline', 'Checklist'],
         avatar: '🔒'
       },
       {
-        name: 'Quan Ly Chi Phi Ads',
-        role: 'TMDT & Quang Cao',
-        desc: 'Theo doi va toi uu chi phi quang cao TMDT, phan tich ROAS, CPA va de xuat phan bo ngan sach hieu qua.',
+        name: 'Quản Lý Chi Phí Ads',
+        role: 'TMĐT & Quảng Cáo',
+        desc: 'Theo dõi và tối ưu chi phí quảng cáo TMĐT, phân tích ROAS, CPA và đề xuất phân bổ ngân sách hiệu quả.',
         status: 'active',
         skill: 'quan-ly-chi-phi-ads-tmdt',
-        tags: ['Ads', 'TMDT', 'ROAS'],
+        tags: ['Ads', 'TMĐT', 'ROAS'],
         avatar: '🛒'
       },
       {
-        name: 'Phan Tich Chung Khoan',
+        name: 'Phân Tích Chứng Khoán',
         role: 'VN Stock Analyst',
-        desc: 'Phan tich co phieu Viet Nam, dinh gia doanh nghiep, theo doi thi truong va de xuat chien luoc dau tu.',
+        desc: 'Phân tích cổ phiếu Việt Nam, định giá doanh nghiệp, theo dõi thị trường và đề xuất chiến lược đầu tư.',
         status: 'active',
         skill: 'vn-stock-analyst',
-        tags: ['Chung khoan', 'Dinh gia', 'Dau tu'],
+        tags: ['Chứng khoán', 'Định giá', 'Đầu tư'],
         avatar: '📉'
       }
     ]
   },
   {
     id: 'hr',
-    name: 'Phong Nhan Su',
+    name: 'Phòng Nhân Sự',
     icon: '👥',
     color: '#9333EA',
     bgColor: '#F3E8FF',
     agents: [
       {
-        name: 'Van Hoa Doanh Nghiep',
-        role: 'Xay Dung Van Hoa TCR',
-        desc: 'Xay dung va duy tri van hoa doanh nghiep, gia tri cot loi, chuong trinh gan ket nhan vien va moi truong lam viec.',
+        name: 'Văn Hóa Doanh Nghiệp',
+        role: 'Xây Dựng Văn Hóa TCR',
+        desc: 'Xây dựng và duy trì văn hóa doanh nghiệp, giá trị cốt lõi, chương trình gắn kết nhân viên và môi trường làm việc.',
         status: 'active',
         skill: 'van-hoa-doanh-nghiep-tcr',
-        tags: ['Van hoa', 'Gia tri', 'Gan ket'],
+        tags: ['Văn hóa', 'Giá trị', 'Gắn kết'],
         avatar: '🏠'
       },
       {
-        name: 'Tuyen Dung Pipeline',
-        role: 'Quan Ly Tuyen Dung',
-        desc: 'Quan ly pipeline tuyen dung, loc ho so, sap xep phong van va theo doi trang thai ung vien.',
+        name: 'Tuyển Dụng Pipeline',
+        role: 'Quản Lý Tuyển Dụng',
+        desc: 'Quản lý pipeline tuyển dụng, lọc hồ sơ, sắp xếp phỏng vấn và theo dõi trạng thái ứng viên.',
         status: 'ready',
         skill: 'human-resources:recruiting-pipeline',
-        tags: ['Tuyen dung', 'Ung vien', 'Pipeline'],
+        tags: ['Tuyển dụng', 'Ứng viên', 'Pipeline'],
         avatar: '🎯'
       },
       {
-        name: 'Danh Gia Nhan Vien',
+        name: 'Đánh Giá Nhân Viên',
         role: 'Performance Review',
-        desc: 'Ho tro danh gia hieu suat nhan vien: mau danh gia, tong hop feedback, de xuat muc tieu phat trien.',
+        desc: 'Hỗ trợ đánh giá hiệu suất nhân viên: mẫu đánh giá, tổng hợp feedback, đề xuất mục tiêu phát triển.',
         status: 'ready',
         skill: 'human-resources:performance-review',
-        tags: ['Danh gia', 'KPI', 'Phat trien'],
+        tags: ['Đánh giá', 'KPI', 'Phát triển'],
         avatar: '🏆'
       },
       {
-        name: 'Phan Tich Luong',
+        name: 'Phân Tích Lương',
         role: 'Comp & Benefits',
-        desc: 'Phan tich co cau luong, so sanh thi truong, de xuat dieu chinh va toi uu hoa chinh sach phuc loi.',
+        desc: 'Phân tích cơ cấu lương, so sánh thị trường, đề xuất điều chỉnh và tối ưu hóa chính sách phúc lợi.',
         status: 'ready',
         skill: 'human-resources:comp-analysis',
-        tags: ['Luong', 'Phuc loi', 'Thi truong'],
+        tags: ['Lương', 'Phúc lợi', 'Thị trường'],
         avatar: '💵'
       },
       {
         name: 'Onboarding Agent',
-        role: 'Tiep Nhan Nhan Vien Moi',
-        desc: 'Huong dan quy trinh onboarding, checklist nhiem vu, gioi thieu van hoa va ho tro nhan vien moi hoa nhap.',
+        role: 'Tiếp Nhận Nhân Viên Mới',
+        desc: 'Hướng dẫn quy trình onboarding, checklist nhiệm vụ, giới thiệu văn hóa và hỗ trợ nhân viên mới hòa nhập.',
         status: 'ready',
         skill: 'human-resources:onboarding',
-        tags: ['Onboarding', 'Hoa nhap', 'Checklist'],
+        tags: ['Onboarding', 'Hòa nhập', 'Checklist'],
         avatar: '🚀'
       },
       {
-        name: 'To Chuc Nhan Su',
+        name: 'Tổ Chức Nhân Sự',
         role: 'Org Planning',
-        desc: 'Lap ke hoach to chuc, co cau phong ban, headcount planning va phan tich nhu cau nhan luc.',
+        desc: 'Lập kế hoạch tổ chức, cơ cấu phòng ban, headcount planning và phân tích nhu cầu nhân lực.',
         status: 'ready',
         skill: 'human-resources:org-planning',
-        tags: ['To chuc', 'Headcount', 'Co cau'],
+        tags: ['Tổ chức', 'Headcount', 'Cơ cấu'],
         avatar: '📋'
       }
     ]
   },
   {
     id: 'marketing',
-    name: 'Phong Marketing',
+    name: 'Phòng Marketing',
     icon: '📣',
     color: '#DC2626',
     bgColor: '#FEE2E2',
     agents: [
       {
-        name: 'Chien Luoc Chien Dich',
+        name: 'Chiến Lược Chiến Dịch',
         role: 'Campaign Planning',
-        desc: 'Len ke hoach chien dich marketing: muc tieu, kenh, ngan sach, timeline va KPI do luong hieu qua.',
+        desc: 'Lên kế hoạch chiến dịch marketing: mục tiêu, kênh, ngân sách, timeline và KPI đo lường hiệu quả.',
         status: 'active',
         skill: 'marketing:campaign-plan',
-        tags: ['Chien dich', 'Ke hoach', 'KPI'],
+        tags: ['Chiến dịch', 'Kế hoạch', 'KPI'],
         avatar: '🎯'
       },
       {
-        name: 'Sang Tao Noi Dung',
+        name: 'Sáng Tạo Nội Dung',
         role: 'Content Creation',
-        desc: 'Sang tao noi dung da nen tang: bai viet, social media, email marketing, landing page va tai lieu truyen thong.',
+        desc: 'Sáng tạo nội dung đa nền tảng: bài viết, social media, email marketing, landing page và tài liệu truyền thông.',
         status: 'active',
         skill: 'marketing:content-creation',
         tags: ['Content', 'Social', 'Copywriting'],
@@ -832,53 +832,53 @@ const DEPARTMENTS = [
       },
       {
         name: 'SEO Analyst',
-        role: 'Phan Tich SEO',
-        desc: 'Kiem tra va toi uu SEO: phan tich tu khoa, on-page, technical SEO va de xuat cai tien thu hang.',
+        role: 'Phân Tích SEO',
+        desc: 'Kiểm tra và tối ưu SEO: phân tích từ khóa, on-page, technical SEO và đề xuất cải tiến thứ hạng.',
         status: 'ready',
         skill: 'marketing:seo-audit',
-        tags: ['SEO', 'Tu khoa', 'Thu hang'],
+        tags: ['SEO', 'Từ khóa', 'Thứ hạng'],
         avatar: '🔎'
       },
       {
         name: 'Email Marketing',
         role: 'Automation & Sequence',
-        desc: 'Thiet ke chuoi email tu dong: welcome, nurture, re-engagement va phan tich ti le mo, click, chuyen doi.',
+        desc: 'Thiết kế chuỗi email tự động: welcome, nurture, re-engagement và phân tích tỉ lệ mở, click, chuyển đổi.',
         status: 'ready',
         skill: 'marketing:email-sequence',
         tags: ['Email', 'Automation', 'Nurture'],
         avatar: '📧'
       },
       {
-        name: 'Bao Cao Marketing',
+        name: 'Báo Cáo Marketing',
         role: 'Performance Report',
-        desc: 'Tong hop va phan tich hieu qua marketing: traffic, conversion, CAC, LTV va ROI theo kenh.',
+        desc: 'Tổng hợp và phân tích hiệu quả marketing: traffic, conversion, CAC, LTV và ROI theo kênh.',
         status: 'ready',
         skill: 'marketing:performance-report',
-        tags: ['Bao cao', 'ROI', 'Analytics'],
+        tags: ['Báo cáo', 'ROI', 'Analytics'],
         avatar: '📊'
       },
       {
-        name: 'Thuong Hieu',
+        name: 'Thương Hiệu',
         role: 'Brand Review',
-        desc: 'Danh gia tinh nhat quan thuong hieu, huong dan brand guidelines va dam bao chat luong hien thi.',
+        desc: 'Đánh giá tính nhất quán thương hiệu, hướng dẫn brand guidelines và đảm bảo chất lượng hiển thị.',
         status: 'ready',
         skill: 'marketing:brand-review',
-        tags: ['Brand', 'Nhat quan', 'Guidelines'],
+        tags: ['Brand', 'Nhất quán', 'Guidelines'],
         avatar: '🎨'
       }
     ]
   },
   {
     id: 'product',
-    name: 'Phong San Pham',
+    name: 'Phòng Sản Phẩm',
     icon: '💡',
     color: '#0891B2',
     bgColor: '#E0F7FA',
     agents: [
       {
-        name: 'Viet Spec San Pham',
+        name: 'Viết Spec Sản Phẩm',
         role: 'PRD & Spec Writer',
-        desc: 'Viet tai lieu yeu cau san pham (PRD), user stories, acceptance criteria va technical spec chi tiet.',
+        desc: 'Viết tài liệu yêu cầu sản phẩm (PRD), user stories, acceptance criteria và technical spec chi tiết.',
         status: 'active',
         skill: 'product-management:write-spec',
         tags: ['PRD', 'User story', 'Spec'],
@@ -886,26 +886,26 @@ const DEPARTMENTS = [
       },
       {
         name: 'Sprint Planning',
-        role: 'Lap Ke Hoach Sprint',
-        desc: 'Ho tro lap ke hoach sprint: chia task, estimate, phan cong va can doi capacity cua team.',
+        role: 'Lập Kế Hoạch Sprint',
+        desc: 'Hỗ trợ lập kế hoạch sprint: chia task, estimate, phân công và cân đối capacity của team.',
         status: 'ready',
         skill: 'product-management:sprint-planning',
         tags: ['Sprint', 'Agile', 'Planning'],
         avatar: '🏃'
       },
       {
-        name: 'Phan Tich Metrics',
+        name: 'Phân Tích Metrics',
         role: 'Product Metrics Review',
-        desc: 'Phan tich metrics san pham: DAU, MAU, retention, funnel conversion va de xuat cai tien.',
+        desc: 'Phân tích metrics sản phẩm: DAU, MAU, retention, funnel conversion và đề xuất cải tiến.',
         status: 'ready',
         skill: 'product-management:metrics-review',
         tags: ['Metrics', 'Retention', 'Growth'],
         avatar: '📊'
       },
       {
-        name: 'Nghien Cuu Nguoi Dung',
+        name: 'Nghiên Cứu Người Dùng',
         role: 'User Research Synthesis',
-        desc: 'Tong hop ket qua nghien cuu nguoi dung, phan tich insight, tao persona va customer journey map.',
+        desc: 'Tổng hợp kết quả nghiên cứu người dùng, phân tích insight, tạo persona và customer journey map.',
         status: 'ready',
         skill: 'product-management:synthesize-research',
         tags: ['Research', 'Insight', 'Persona'],
@@ -913,8 +913,8 @@ const DEPARTMENTS = [
       },
       {
         name: 'Roadmap Agent',
-        role: 'Cap Nhat Roadmap',
-        desc: 'Quan ly va cap nhat product roadmap, uu tien feature, theo doi tien do va bao cao stakeholder.',
+        role: 'Cập Nhật Roadmap',
+        desc: 'Quản lý và cập nhật product roadmap, ưu tiên feature, theo dõi tiến độ và báo cáo stakeholder.',
         status: 'ready',
         skill: 'product-management:roadmap-update',
         tags: ['Roadmap', 'Priority', 'Timeline'],
@@ -924,24 +924,24 @@ const DEPARTMENTS = [
   },
   {
     id: 'data',
-    name: 'Phong Du Lieu & Phan Tich',
+    name: 'Phòng Dữ Liệu & Phân Tích',
     icon: '🖥️',
     color: '#7C3AED',
     bgColor: '#EDE9FE',
     agents: [
       {
-        name: 'Phan Tich Du Lieu',
+        name: 'Phân Tích Dữ Liệu',
         role: 'Data Analysis',
-        desc: 'Phan tich du lieu kinh doanh: EDA, thong ke mo ta, tuong quan va tao bao cao tu dong.',
+        desc: 'Phân tích dữ liệu kinh doanh: EDA, thống kê mô tả, tương quan và tạo báo cáo tự động.',
         status: 'active',
         skill: 'data:analyze',
-        tags: ['Analysis', 'EDA', 'Thong ke'],
+        tags: ['Analysis', 'EDA', 'Thống kê'],
         avatar: '🧮'
       },
       {
-        name: 'Truc Quan Hoa',
+        name: 'Trực Quan Hóa',
         role: 'Data Visualization',
-        desc: 'Tao bieu do va dashboard truc quan: chart, graph, heatmap va interactive report.',
+        desc: 'Tạo biểu đồ và dashboard trực quan: chart, graph, heatmap và interactive report.',
         status: 'ready',
         skill: 'data:data-visualization',
         tags: ['Chart', 'Dashboard', 'Visual'],
@@ -949,17 +949,17 @@ const DEPARTMENTS = [
       },
       {
         name: 'SQL Agent',
-        role: 'Truy Van Du Lieu',
-        desc: 'Viet va toi uu truy van SQL, lay du lieu tu co so du lieu va tao bao cao tu cac bang du lieu.',
+        role: 'Truy Vấn Dữ Liệu',
+        desc: 'Viết và tối ưu truy vấn SQL, lấy dữ liệu từ cơ sở dữ liệu và tạo báo cáo từ các bảng dữ liệu.',
         status: 'ready',
         skill: 'data:write-query',
         tags: ['SQL', 'Query', 'Database'],
         avatar: '🗄️'
       },
       {
-        name: 'Kiem Tra Du Lieu',
+        name: 'Kiểm Tra Dữ Liệu',
         role: 'Data Validation',
-        desc: 'Kiem tra chat luong du lieu: phat hien loi, trung lap, thieu du lieu va dam bao tinh nhat quan.',
+        desc: 'Kiểm tra chất lượng dữ liệu: phát hiện lỗi, trùng lập, thiếu dữ liệu và đảm bảo tính nhất quán.',
         status: 'ready',
         skill: 'data:validate-data',
         tags: ['Validation', 'Quality', 'Clean'],
@@ -1005,14 +1005,14 @@ function renderAgents(filterDept = 'all', searchQuery = '') {
               </div>
               <span class="agent-status ${a.status === 'active' ? 'status-active' : 'status-ready'}">
                 <span class="status-dot"></span>
-                ${a.status === 'active' ? 'Hoat dong' : 'San sang'}
+                ${a.status === 'active' ? 'Hoạt động' : 'Sẵn sàng'}
               </span>
             </div>
             <div class="agent-desc">${a.desc}</div>
             <div class="agent-tags">${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
             <div class="agent-footer">
               <span class="agent-skill">/${a.skill}</span>
-              <button class="btn-launch" onclick="alert('Go slash: /${a.skill}')">Khoi Chay</button>
+              <button class="btn-launch" onclick="alert('Gõ lệnh: /${a.skill}')">Khởi Chạy</button>
             </div>
           </div>
         `).join('')}
@@ -1021,7 +1021,7 @@ function renderAgents(filterDept = 'all', searchQuery = '') {
     container.appendChild(section);
   });
 
-  document.getElementById('agentCountLabel').textContent = `Hien thi ${totalVisible} agent`;
+  document.getElementById('agentCountLabel').textContent = `Hiển thị ${totalVisible} agent`;
 }
 
 function updateStats() {
