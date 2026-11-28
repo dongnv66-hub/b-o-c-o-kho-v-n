@@ -1,0 +1,330 @@
+{
+  "company": {
+    "name": "TCR Holdings",
+    "type": "Công ty phân phối mỹ phẩm & chăm sóc cá nhân",
+    "legal_entities": ["AURA", "Saka", "FRA", "TCR Distributing", "PDI"],
+    "brands": [
+      {"name": "Armaf", "category": "Nước hoa"},
+      {"name": "Marvis", "category": "Kem đánh răng cao cấp"},
+      {"name": "Vagisil", "category": "Chăm sóc vùng kín"},
+      {"name": "Dermedic", "category": "Dược mỹ phẩm"},
+      {"name": "Dr. Althea", "category": "Skincare Hàn Quốc"},
+      {"name": "Hetras", "category": "Chăm sóc da"},
+      {"name": "La Rive", "category": "Nước hoa"},
+      {"name": "Deo Klear", "category": "Khử mùi"}
+    ],
+    "sales_channels": [
+      "Ecommerce (Shopee, Lazada, TikTok Shop)",
+      "B2B Wholesale (Sỉ Online)",
+      "Modern Trade (MT - siêu thị, chuỗi)",
+      "General Trade (GT - đại lý truyền thống)",
+      "Affiliate",
+      "Livestream"
+    ]
+  },
+  "departments": {
+    "HCNS": {
+      "name": "Phòng Hành Chính Nhân Sự & Pháp Chế",
+      "source_spreadsheet": "1kX3bTg2C8U9I6gmNU8s77wkxLu8x2j3pA8FIRu5iN9g",
+      "sub_departments": {
+        "che_do_chinh_sach": {
+          "name": "Bộ phận Chế Độ Chính Sách",
+          "documents": [
+            {"type": "Báo cáo công việc tuần", "description": "Update chiều thứ 6 hàng tuần"},
+            {"type": "Báo cáo lương thưởng tháng", "description": "Chi phí sau kỳ lương tháng"},
+            {"type": "Báo cáo chi phí lương theo BL", "description": "Số tổng hợp từ BL"},
+            {"type": "Báo cáo hiệu suất", "description": "Từ tháng 3/2026, theo form Sếp Trang"},
+            {"type": "Đánh giá hiệu suất Designer", "description": "Từ tháng 3/2026, có link Netlify báo cáo"},
+            {"type": "Đánh giá hiệu suất Media", "description": "Từ tháng 3/2026"},
+            {"type": "Đánh giá hiệu suất đơn B2B", "description": "Từ tháng 4/2026"},
+            {"type": "Đánh giá hiệu suất đơn B2C", "description": "Từ tháng 4/2026"},
+            {"type": "Đánh giá hiệu suất team Sỉ", "description": "Từ tháng 4/2026, gộp team từ T7"},
+            {"type": "Báo cáo Ecom", "description": "Từ tháng 10/2026"},
+            {"type": "Báo cáo quý", "description": "Q1, Q2, Q3 2026 có link Netlify"},
+            {"type": "Hệ thống văn bản/quy chế nội bộ", "description": "Update hàng ngày"},
+            {"type": "Data Nhân sự", "description": "Dữ liệu NS mới/điều chỉnh nội bộ"},
+            {"type": "Data lương", "description": "NS mới/điều chỉnh lương thưởng"},
+            {"type": "BSC KPI tháng", "description": "T1-T10/2026 có file"},
+            {"type": "Đo lường định mức lao động", "description": "Từ T1/2026"}
+          ],
+          "data_months_available": "01/2026 - 10/2026"
+        },
+        "hc_mua_hang": {
+          "name": "Bộ phận Hành Chính Mua Hàng",
+          "documents": [
+            {"type": "Báo cáo công việc tuần"},
+            {"type": "Chi phí hành chính chi hàng tháng"},
+            {"type": "Theo dõi đặt hàng vật tư khuyến mại"},
+            {"type": "GIFTHUB các team"},
+            {"type": "BSC KPI tháng"}
+          ]
+        },
+        "tuyen_dung": {
+          "name": "Bộ phận Tuyển Dụng",
+          "documents": [
+            {"type": "BSC KPI tháng", "description": "Từ T5/2026"},
+            {"type": "Báo cáo tổng hợp tháng", "description": "T5-T10/2026"},
+            {"type": "Báo cáo CMS tuyển dụng", "description": "Thưởng tuyển dụng 2026"},
+            {"type": "Danh sách ứng viên", "description": "TUYỂN DỤNG TCR - 2026"},
+            {"type": "Báo cáo tuyển dụng 6 tháng đầu năm"},
+            {"type": "Tổng hợp nội dung đào tạo nhân sự liên phòng ban"}
+          ]
+        },
+        "phap_che": {
+          "name": "Bộ phận Pháp Chế",
+          "documents": [
+            {"type": "BSC KPI tháng"},
+            {"type": "Theo dõi tình trạng pháp lý các công ty"},
+            {"type": "Văn bản pháp luật trong hoạt động công ty"},
+            {"type": "Văn bản mới áp dụng trong tháng", "description": "T8-T11/2026"},
+            {"type": "Giấy phép các nhãn", "description": "CBMP, HĐ, LOA, DKNH hãng"},
+            {"type": "Hệ thống báo cáo pháp chế"},
+            {"type": "Checklist báo cáo công ty PDI"},
+            {"type": "Theo dõi hồ sơ công bố nộp Cục QLD"}
+          ]
+        }
+      }
+    },
+    "tai_chinh_ke_toan": {
+      "name": "Phòng Tài Chính - Kế Toán",
+      "source_spreadsheet": "1okAzicstpfsR0PzWeaj9X87bD0LDg4d0OWFCjc4zWOc",
+      "documents": [
+        {"type": "P&L", "link": "https://docs.google.com/spreadsheets/d/1B09Lv_wMoEub3hdKy3vwradQhtuD2vM3Lh4Ozzk3vC0/edit?gid=1903179014#gid=1903179014"},
+        {"type": "Báo cáo doanh thu hàng ngày", "link": "https://docs.google.com/spreadsheets/d/1n_0q_c4Sx_ODA8rmiPEhkQ-fPzi2CxE51Wld8VIedvc/edit?gid=2085984475#gid=2085984475"},
+        {"type": "Bảng lương công ty AURA", "link": "https://docs.google.com/spreadsheets/d/134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM/edit?pli=1&gid=1631894496#gid=1631894496"},
+        {"type": "Bảng lương công ty Saka", "link": "https://docs.google.com/spreadsheets/d/1_clDv53qryZIX_jsWXj1rhm6-bXmcZAAV-6M5nXAWVM/edit?gid=972877298#gid=972877298"},
+        {"type": "Bảng lương công ty FRA", "link": "https://docs.google.com/spreadsheets/d/1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY/edit?gid=309808932#gid=309808932"},
+        {"type": "Theo dõi nạp ads", "link": "https://docs.google.com/spreadsheets/d/1RLUq2tqcN2uHxQC6pdDI4aoG_JrAsTwShMJfUNonw_g/edit?gid=822312979#gid=822312979"},
+        {"type": "Theo dõi số dư các TK ngân hàng", "link": "https://docs.google.com/spreadsheets/d/1LEESEnr6fqMepEQLqwxFLTBySQt8TyqYiNadCjRzSKs/edit?gid=432548784#gid=432548784"},
+        {"type": "Theo dõi hợp đồng", "link": "https://docs.google.com/spreadsheets/d/1BuYi4S_C5Z45lQcJKeGi0YhjVnxa_GbC1-NZL3BYuv8/edit"},
+        {"type": "Báo cáo thu chi hàng ngày", "link": "https://docs.google.com/spreadsheets/d/1b6KIaGF3n-Uh_KP-Le-ZbP9Xg_dtAC2rFbAUoCAJx88/edit?gid=936757166#gid=936757166"},
+        {"type": "Thông tin đăng nhập các công ty", "link": "https://docs.google.com/spreadsheets/d/1APxduBZop48wTH0bASdtOtwUDskIwv2p/edit?gid=1020076795#gid=1020076795"},
+        {"type": "CASH GPS - Dự báo dòng tiền TCR 2026", "link": "https://docs.google.com/spreadsheets/d/1RBvJFXyBNim3VHG2Rlzs9WOqGUUg0hBR/edit?gid=1898222075#gid=1898222075"},
+        {"type": "Báo cáo công nợ hàng ngày", "link": "https://docs.google.com/spreadsheets/d/1GKYFnfqhQYNT-DLcXOgNN75isdkBEk9lQE94_Z53DvA/edit"},
+        {"type": "Bảng lương công ty TCR Distributing", "link": "https://docs.google.com/spreadsheets/d/1cLGPt5beRHJEQ0MIzFi76d5KNlJG755O/edit?gid=462832501#gid=462832501"}
+      ]
+    },
+    "mua_hang": {
+      "name": "Phòng Mua Hàng",
+      "source_spreadsheet": "1ZRCU_VL2tQjjOpBUYiJAHU5YWzIijjre6QIy4JmhLdY",
+      "documents": [
+        {"type": "Tài liệu chung PMH", "items": [
+          "Theo dõi công nợ NCC 2026",
+          "Theo dõi hàng về 2026",
+          "FORECAST 2027",
+          "Khung quy định thời gian order 2027",
+          "Tài liệu đào tạo"
+        ]},
+        {"type": "ARMAF", "items": ["Chứng từ Armaf", "ARMAF Order 2026", "Danh sách SP có công bố"]},
+        {"type": "MARVIS", "items": ["Marvis Bill", "Marvis Invoice 2025"]},
+        {"type": "DEOKLEAR", "items": ["TCR Order PO - Bank"]}
+      ]
+    },
+    "ecom": {
+      "name": "Phòng Ecommerce",
+      "source_spreadsheet": "1UjTgFxb5WevLQ1sTgFB6VyEzVGVOrwyiOtK5Vxmd3so",
+      "sub_teams": {
+        "obm_vagisil_hetras": {
+          "name": "OBM Vagisil + Hetras (Nga)",
+          "documents": [
+            {"type": "File Plan hàng tháng", "brands": ["Vagisil", "Hetras"]},
+            {"type": "Checklist campaign"},
+            {"type": "Quy trình order traffic"},
+            {"type": "Quy trình đo lường hiệu quả booking branding"}
+          ]
+        },
+        "team_vhs": {
+          "name": "Team VHS (Hà & Chi)",
+          "documents": [
+            {"type": "Ecommerce Plan 2026"},
+            {"type": "Báo cáo sales ecommerce hàng ngày"},
+            {"type": "Checklist tài khoản Ecom TCR"},
+            {"type": "Tổng hợp quy trình VHS"},
+            {"type": "Sản lượng Ecom 2026"}
+          ]
+        },
+        "ads": {
+          "name": "Team Ads",
+          "documents": [
+            {"type": "REPORT SALES ECOMMERCE", "description": "Chi phí, doanh thu từng nhãn theo ngày/tháng/quý"},
+            {"type": "Report Ads Daily", "description": "Chi phí kênh vệ tinh, Hetras"},
+            {"type": "Plan Ads Ecom 2026", "description": "Mục tiêu và kết quả QC Armaf, Marvis, Vagisil, Hetras"},
+            {"type": "Report Content Marketing", "description": "Hiệu quả Content quảng cáo"},
+            {"type": "REPORT LIVESTREAM", "description": "Hiệu quả Livestream qua các phiên"},
+            {"type": "Dashboard Livestream Inhouse", "link": "https://datastudio.google.com/u/0/reporting/640ee42a-b08e-42bc-8c85-d13ac0f5e543/page/p_nxf8r9yt8d/edit"}
+          ]
+        },
+        "cskh": {
+          "name": "Chăm Sóc Khách Hàng",
+          "documents": [
+            {"type": "Thông tin sản phẩm TCR"},
+            {"type": "BC Xử lý đơn hàng & CSKH", "description": "Khiếu nại hàng tháng"},
+            {"type": "Báo cáo kho MB", "description": "Phân loại hàng hoàn kho HN"}
+          ]
+        },
+        "livestream": {
+          "name": "Team Livestream",
+          "documents": [
+            {"type": "Report Livestream TCR 2026"},
+            {"type": "File training sản phẩm"},
+            {"type": "Quy trình tuyển dụng & đào tạo host"},
+            {"type": "Quy trình nhân viên Livestream fulltime"},
+            {"type": "Điểm hòa vốn Livestream 2026"}
+          ]
+        },
+        "affiliate": {
+          "name": "Team Affiliate",
+          "documents": [
+            {"type": "Báo cáo daily AFF"},
+            {"type": "Báo cáo AFF hàng tháng"},
+            {"type": "Listing brands", "brands": ["Vagisil", "Armaf", "La Rive", "Marvis", "Dr. Althea", "Dermedic", "Deo Klear"]}
+          ]
+        },
+        "obm_demedic": {
+          "name": "OBM Demedic & Dr.Althea (V.Anh)",
+          "documents": [
+            {"type": "Dermedic - File Plan Định Kỳ", "description": "Plan tổng thể Marketing + Tài Chính theo quý"},
+            {"type": "Dermedic - Target & Mục tiêu Ecom", "description": "Theo từng tháng"},
+            {"type": "Dermedic - File Forecast xin hàng"},
+            {"type": "Dermedic - Checklist Campaign", "status": "Chưa update"},
+            {"type": "Dr.Althea - File Plan Định Kỳ"}
+          ]
+        }
+      }
+    },
+    "mkt": {
+      "name": "Phòng Marketing & Truyền Thông",
+      "source_spreadsheet": "1kLMgzx2JZoV38bOe6Mc5MW9UOJ0QvphOX3dH7nWBxNc",
+      "sub_teams": {
+        "marvis": {
+          "name": "MKT Marvis",
+          "drive": "https://drive.google.com/drive/folders/1UWnHpbVFy-L5mjg7MSv-TZY_A2O7B842",
+          "note": "Cần check lại files con thuộc quyền sở hữu cá nhân"
+        },
+        "armaf": {
+          "name": "MKT Armaf",
+          "documents": [
+            {"type": "Tổng quan dữ liệu thương hiệu ARMAF"},
+            {"type": "ARMAF DATA REPORT"},
+            {"type": "ARMAF PLAN 2026"}
+          ]
+        },
+        "vagisil": {
+          "name": "MKT Vagisil",
+          "documents": [
+            {"type": "Brand Vagisil", "description": "Giấy công bố, nghiên cứu, chứng nhận, portfolio"},
+            {"type": "VAGISIL MKT", "description": "Báo cáo, KPI, plan"}
+          ]
+        },
+        "design": {
+          "name": "Team Design",
+          "documents": [
+            {"type": "Folder trả order", "link": "https://drive.google.com/drive/u/0/folders/1xZDbgX20ywAChVXCMUryN8qn5Kjkg08P"}
+          ]
+        },
+        "media": {
+          "name": "Team Media",
+          "documents": [
+            {"type": "File order media tổng", "description": "Public cho các team khác order", "link": "https://docs.google.com/spreadsheets/d/14gE9DOP-iuY-GKgLAvnDKHmhSg_q4HCKLl8puzbmx94/edit?gid=1401284302#gid=1401284302"},
+            {"type": "Tổng hợp ấn phẩm tất cả brand", "link": "https://drive.google.com/drive/folders/1QPzcJYOu0KvU0_EcZxQ2tOEpr2w1jyki"},
+            {"type": "Báo cáo, BSC, kế hoạch sản xuất"}
+          ]
+        },
+        "dermedic_althea": {
+          "name": "MKT Dermedic & Dr.Althea",
+          "documents": [
+            {"type": "Dermedic Plan Định Kỳ", "link": "https://docs.google.com/spreadsheets/d/1uGXRFH2I4KdctBI0e0Tq9xCyiC5MrMROl4ox6wFg6CE/edit?usp=sharing"},
+            {"type": "Dermedic Target Marketing tháng", "link": "https://docs.google.com/spreadsheets/d/14uJfvFAdYcXWzk1rvosLM_WPGvWpUILCcBRfaOBgD7g/edit?gid=0#gid=0"},
+            {"type": "Dermedic Forecast xin hàng"},
+            {"type": "Drive Marketing Dermedic", "link": "https://drive.google.com/drive/folders/1f7v5iteXcSNnPayzt-bn_c6BIY5PNz2G"},
+            {"type": "Dermedic Brand Materials", "link": "https://docs.google.com/spreadsheets/d/1ASmLISGGU0N5V6yoiyRXnyjnaWZ0dgUjJVI8coKfN3s/edit?usp=sharing"},
+            {"type": "Dr.Althea Plan Định Kỳ", "link": "https://docs.google.com/spreadsheets/d/1vL9m9vvVJwsZ6dJ8lYKN7Q7r0aSFTgmj2-lBlG0ai4c/edit?gid=605050370#gid=605050370"},
+            {"type": "Drive Marketing Dr.Althea", "link": "https://drive.google.com/drive/folders/1drUFLLbUZnf2AUg2FT9guP9AyUaPdLuP"}
+          ]
+        },
+        "booking_branding": {
+          "name": "Team Booking Branding",
+          "documents": [
+            {"type": "Booking MARVIS", "link": "https://docs.google.com/spreadsheets/d/1RNjNz7MwuGGa-fRSL39Wx0hMUVApXGUDcnyifcfH_z8/edit?gid=1849187479#gid=1849187479"},
+            {"type": "Booking ARMAF", "link": "https://docs.google.com/spreadsheets/d/1fyYs7-UEQ4ysOEH9iJDld-V-Fmy8JSwrkut5uNl9GPI/edit?gid=1204413170#gid=1204413170"},
+            {"type": "Booking DERMEDIC", "link": "https://docs.google.com/spreadsheets/d/1xguxocd2T5bDL_fFXaWY2g7p6f_W8TQR1-gDeUGbtRU/edit?gid=293741903#gid=293741903"},
+            {"type": "Booking VAGISIL", "link": "https://docs.google.com/spreadsheets/d/1gQ-rESgLRE_De1iBHSGSKuBp2qfpopAbsJ3O_B59pmQ/edit?gid=865837736#gid=865837736"}
+          ]
+        },
+        "digital": {
+          "name": "Team Digital",
+          "documents": [
+            {"type": "Hệ thống tài khoản Digital", "link": "https://docs.google.com/spreadsheets/d/1yFlqZ5RZkvCZKHMEmxL5xQSj2MSe-AsV/edit"},
+            {"type": "Data lead sỉ Dermedic - Ads", "link": "https://docs.google.com/spreadsheets/d/1UoygRiwnV4B26_YMPxRg1hevEYbzPZsDi0IEEk1YQOY/edit"},
+            {"type": "Data lead sỉ Marvis - Ads", "link": "https://docs.google.com/spreadsheets/d/1Wu2Lv4yzCDmpW1PJCptK5JzLSEqVz9N7/edit"},
+            {"type": "Data lead sỉ Dr.Althea - Ads", "link": "https://docs.google.com/spreadsheets/d/1rnXAM1-w7MQGvyHabC0jQNDpLkznYSWV/edit"}
+          ]
+        }
+      }
+    },
+    "gt": {
+      "name": "Team GT (General Trade)",
+      "source_spreadsheet": "1gd5KMNcvFLTfAUh_W1Yb7Wf5oZAICu3UxMHxPnII6JY",
+      "status": "Đang check - A Vương xin nghỉ về quê",
+      "documents": []
+    },
+    "mt": {
+      "name": "Team MT (Modern Trade)",
+      "source_spreadsheet": "16M1BllrYED6zFe91HRsDXDuf49NYGHOKhSEofwWZ1bM",
+      "documents": [
+        {"type": "Promotion Tracking", "description": "Tổng hợp CTKM Q4 2026"},
+        {"type": "Contact list", "description": "Thông tin liên hệ khách hàng", "link": "https://docs.google.com/spreadsheets/d/1-r428wVnTzlOaMmyqso_KWFVxz37dhiDFPmoxwNSDPY/edit?gid=0#gid=0"},
+        {"type": "JD Planning MT", "description": "JD nhân viên Planning", "link": "https://drive.google.com/drive/folders/17-LXd6NzAJYEMr0DXMtphfcWayEJGhqP"},
+        {"type": "MT Store list", "description": "Danh sách cửa hàng MT đã bán + plan", "link": "https://docs.google.com/spreadsheets/d/1XJm9sjSkd8L5lufAc4eKmobnhy0hrAkT/edit?gid=749231520#gid=749231520"},
+        {"type": "Listing đầu việc", "description": "Quy trình, phân công, trách nhiệm MT", "link": "https://docs.google.com/spreadsheets/d/1UtjPbT2rhE8YAwUzlZv4AoLtTExve2b7/edit?gid=1665046122#gid=1665046122"},
+        {"type": "Theo dõi TTA MT", "description": "CK, chi phí từng KH trước đây", "link": "https://docs.google.com/spreadsheets/d/1AELuUDSQ5Kaw_KZFqvwpLjoEDS8TJx8D/edit?gid=916724498#gid=916724498"}
+      ]
+    },
+    "si": {
+      "name": "Team Kinh Doanh Sỉ",
+      "source_spreadsheet": "1QfGYtYSPOt7PgglhDk9ieDUvCVwKLq9KB8qMXmFVkqo",
+      "categories": {
+        "ban_hang": {
+          "name": "Bán hàng",
+          "documents": [
+            {"type": "Chính sách giá các nhãn 2026"},
+            {"type": "Forecast hàng 2026 (Sỉ Online)"},
+            {"type": "Forecast hàng 2027"},
+            {"type": "Báo giá SP có ảnh"},
+            {"type": "Chăm sóc KH hàng tháng (Đại lý)"},
+            {"type": "Tài liệu CSKH"}
+          ]
+        },
+        "bao_cao": {
+          "name": "Báo cáo",
+          "documents": [
+            {"type": "Doanh số kênh Sỉ 2026"},
+            {"type": "Báo cáo tháng", "months": "1-10/2026", "note": "Từ 3 nhãn lên 9 nhãn"},
+            {"type": "Báo cáo daily sale 2026"}
+          ]
+        },
+        "data_khach_hang": {
+          "name": "Data Khách Hàng",
+          "documents": [
+            {"type": "Danh sách khách sỉ"},
+            {"type": "Phân loại khách hàng Sỉ"},
+            {"type": "Data theo brand", "brands": ["Marvis", "Vagisil", "Dr. Althea", "Dermedic"]},
+            {"type": "Data KOL, sàn, FB (tự tìm)"},
+            {"type": "DS khách cũ công ty"}
+          ]
+        },
+        "nhan_su": {
+          "name": "Nhân sự",
+          "documents": [
+            {"type": "KNL Kinh doanh Sỉ Online - CSKH 2026"},
+            {"type": "Bộ câu hỏi phỏng vấn khung năng lực"}
+          ]
+        }
+      }
+    }
+  },
+  "master_link": "https://docs.google.com/spreadsheets/d/1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk/edit",
+  "data_loaded_at": "2026-11-28",
+  "total_departments": 8,
+  "total_documents_cataloged": "100+"
+}
