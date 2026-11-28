@@ -2,7 +2,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* TCR Master Report — financial/operational dashboard with editorial clarity */
 :root {
   --bg: #FAFAF9;
   --surface: #FFFFFF;
@@ -80,6 +79,7 @@ h3 { font-size: 1rem; font-weight: 600; }
 .tag-green { background: var(--green-bg); color: var(--green); }
 .tag-red { background: var(--red-bg); color: var(--red); }
 .tag-amber { background: var(--amber-bg); color: var(--amber); }
+.tag-blue { background: var(--accent-light); color: var(--accent); }
 .section { margin-bottom: 2rem; }
 .section-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
 .section-num { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--accent); background: var(--accent-light); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -99,6 +99,7 @@ tr:last-child td { border-bottom: none; }
 .alert-red { background: var(--red-bg); border-left: 4px solid var(--red); }
 .alert-amber { background: var(--amber-bg); border-left: 4px solid var(--amber); }
 .alert-green { background: var(--green-bg); border-left: 4px solid var(--green); }
+.alert-blue { background: var(--accent-light); border-left: 4px solid var(--accent); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: 1fr 1fr; } }
 .bar-chart { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -110,11 +111,16 @@ tr:last-child td { border-bottom: none; }
 .footer { padding: 1.5rem 0; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--fg-muted); text-align: center; margin-top: 2rem; }
 ul { padding-left: 1.25rem; margin: 0.5rem 0; }
 li { margin-bottom: 0.25rem; font-size: 0.85rem; }
+.progress-bar { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0; }
+.progress-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; }
+.stat-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.stat-row:last-child { border-bottom: none; }
 </style>
 
 <div class="header">
   <h1>Tổng Hợp Dữ Liệu Các Phòng Ban — TCR Holdings</h1>
-  <p>Kỳ báo cáo: T8 — T11/2026 &nbsp;|&nbsp; Ngày lập: 28/11/2026 &nbsp;|&nbsp; Nguồn: Google Sheets nội bộ (8 phòng ban)</p>
+  <p>Kỳ báo cáo: T8 — T11/2026 &nbsp;|&nbsp; Ngày lập: 28/11/2026 &nbsp;|&nbsp; Nguồn: 71 Google Sheets, 8 phòng ban &nbsp;|&nbsp; Master Data v2.0</p>
 </div>
 
 <!-- KPI Summary -->
@@ -135,19 +141,19 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
     <div class="sub">TikTok 78% · Shopee 22%</div>
   </div>
   <div class="kpi">
-    <div class="label">Chi phí lương/tháng</div>
-    <div class="value">1,89 <span style="font-size:0.9rem">tỷ</span></div>
-    <div class="sub">3/5 pháp nhân (thiếu AURA, FRA)</div>
+    <div class="label">Chi phí lương T10</div>
+    <div class="value">2,28 <span style="font-size:0.9rem">tỷ</span></div>
+    <div class="sub">3,4% / doanh thu · 5 pháp nhân</div>
   </div>
   <div class="kpi">
-    <div class="label">Nhân sự TCR Distributing</div>
-    <div class="value">~100</div>
-    <div class="sub">85 chính thức + 15 CTV</div>
+    <div class="label">Nhân sự T10/2026</div>
+    <div class="value">146</div>
+    <div class="sub"><span class="tag tag-green">+27%</span> từ T1 (115 NV)</div>
   </div>
   <div class="kpi">
-    <div class="label">Thương hiệu phân phối</div>
-    <div class="value">8+</div>
-    <div class="sub">Armaf dẫn đầu 38% DT</div>
+    <div class="label">Ecom Seller Accounts</div>
+    <div class="value">29</div>
+    <div class="sub">TikTok · Shopee · Lazada</div>
   </div>
 </div>
 
@@ -156,7 +162,10 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   <strong>Cảnh báo từ CFO:</strong> Nợ gốc Q1/2027 ~67,8 tỷ (T1: 50,65 tỷ chưa có KH đáo hạn). Cash runway chỉ 1-3 tuần. DSCR &lt; 1x. Cần hồ sơ đáo hạn trước 20/12.
 </div>
 <div class="alert alert-amber">
-  <strong>Rủi ro kinh doanh:</strong> Dr. Althea sụt giảm 55% (6,5→2,9 tỷ). Kênh MT chỉ đạt 5-15% KH. GT biến động không ổn định.
+  <strong>3 cảnh báo tự động:</strong> (1) Marvis TikTok Ads vượt dự toán +11,4% (319M/286M). (2) Ecom T10 vượt Plan +14,4% (25,6 tỷ / 22,3 tỷ). (3) Dr. Althea sụt giảm -55,7% (6,5→2,9 tỷ T8→T10).
+</div>
+<div class="alert alert-blue">
+  <strong>Master Data:</strong> 71 spreadsheets theo dõi, 44 đọc được, 26 bị khoá, 5 file Office. Cảnh báo tự động khi DT thay đổi >5%, Ads vượt >10%, Lương >3%.
 </div>
 
 <!-- 1. Revenue by Channel -->
@@ -164,16 +173,17 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   <div class="section-header"><div class="section-num">1</div><h2>Doanh Thu Theo Kênh Bán</h2></div>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Kênh</th><th class="text-right">T8/2026</th><th class="text-right">T9/2026</th><th class="text-right">T10/2026</th><th class="text-right">Tỷ trọng</th><th>Xu hướng</th></tr></thead>
+      <thead><tr><th>Kênh</th><th class="text-right">T8/2026</th><th class="text-right">T9/2026</th><th class="text-right">T10/2026</th><th class="text-right">T11* (3w)</th><th class="text-right">Tỷ trọng</th><th>Xu hướng</th></tr></thead>
       <tbody>
-        <tr><td class="bold">Sỉ Online</td><td class="text-right">29,05 tỷ</td><td class="text-right">29,44 tỷ</td><td class="text-right bold">32,02 tỷ</td><td class="text-right">47%</td><td><span class="tag tag-green">+10%</span></td></tr>
-        <tr><td class="bold">Ecommerce</td><td class="text-right">20,53 tỷ</td><td class="text-right">22,62 tỷ</td><td class="text-right bold">25,56 tỷ</td><td class="text-right">38%</td><td><span class="tag tag-green">+24%</span></td></tr>
-        <tr><td class="bold">Modern Trade</td><td class="text-right">5,01 tỷ</td><td class="text-right">7,98 tỷ</td><td class="text-right bold">7,31 tỷ</td><td class="text-right">11%</td><td><span class="tag tag-amber">Biến động</span></td></tr>
-        <tr><td class="bold">General Trade</td><td class="text-right">2,95 tỷ</td><td class="text-right">1,75 tỷ</td><td class="text-right bold">3,06 tỷ</td><td class="text-right">4%</td><td><span class="tag tag-amber">Bất ổn</span></td></tr>
-        <tr style="background:var(--accent-light)"><td class="bold">Tổng</td><td class="text-right bold">57,55 tỷ</td><td class="text-right bold">61,80 tỷ</td><td class="text-right bold">67,95 tỷ</td><td class="text-right bold">100%</td><td><span class="tag tag-green">+18%</span></td></tr>
+        <tr><td class="bold">Sỉ Online</td><td class="text-right">29,05 tỷ</td><td class="text-right">29,44 tỷ</td><td class="text-right bold">32,02 tỷ</td><td class="text-right">17,35 tỷ</td><td class="text-right">47%</td><td><span class="tag tag-green">+10%</span></td></tr>
+        <tr><td class="bold">Ecommerce</td><td class="text-right">20,53 tỷ</td><td class="text-right">22,62 tỷ</td><td class="text-right bold">25,56 tỷ</td><td class="text-right">22,80 tỷ</td><td class="text-right">38%</td><td><span class="tag tag-green">+24%</span></td></tr>
+        <tr><td class="bold">Modern Trade</td><td class="text-right">5,01 tỷ</td><td class="text-right">7,98 tỷ</td><td class="text-right bold">7,31 tỷ</td><td class="text-right">3,80 tỷ</td><td class="text-right">11%</td><td><span class="tag tag-amber">Biến động</span></td></tr>
+        <tr><td class="bold">General Trade</td><td class="text-right">2,95 tỷ</td><td class="text-right">1,75 tỷ</td><td class="text-right bold">3,06 tỷ</td><td class="text-right">1,41 tỷ</td><td class="text-right">4%</td><td><span class="tag tag-amber">Bất ổn</span></td></tr>
+        <tr style="background:var(--accent-light)"><td class="bold">Tổng</td><td class="text-right bold">57,55 tỷ</td><td class="text-right bold">61,80 tỷ</td><td class="text-right bold">67,95 tỷ</td><td class="text-right bold">45,35 tỷ</td><td class="text-right bold">100%</td><td><span class="tag tag-green">+18%</span></td></tr>
       </tbody>
     </table>
   </div>
+  <p style="font-size:0.8rem;color:var(--fg-muted)">T11 mới ~3 tuần. Ecom chiếm 50% T11 (mùa sale 11.11). DT 10 tháng tổng: 638,7 tỷ.</p>
 </div>
 
 <!-- 2. Revenue by Brand -->
@@ -206,23 +216,63 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
       </table>
     </div>
     <div>
-      <h3>7 Team Ecom</h3>
+      <h3>7 Team · 29 Seller Accounts</h3>
       <ul>
         <li><strong>Team VHS</strong> — Plan, Sales Report, Quy trình</li>
         <li><strong>OBM Vagisil+Hetras</strong> — Campaign, Booking</li>
-        <li><strong>OBM Demedic</strong> — Plan Marketing theo quý</li>
+        <li><strong>OBM Dermedic</strong> — Plan Marketing theo quý</li>
         <li><strong>Ads</strong> — Chi phí/DT, Plan Ads 2026</li>
         <li><strong>CSKH</strong> — Xử lý đơn, khiếu nại</li>
-        <li><strong>Livestream</strong> — Report, training host</li>
+        <li><strong>Livestream</strong> — KPI 128M, thực tế 426M (+332%)</li>
         <li><strong>Affiliate</strong> — 7 brand, BC daily</li>
       </ul>
     </div>
   </div>
 </div>
 
-<!-- 4. Ads -->
+<!-- 4. Ecom Plan vs Actual -->
 <div class="section">
-  <div class="section-header"><div class="section-num">4</div><h2>Chi Phí Quảng Cáo T11/2026</h2></div>
+  <div class="section-header"><div class="section-num">4</div><h2>Ecom Plan vs Thực Tế</h2></div>
+  <div class="two-col">
+    <div>
+      <h3>T10/2026 — Vượt Plan +14,4%</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Brand</th><th class="text-right">Plan</th><th class="text-right">Thực tế</th></tr></thead>
+          <tbody>
+            <tr><td class="bold">Armaf</td><td class="text-right">10,0 tỷ</td><td class="text-right text-green">—</td></tr>
+            <tr><td class="bold">Marvis</td><td class="text-right">5,8 tỷ</td><td class="text-right">—</td></tr>
+            <tr><td class="bold">Vagisil</td><td class="text-right">4,8 tỷ</td><td class="text-right">—</td></tr>
+            <tr><td>Hetras</td><td class="text-right">0,8 tỷ</td><td class="text-right">—</td></tr>
+            <tr><td>Dr. Althea</td><td class="text-right">0,5 tỷ</td><td class="text-right">—</td></tr>
+            <tr style="background:var(--accent-light)"><td class="bold">Tổng Ecom</td><td class="text-right bold">22,34 tỷ</td><td class="text-right bold text-green">25,56 tỷ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>T11/2026 — Đang đạt 91,9%</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Brand</th><th class="text-right">Plan T11</th><th class="text-right">Plan T12</th></tr></thead>
+          <tbody>
+            <tr><td class="bold">Armaf</td><td class="text-right">11,0 tỷ</td><td class="text-right">11,88 tỷ</td></tr>
+            <tr><td class="bold">Marvis</td><td class="text-right">6,5 tỷ</td><td class="text-right">6,90 tỷ</td></tr>
+            <tr><td class="bold">Vagisil</td><td class="text-right">5,0 tỷ</td><td class="text-right">5,40 tỷ</td></tr>
+            <tr><td>Hetras</td><td class="text-right">1,1 tỷ</td><td class="text-right">1,19 tỷ</td></tr>
+            <tr><td>Dr. Althea</td><td class="text-right">0,7 tỷ</td><td class="text-right">1,00 tỷ</td></tr>
+            <tr style="background:var(--accent-light)"><td class="bold">Tổng Ecom</td><td class="text-right bold">24,82 tỷ</td><td class="text-right bold">26,81 tỷ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.8rem;color:var(--fg-muted)">Tỷ trọng brand Ecom: Armaf 44,8% · Marvis 26,0% · Vagisil 21,5% · Hetras 3,6% · Dr. Althea 2,2%</p>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Ads -->
+<div class="section">
+  <div class="section-header"><div class="section-num">5</div><h2>Chi Phí Quảng Cáo T11/2026</h2></div>
   <div class="two-col">
     <div>
       <h3>TikTok Ads (~2,25 tỷ)</h3>
@@ -257,31 +307,82 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
       </div>
     </div>
   </div>
-  <p style="font-size:0.8rem;color:var(--fg-muted)">Armaf+Vagisil chiếm 72% ngân sách ads. Marvis TikTok vượt dự toán 11%. Hetras "ký sinh" trên BC Marvis cần tách riêng.</p>
+  <p style="font-size:0.8rem;color:var(--fg-muted)">Tổng ads T11: 2,89 tỷ. Marvis TikTok vượt dự toán 11,4%. Branding T10: 9 video, 2.8M views, CPV 31đ, ER 11,8%.</p>
 </div>
 
-<!-- 5. HR -->
+<!-- 6. Affiliate -->
 <div class="section">
-  <div class="section-header"><div class="section-num">5</div><h2>Nhân Sự & Chi Phí Lương</h2></div>
+  <div class="section-header"><div class="section-num">6</div><h2>Affiliate (7 Brands)</h2></div>
+  <div class="alert alert-green">
+    <strong>Livestream vượt KPI 332%:</strong> Mục tiêu T12 là 128,25 triệu, thực tế đã đạt 425,96 triệu.
+  </div>
   <div class="two-col">
     <div>
-      <h3>Chi phí lương theo pháp nhân</h3>
+      <h3>Hệ thống Affiliate</h3>
+      <ul>
+        <li><strong>Marvis</strong> — BC daily + branding</li>
+        <li><strong>Armaf</strong> — BC daily affiliate</li>
+        <li><strong>La Rive</strong> — BC daily affiliate</li>
+        <li><strong>Dr. Althea</strong> — BC daily affiliate</li>
+        <li><strong>Vagisil</strong> — BC daily affiliate (TCR)</li>
+        <li><strong>Dermedic</strong> — Permission denied</li>
+        <li><strong>Deo Klear</strong> — BC daily affiliate</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Marvis Branding T10</h3>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem">
+        <div class="stat-row"><span>Videos</span><span class="bold">9</span></div>
+        <div class="stat-row"><span>Tổng lượt xem</span><span class="bold">2.797.400</span></div>
+        <div class="stat-row"><span>Chi phí mỗi view (CPV)</span><span class="bold">31 VNĐ</span></div>
+        <div class="stat-row"><span>Engagement Rate</span><span class="bold text-green">11,8%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. HR -->
+<div class="section">
+  <div class="section-header"><div class="section-num">7</div><h2>Nhân Sự & Chi Phí Lương</h2></div>
+  <div class="two-col">
+    <div>
+      <h3>Tổng 10 tháng 2026</h3>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:1rem">
+        <div class="stat-row"><span>Tổng chi phí HR 10T</span><span class="bold">22,30 tỷ</span></div>
+        <div class="stat-row"><span>Tổng DT 10T</span><span class="bold">638,69 tỷ</span></div>
+        <div class="stat-row"><span>Tỷ lệ HR/DT</span><span class="bold text-green">3,49%</span></div>
+        <div class="stat-row"><span>Headcount T10</span><span class="bold">146 NV</span></div>
+        <div class="stat-row"><span>Tăng từ T1</span><span class="bold">+27% (115→146)</span></div>
+      </div>
+      <h3>Chi phí theo quý</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Quý</th><th class="text-right">Chi phí HR</th><th class="text-right">TB/tháng</th></tr></thead>
+          <tbody>
+            <tr><td>Q1/2026</td><td class="text-right">6,28 tỷ</td><td class="text-right">2,09 tỷ</td></tr>
+            <tr><td>Q2/2026</td><td class="text-right">6,56 tỷ</td><td class="text-right">2,19 tỷ</td></tr>
+            <tr><td>Q3/2026</td><td class="text-right">7,06 tỷ</td><td class="text-right">2,35 tỷ</td></tr>
+            <tr><td class="bold">T10 riêng</td><td class="text-right bold">2,28 tỷ</td><td class="text-right text-muted">3,40% DT</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>Chi phí theo pháp nhân (T10)</h3>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Pháp nhân</th><th class="text-right">Lương/tháng</th><th class="text-right">NV</th></tr></thead>
           <tbody>
             <tr><td class="bold">TCR Distributing</td><td class="text-right">1.684 tr</td><td class="text-right">~100</td></tr>
             <tr><td>Thương mại TTC</td><td class="text-right">147 tr</td><td class="text-right">~8</td></tr>
-            <tr><td>Saka</td><td class="text-right">55 tr</td><td class="text-right">3</td></tr>
-            <tr><td class="text-muted">AURA</td><td class="text-right text-muted">Chưa đọc</td><td class="text-right text-muted">—</td></tr>
-            <tr><td class="text-muted">FRA</td><td class="text-right text-muted">Chưa đọc</td><td class="text-right text-muted">—</td></tr>
-            <tr style="background:var(--accent-light)"><td class="bold">Tổng (3 cty)</td><td class="text-right bold">~1.886 tr</td><td class="text-right bold">~111</td></tr>
+            <tr><td>Saka</td><td class="text-right">59 tr</td><td class="text-right">3</td></tr>
+            <tr><td class="text-muted">AURA</td><td class="text-right text-muted">Khoá</td><td class="text-right text-muted">—</td></tr>
+            <tr><td class="text-muted">FRA</td><td class="text-right text-muted">Khoá</td><td class="text-right text-muted">—</td></tr>
+            <tr style="background:var(--accent-light)"><td class="bold">Tổng (3/5 cty)</td><td class="text-right bold">~1.890 tr</td><td class="text-right bold">~111</td></tr>
           </tbody>
         </table>
       </div>
-    </div>
-    <div>
-      <h3>Lương theo phòng ban (TCR Distributing)</h3>
+      <h3 style="margin-top:1rem">Lương theo PB (TCR Distributing)</h3>
       <div class="bar-chart">
         <div class="bar-row"><div class="bar-label" style="width:60px">TMĐT</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--accent)">394 tr</div></div><div class="bar-val">23 NV</div></div>
         <div class="bar-row"><div class="bar-label" style="width:60px">KD</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:#6366F1">308 tr</div></div><div class="bar-val">15 NV</div></div>
@@ -295,9 +396,9 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   </div>
 </div>
 
-<!-- 6. MT -->
+<!-- 8. MT -->
 <div class="section">
-  <div class="section-header"><div class="section-num">6</div><h2>Modern Trade (MT)</h2></div>
+  <div class="section-header"><div class="section-num">8</div><h2>Modern Trade (MT)</h2></div>
   <div class="alert alert-amber">
     <strong>Hiệu quả thấp:</strong> 47+ khách hàng (Guardian, Hasaki, GO, Lotte, Watsons, Sociolla, Pharmacity, FPT Long Châu...) nhưng DT chỉ chiếm 11% tổng. CFO khuyến nghị đánh giá giữ/cắt/thay đổi trước 15/12.
   </div>
@@ -314,22 +415,23 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   </div>
 </div>
 
-<!-- 7. Wholesale -->
+<!-- 9. Wholesale -->
 <div class="section">
-  <div class="section-header"><div class="section-num">7</div><h2>Kinh Doanh Sỉ</h2></div>
+  <div class="section-header"><div class="section-num">9</div><h2>Kinh Doanh Sỉ</h2></div>
   <div class="alert alert-green">
     <strong>Kênh mạnh nhất:</strong> Chiếm 47% tổng doanh thu, tăng đều 29→32 tỷ/tháng. Đã có Forecast 2027 và data KH phân loại theo brand.
   </div>
   <div class="two-col">
     <div>
-      <h3>Hệ thống tài liệu</h3>
+      <h3>Hệ thống tài liệu (23 file)</h3>
       <ul>
         <li>Chính sách giá 2026 (tất cả nhãn)</li>
         <li>Forecast 2026 + <strong>Forecast 2027</strong></li>
-        <li>Báo cáo tháng 1→10/2026 (3→9 nhãn)</li>
+        <li>Báo cáo tháng 1→10/2026</li>
         <li>Báo cáo daily sale 2026</li>
         <li>Phân loại KH Sỉ</li>
       </ul>
+      <p style="font-size:0.8rem;color:var(--red);margin-top:0.5rem">Toàn bộ 15 file data bị khoá — cần cấp Viewer</p>
     </div>
     <div>
       <h3>Data KH theo brand</h3>
@@ -345,9 +447,9 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
   </div>
 </div>
 
-<!-- 8. Legal -->
+<!-- 10. Legal -->
 <div class="section">
-  <div class="section-header"><div class="section-num">8</div><h2>Pháp Chế & Mua Hàng</h2></div>
+  <div class="section-header"><div class="section-num">10</div><h2>Pháp Chế & Mua Hàng</h2></div>
   <div class="two-col">
     <div>
       <h3>Pháp chế</h3>
@@ -356,45 +458,80 @@ li { margin-bottom: 0.25rem; font-size: 0.85rem; }
         <li>Giấy phép nhãn hàng: CBMP, HĐ, LOA, DKNH</li>
         <li>Hồ sơ công bố mỹ phẩm (Cục QLD)</li>
         <li>Checklist BC công ty PDI (vốn ĐTNN)</li>
-        <li>Văn bản mới T8-T11/2026 (docx)</li>
         <li>BSC KPI: T5-T10/2026</li>
       </ul>
     </div>
     <div>
-      <h3>Mua hàng</h3>
+      <h3>Mua hàng (6 file — tất cả khoá)</h3>
       <ul>
-        <li>Công nợ NCC 2026</li>
-        <li>Theo dõi hàng về 2026</li>
-        <li><strong>Forecast 2027</strong></li>
-        <li>Khung quy định thời gian order 2027</li>
-        <li>Chứng từ: Armaf, Marvis, DeoKlear</li>
-        <li>Tài liệu đào tạo PMH</li>
+        <li class="text-red">Công nợ NCC 2026</li>
+        <li class="text-red">Theo dõi hàng về 2026</li>
+        <li class="text-red">FORECAST 2027</li>
+        <li class="text-red">Khung order 2027</li>
+        <li class="text-red">Marvis Bill + Invoice</li>
+        <li class="text-muted">Tài liệu đào tạo PMH (đọc được)</li>
       </ul>
     </div>
   </div>
 </div>
 
-<!-- 9. Files not accessible -->
+<!-- 11. Files Access -->
 <div class="section">
-  <div class="section-header"><div class="section-num">9</div><h2>Files Chưa Truy Cập Được</h2></div>
+  <div class="section-header"><div class="section-num">11</div><h2>Files Chưa Truy Cập Được (26 file khoá + 5 Office)</h2></div>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>File</th><th>Phòng ban</th><th>Lý do</th><th>Giải pháp</th></tr></thead>
+      <thead><tr><th>Phòng ban</th><th class="text-right">Khoá</th><th class="text-right">Office</th><th>Files tiêu biểu</th><th>Ưu tiên</th></tr></thead>
       <tbody>
-        <tr><td>Báo cáo công nợ hàng ngày</td><td>TC-KT</td><td class="text-red">Permission denied</td><td>Cấp quyền Viewer</td></tr>
-        <tr><td>Theo dõi hợp đồng</td><td>TC-KT</td><td class="text-red">Permission denied</td><td>Cấp quyền Viewer</td></tr>
-        <tr><td>Bảng lương AURA</td><td>TC-KT</td><td class="text-red">Permission denied</td><td>Cấp quyền Viewer</td></tr>
-        <tr><td>Bảng lương FRA</td><td>TC-KT</td><td class="text-red">Permission denied</td><td>Cấp quyền Viewer</td></tr>
-        <tr><td>CASH GPS dự báo dòng tiền</td><td>TC-KT</td><td class="text-amber">File Office</td><td>Chuyển Google Sheets</td></tr>
-        <tr><td>Bảng lương TCR Distributing (riêng)</td><td>TC-KT</td><td class="text-amber">File Office</td><td>Chuyển Google Sheets</td></tr>
-        <tr><td>MT Store List</td><td>MT</td><td class="text-amber">File Office</td><td>Chuyển Google Sheets</td></tr>
-        <tr><td>Báo cáo tháng Sỉ (10 file)</td><td>Sỉ</td><td class="text-amber">File .pptx</td><td>Chuyển Google Slides</td></tr>
-        <tr><td>Digital MKT T11 (Facebook)</td><td>MKT</td><td class="text-muted">File trống</td><td>Chờ cập nhật</td></tr>
+        <tr><td class="bold">Ecom</td><td class="text-right text-red">13</td><td class="text-right">—</td><td>Plan Vagisil/Hetras, Ads Daily, Plan Ads 2026, CSKH, Content MKT</td><td><span class="tag tag-red">Cao</span></td></tr>
+        <tr><td class="bold">Mua Hàng</td><td class="text-right text-red">6</td><td class="text-right">—</td><td>Công nợ NCC, Hàng về, Forecast 2027, Khung order</td><td><span class="tag tag-red">Cao</span></td></tr>
+        <tr><td class="bold">TC-KT</td><td class="text-right text-red">4</td><td class="text-right text-amber">2</td><td>BC công nợ, Hợp đồng, Lương AURA/FRA, CASH GPS</td><td><span class="tag tag-red">Cao</span></td></tr>
+        <tr><td class="bold">HCNS</td><td class="text-right text-red">3</td><td class="text-right">—</td><td>BC HCNS T10, Data nhân sự, Data lương</td><td><span class="tag tag-amber">Trung bình</span></td></tr>
+        <tr><td class="bold">MT</td><td class="text-right">—</td><td class="text-right text-amber">1</td><td>MT Store List (.xlsx)</td><td><span class="tag tag-blue">Thấp</span></td></tr>
+        <tr><td class="bold">Sỉ</td><td class="text-right">—</td><td class="text-right text-amber">2</td><td>Báo cáo tháng (.pptx), Armaf order (.xlsx)</td><td><span class="tag tag-blue">Thấp</span></td></tr>
+        <tr style="background:var(--accent-light)"><td class="bold">Tổng</td><td class="text-right bold text-red">26</td><td class="text-right bold text-amber">5</td><td colspan="2">Cần cấp Viewer cho AI Office account</td></tr>
       </tbody>
     </table>
   </div>
 </div>
 
+<!-- 12. Master Data Coverage -->
+<div class="section">
+  <div class="section-header"><div class="section-num">12</div><h2>Master Data Coverage</h2></div>
+  <div class="two-col">
+    <div>
+      <h3>Link Registry</h3>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem">
+        <div class="stat-row"><span>Tổng Spreadsheet IDs</span><span class="bold">71</span></div>
+        <div class="stat-row"><span>Đọc được</span><span class="bold text-green">44</span></div>
+        <div class="stat-row"><span>Permission Denied</span><span class="bold text-red">26</span></div>
+        <div class="stat-row"><span>File Office (.xlsx/.pptx)</span><span class="bold text-amber">5</span></div>
+        <div class="stat-row"><span>Link ngoài (DataStudio, Drive)</span><span class="bold text-muted">2</span></div>
+        <div class="progress-bar">
+          <span style="font-size:0.75rem;color:var(--fg-muted)">Coverage</span>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:62%;background:var(--green)"></div>
+          </div>
+          <span style="font-size:0.75rem;font-weight:600">62%</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Scan Status (8/8 PB)</h3>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem">
+        <div class="stat-row"><span>Ecom</span><span><span class="tag tag-green">35 links</span> 13 denied</span></div>
+        <div class="stat-row"><span>HCNS</span><span><span class="tag tag-green">29 links</span> 3 denied</span></div>
+        <div class="stat-row"><span>Sỉ</span><span><span class="tag tag-amber">23 links</span> 15 denied</span></div>
+        <div class="stat-row"><span>MKT</span><span><span class="tag tag-green">15 links</span> tất cả OK</span></div>
+        <div class="stat-row"><span>Tài chính</span><span><span class="tag tag-green">13 links</span> 4 denied</span></div>
+        <div class="stat-row"><span>Mua Hàng</span><span><span class="tag tag-red">6 links</span> tất cả denied</span></div>
+        <div class="stat-row"><span>MT</span><span><span class="tag tag-green">6 links</span> tất cả OK</span></div>
+        <div class="stat-row"><span>GT</span><span><span class="tag tag-blue">0 links</span> partial read</span></div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.75rem"><strong>Cách hoạt động:</strong> Master Data (tcr-master-data.json) lưu cache toàn bộ số liệu. Lần sau chỉ cần so sánh thay đổi — không đọc lại 44 file nặng. Cảnh báo tự động: DT >5%, Ads >10%, Lương >3%, Ecom Plan >15%.</p>
+</div>
+
 <div class="footer">
-  TCR AI Office &nbsp;|&nbsp; Báo cáo tự động từ 8 phòng ban &nbsp;|&nbsp; 100+ tài liệu đã scan &nbsp;|&nbsp; 28/11/2026
+  TCR AI Office &nbsp;|&nbsp; 71 spreadsheets · 8 phòng ban · Master Data v2.0 &nbsp;|&nbsp; 28/11/2026
 </div>
