@@ -40,18 +40,18 @@
   },
   "cached_data": {
     "revenue": {
-      "source": "daily_revenue", "last_read": "2026-11-28",
+      "source": "daily_revenue", "last_read": "2026-11-29",
       "by_month": {
         "2026-08": {"total": 57546193953, "si_online": 29051064502, "ecom": 20529002768, "mt": 5014074008, "gt": 2952052675},
         "2026-09": {"total": 61799633014, "si_online": 29443843433, "ecom": 22623843032, "mt": 7980162136, "gt": 1751784413, "ecom_orders": 50802},
         "2026-10": {"total": 67949578830, "si_online": 32019870687, "ecom": 25555059823, "mt": 7311928054, "gt": 3062720267, "ecom_orders": 58384},
-        "2026-11": {"total": 45349813883, "si_online": 17348832375, "ecom": 22798145930, "mt": 3795081871, "gt": 1407753706, "ecom_orders": 49855, "note": "~3 tuần"}
+        "2026-11": {"total": 60637431977, "si_online": 27580220414, "ecom": 22812045210, "mt": 8033198179, "gt": 2211968173, "ecom_orders": 49855, "note": "Luỹ kế đến ngày báo cáo"}
       },
       "by_brand": {
         "2026-08": {"Armaf": 20850000000, "Marvis": 16310000000, "Dr. Althea": 6470000000, "Vagisil": 4850000000, "Hetras": 4430000000, "La Rive": 1770000000, "DeoKlear": 810000000},
         "2026-09": {"Armaf": 22720000000, "Marvis": 19750000000, "Dr. Althea": 6270000000, "Vagisil": 4980000000, "Hetras": 2670000000, "La Rive": 3090000000, "DeoKlear": 620000000},
         "2026-10": {"Armaf": 30030000000, "Marvis": 18600000000, "Dr. Althea": 2870000000, "Vagisil": 5420000000, "Hetras": 5210000000, "La Rive": 3270000000, "DeoKlear": 910000000, "Dermedic": 580000000},
-        "2026-11": {"Armaf": 20940000000, "Marvis": 11960000000, "Dr. Althea": 3100000000, "Vagisil": 4180000000, "Hetras": 2470000000, "La Rive": 770000000, "DeoKlear": 650000000, "Dermedic": 840000000, "note": "~3 tuần"}
+        "2026-11": {"Armaf": 28936078252, "Marvis": 16103805135, "Dr. Althea": 4188716246, "Vagisil": 4354735538, "Hetras": 2921304991, "La Rive": 1110609213, "DeoKlear": 714646222, "Dermedic": 1573943865, "Astrid": 658862418, "Nhan_khac": 74730096}
       }
     },
     "ecom_plan": {
@@ -63,7 +63,7 @@
       },
       "plan_vs_actual": {
         "2026-10": {"plan": 22335000000, "actual": 25555059823, "variance_pct": 14.4},
-        "2026-11": {"plan": 24820000000, "actual_so_far": 22798145930, "pct_achieved": 91.9}
+        "2026-11": {"plan": 24820000000, "actual_so_far": 22812045210, "pct_achieved": 91.9, "note": "Ecom only, tổng DT T11 = 60.64 tỷ"}
       },
       "brand_share_pct": {"Armaf": 44.77, "Marvis": 25.97, "Vagisil": 21.49, "Hetras": 3.58, "Dr_Althea": 2.24}
     },
