@@ -4,7 +4,7 @@
     "created_at": "2026-11-28T00:00:00+07:00",
     "last_updated": "2026-11-29T10:00:00+07:00",
     "description": "Master Data Cache — TCR Holdings. So sánh thay đổi & tránh đọc lại file nặng.",
-    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied"]
+    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found"]
   },
   "sources": {
     "master_listing": {"spreadsheet_id": "1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk", "status": "read", "sheets_count": 8},
@@ -124,8 +124,8 @@
     }
   },
   "access_issues": {
-    "last_checked": "2026-11-29",
-    "permission_denied_count": 14,
+    "last_checked": "2026-11-29T15:00:00+07:00",
+    "permission_denied_count": 19,
     "permission_denied": [
       {"id": "134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM", "title": "Bảng lương AURA", "dept": "TC-KT"},
       {"id": "1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY", "title": "Bảng lương FRA", "dept": "TC-KT"},
@@ -140,23 +140,22 @@
       {"id": "1UGAoo8Fq534qyQgEa0-xaGa0HPi46XW2-PnXSZvp8JQ", "title": "Plan Ads 2026", "dept": "Ecom"},
       {"id": "1ZYkHJrg85d25zhyV4Z0ebIEcZ406Ow__gSoixYnPL4Q", "title": "Content MKT", "dept": "Ecom"},
       {"id": "1XFQtcL2-5ubuaGLRevmImqVNDKLnaePHCrOQTUDKTcQ", "title": "CSKH report", "dept": "Ecom"},
-      {"id": "1225YsnL3J4adPelmwHaMoTgYfOaV89PsRypDDcMk7eo", "title": "Hoà vốn live", "dept": "Ecom"}
+      {"id": "1225YsnL3J4adPelmwHaMoTgYfOaV89PsRypDDcMk7eo", "title": "Hoà vốn live", "dept": "Ecom"},
+      {"id": "1WU98LgWY1aHiaOncwsywpMQuhZqvUe7jEeehc5HBhos", "title": "Marvis Bill", "dept": "Mua Hàng", "note": "was 'not found', now confirmed exists but denied"},
+      {"id": "1kxObXawPeYxy27nhKJh-ZDU7Re26IRQgnOIqvcmQitk", "title": "Marvis invoice", "dept": "Mua Hàng", "note": "was 'not found', now confirmed exists but denied"},
+      {"id": "1vAloXncU7fufN-ZtNiqnvm8x2kjX1NfvGLC_NPSlIXQ", "title": "T10 BC HCNS", "dept": "HCNS", "note": "was 'not found', now confirmed exists but denied"},
+      {"id": "1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI", "title": "Data nhân sự", "dept": "HCNS", "note": "was 'not found', now confirmed exists but denied"},
+      {"id": "1HcbxtJcYsI_DTsym1XOD60qtV8hIoJj5BVZ2Fd2bKzw", "title": "Data lương", "dept": "HCNS", "note": "was 'not found', now confirmed exists but denied"}
     ],
-    "document_not_found_count": 9,
-    "document_not_found": [
-      {"id": "17tc-u4M1kvQJfbbCx37r67Mhzy9fhM1x26BADujXkRw", "title": "Công nợ NCC", "dept": "Mua Hàng", "note": "ID có thể sai hoặc file đã xóa/đổi format"},
-      {"id": "1ViYa8_F9CtgWC42DYh3557DijwtA7r_oGtSBL6L7kl4", "title": "Hàng về 2026", "dept": "Mua Hàng", "note": "ID có thể sai hoặc file đã xóa/đổi format"},
-      {"id": "1aY6XXRzpSPAQA5bwvpHezb6k6h17-D6vIvfT0pAUUT0", "title": "FORECAST 2027", "dept": "Mua Hàng", "note": "ID có thể sai hoặc file đã xóa/đổi format"},
-      {"id": "1-A03xZ1JrAJDoMzYH0hzsuKZoesO0DxjKIT8h_ASzL4", "title": "Khung order 2027", "dept": "Mua Hàng", "note": "ID có thể sai hoặc file đã xóa/đổi format"},
-      {"id": "1WU98LgWY1aHiaOncwsywpMQuhZqvUe7jEeehc5HBhos", "title": "Marvis Bill", "dept": "Mua Hàng", "note": "ID có thể sai hoặc file đã xóa/đổi format"},
-      {"id": "1kxObXawPeYxy27nhKJh-ZDU7Re26IRQgnOIqvcmQitk", "title": "Marvis invoice", "dept": "Mua Hàng", "note": "ID có thể sai hoặc file đã xóa/đổi format"},
-      {"id": "1vAloXncU7fufN-ZtNiqnvm8x2kjX1NfvGLC_NPSlIXQ", "title": "T10 BC HCNS", "dept": "HCNS", "note": "ID có thể sai hoặc file đã xóa/đổi format"},
-      {"id": "1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI", "title": "Data nhân sự", "dept": "HCNS", "note": "ID có thể sai hoặc file đã xóa/đổi format"},
-      {"id": "1HcbxtJcYsI_DTsym1XOD60qtV8hIoJj5BVZ2Fd2bKzw", "title": "Data lương", "dept": "HCNS", "note": "ID có thể sai hoặc file đã xóa/đổi format"}
-    ],
+    "document_not_found_count": 0,
+    "document_not_found": [],
     "newly_accessible": [
       {"id": "1Mv9UTlzDeuZKHTn_Izdvjsk0G7kwQIprbpihWcumd5k", "title": "Tuyển host", "dept": "Ecom", "sheets": 3, "unlocked_at": "2026-11-29"},
-      {"id": "1S5LpyHEFnpvWi8DY3Tt514UpYe2HzdVd90KDNvsApX0", "title": "QT NV Live", "dept": "Ecom", "sheets": 5, "unlocked_at": "2026-11-29"}
+      {"id": "1S5LpyHEFnpvWi8DY3Tt514UpYe2HzdVd90KDNvsApX0", "title": "QT NV Live", "dept": "Ecom", "sheets": 5, "unlocked_at": "2026-11-29"},
+      {"id": "17tc-u4M1kvQJfbbCx37r67Mhzy9fhM1x26BADujXkRw", "title": "Công nợ NCC", "dept": "Mua Hàng", "sheets": 14, "unlocked_at": "2026-11-29"},
+      {"id": "1ViYa8_F9CtgWC42DYh3557DijwtA7r_oGtSBL6L7kl4", "title": "Hàng về 2026", "dept": "Mua Hàng", "sheets": 16, "unlocked_at": "2026-11-29"},
+      {"id": "1aY6XXRzpSPAQA5bwvpHezb6k6h17-D6vIvfT0pAUUT0", "title": "FORECAST 2027", "dept": "Mua Hàng", "sheets": 10, "unlocked_at": "2026-11-29"},
+      {"id": "1-A03xZ1JrAJDoMzYH0hzsuKZoesO0DxjKIT8h_ASzL4", "title": "Khung order 2027", "dept": "Mua Hàng", "sheets": 3, "unlocked_at": "2026-11-29"}
     ],
     "office_files_count": 5,
     "external_links_count": 2
@@ -173,12 +172,12 @@
   },
   "links_registry": {
     "status": "complete",
-    "last_scan": "2026-11-28",
+    "last_scan": "2026-11-29",
     "departments_scanned": "8/8",
     "total_unique_ids": 71,
-    "readable": 47,
-    "permission_denied": 14,
-    "document_not_found": 9,
+    "readable": 51,
+    "permission_denied": 19,
+    "document_not_found": 0,
     "office_files": 5,
     "external": 2
   }
