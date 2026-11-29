@@ -1,0 +1,573 @@
+<title>TCR PnL T1-T10/2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* Layout: single-column scroll with KPI tiles, charts, and tables */
+:root {
+  --bg: #f8f9fb;
+  --fg: #1a1d23;
+  --fg-muted: #6b7280;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --green: #059669;
+  --green-light: #d1fae5;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --orange: #d97706;
+  --orange-light: #fef3c7;
+  --purple: #7c3aed;
+  --purple-light: #ede9fe;
+  --b2b: #3b82f6;
+  --b2c: #f59e0b;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1117;
+    --fg: #e5e7eb;
+    --fg-muted: #9ca3af;
+    --surface: #1a1d27;
+    --border: #2d3140;
+    --accent: #60a5fa;
+    --accent-light: #1e3a5f;
+    --green: #34d399;
+    --green-light: #064e3b;
+    --red: #f87171;
+    --red-light: #450a0a;
+    --orange: #fbbf24;
+    --orange-light: #451a03;
+    --purple: #a78bfa;
+    --purple-light: #2e1065;
+    --b2b: #60a5fa;
+    --b2c: #fbbf24;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1117;
+  --fg: #e5e7eb;
+  --fg-muted: #9ca3af;
+  --surface: #1a1d27;
+  --border: #2d3140;
+  --accent: #60a5fa;
+  --accent-light: #1e3a5f;
+  --green: #34d399;
+  --green-light: #064e3b;
+  --red: #f87171;
+  --red-light: #450a0a;
+  --orange: #fbbf24;
+  --orange-light: #451a03;
+  --purple: #a78bfa;
+  --purple-light: #2e1065;
+  --b2b: #60a5fa;
+  --b2c: #fbbf24;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; margin: 0; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 1.5rem 3rem; }
+h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; text-wrap: balance; }
+
+/* Header */
+.header { margin-bottom: 2rem; }
+.header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+.header .sub { color: var(--fg-muted); font-size: 0.875rem; margin-top: 0.25rem; }
+.badge {
+  display: inline-block; font-size: 0.7rem; font-weight: 600;
+  padding: 0.2em 0.6em; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+  background: var(--accent-light); color: var(--accent); margin-left: 0.5rem; vertical-align: middle;
+}
+
+/* KPI tiles */
+.kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem; margin-bottom: 2rem;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1rem 1.25rem; box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 0.75rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.kpi .value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 0.25rem; font-family: 'Space Grotesk', monospace; }
+.kpi .detail { font-size: 0.8rem; color: var(--fg-muted); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+.kpi .value.green { color: var(--green); }
+.kpi .value.accent { color: var(--accent); }
+.kpi .value.purple { color: var(--purple); }
+.kpi .value.orange { color: var(--orange); }
+
+/* Cards */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1.25rem;
+}
+.card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+.card h3 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--fg-muted); }
+
+/* Chart containers */
+.chart-wrap { position: relative; width: 100%; }
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+@media (max-width: 700px) { .chart-row { grid-template-columns: 1fr; } }
+
+/* Tables */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { text-align: right; font-weight: 600; padding: 0.5rem 0.75rem; border-bottom: 2px solid var(--border); color: var(--fg-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+th:first-child { text-align: left; }
+td { text-align: right; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+td:first-child { text-align: left; font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--border); background: var(--accent-light); }
+tr.total td:first-child { color: var(--accent); }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+
+/* Comparison badges */
+.cmp { font-size: 0.7rem; font-weight: 600; padding: 0.15em 0.4em; border-radius: 3px; margin-left: 0.25rem; }
+.cmp.up { background: var(--green-light); color: var(--green); }
+.cmp.down { background: var(--red-light); color: var(--red); }
+
+/* B2B/B2C legend */
+.legend { display: flex; gap: 1.5rem; margin-bottom: 1rem; font-size: 0.8rem; }
+.legend span { display: flex; align-items: center; gap: 0.35rem; }
+.legend .dot { width: 10px; height: 10px; border-radius: 2px; }
+.dot-b2b { background: var(--b2b); }
+.dot-b2c { background: var(--b2c); }
+
+/* Section divider */
+.section-label {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-muted); margin: 2rem 0 0.75rem; padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Insight box */
+.insight {
+  background: var(--accent-light); border-left: 3px solid var(--accent);
+  padding: 0.75rem 1rem; border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.8rem; margin-top: 1rem; line-height: 1.6;
+}
+
+.footer { text-align: center; color: var(--fg-muted); font-size: 0.7rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <h1>Báo cáo PnL T1–T10/2026 <span class="badge">10 tháng</span></h1>
+    <div class="sub">TCR Holdings &mdash; Tổng hợp B2B (Sỉ + MT + GT) &amp; B2C (Ecom) &mdash; Nguồn: Google Sheets PnL</div>
+  </div>
+
+  <!-- KPI Summary -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Doanh thu thuần</div>
+      <div class="value accent">576,2 tỷ</div>
+      <div class="detail">Trung bình 57,6 tỷ/tháng</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Lợi nhuận gộp</div>
+      <div class="value green">228,0 tỷ</div>
+      <div class="detail">Biên gộp 39,6%</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Lợi nhuận ròng</div>
+      <div class="value purple">66,4 tỷ</div>
+      <div class="detail">Biên ròng 11,5%</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Chi phí hoạt động</div>
+      <div class="value orange">165,0 tỷ</div>
+      <div class="detail">28,6% doanh thu</div>
+    </div>
+  </div>
+
+  <!-- Revenue Chart -->
+  <div class="card">
+    <h2>Doanh thu thuần theo tháng</h2>
+    <div class="legend">
+      <span><span class="dot dot-b2b"></span> B2B (Sỉ+MT+GT)</span>
+      <span><span class="dot dot-b2c"></span> B2C (Ecom)</span>
+    </div>
+    <div class="chart-wrap"><canvas id="revenueChart" height="260"></canvas></div>
+  </div>
+
+  <!-- Margin charts -->
+  <div class="chart-row">
+    <div class="card">
+      <h2>Biên lợi nhuận gộp %</h2>
+      <div class="chart-wrap"><canvas id="gpChart" height="220"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Lợi nhuận hoạt động (tỷ)</h2>
+      <div class="chart-wrap"><canvas id="opChart" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <!-- B2B vs B2C split -->
+  <div class="chart-row">
+    <div class="card">
+      <h2>Cơ cấu DT: B2B vs B2C</h2>
+      <div class="chart-wrap"><canvas id="splitChart" height="220"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Chi phí / Doanh thu %</h2>
+      <div class="chart-wrap"><canvas id="expChart" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Detailed Monthly Table -->
+  <div class="section-label">Bảng chi tiết P&amp;L theo tháng (tỷ VND)</div>
+  <div class="card">
+    <h2>Tổng hợp (B2B + B2C)</h2>
+    <div class="table-scroll">
+      <table id="mainTable"></table>
+    </div>
+    <div class="insight" id="insightBox"></div>
+  </div>
+
+  <!-- B2B Detail -->
+  <div class="card">
+    <h2>Chi tiết B2B (Sỉ + MT + GT)</h2>
+    <div class="table-scroll">
+      <table id="b2bTable"></table>
+    </div>
+  </div>
+
+  <!-- B2C Detail -->
+  <div class="card">
+    <h2>Chi tiết B2C (Ecom)</h2>
+    <div class="table-scroll">
+      <table id="b2cTable"></table>
+    </div>
+  </div>
+
+  <!-- Expense Breakdown -->
+  <div class="section-label">Cơ cấu chi phí luỹ kế 10 tháng</div>
+  <div class="chart-row">
+    <div class="card">
+      <h3>B2B — Tổng CP: 58,0 tỷ (16,0% DT)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Khoản mục</th><th>Số tiền (tỷ)</th><th>% DT</th></tr></thead>
+          <tbody>
+            <tr><td>Định phí</td><td>18,9</td><td>5,20%</td></tr>
+            <tr><td>Biến phí</td><td>39,1</td><td>10,76%</td></tr>
+            <tr><td style="padding-left:1.5rem;color:var(--fg-muted)">CP lương cứng + BHXH</td><td>10,6</td><td>2,91%</td></tr>
+            <tr><td style="padding-left:1.5rem;color:var(--fg-muted)">CP tài chính</td><td>3,7</td><td>1,02%</td></tr>
+            <tr><td style="padding-left:1.5rem;color:var(--fg-muted)">CP Marketing</td><td>5,7</td><td>1,57%</td></tr>
+            <tr><td style="padding-left:1.5rem;color:var(--fg-muted)">CP lãi vay</td><td>3,3</td><td>0,92%</td></tr>
+            <tr class="total"><td>Tổng chi phí B2B</td><td>58,0</td><td>15,96%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>B2C — Tổng CP: 109,3 tỷ (51,4% DT)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Khoản mục</th><th>Số tiền (tỷ)</th><th>% DT</th></tr></thead>
+          <tbody>
+            <tr><td>CP sàn TMĐT</td><td>56,6</td><td>26,62%</td></tr>
+            <tr><td>CP Affiliate / KOC / KOL</td><td>28,8</td><td>13,54%</td></tr>
+            <tr><td>CP Ads inhouse</td><td>7,9</td><td>3,73%</td></tr>
+            <tr><td>CP khác (vận hành, lương…)</td><td>16,0</td><td>7,51%</td></tr>
+            <tr class="total"><td>Tổng chi phí B2C</td><td>109,3</td><td>51,40%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    TCR Holdings — AI Office Report &mdash; Dữ liệu từ P&L_B2B, P&L_B2C, P&L_2025 sheets &mdash; Cập nhật 29/11/2026
+  </div>
+</div>
+
+<script>
+const M = ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10'];
+
+const b2b = {
+  dt: [38266373587,30273813181,42206359580,31378783050,33288731458,32650903181,39074662563,37017191185,37771428605,41736900378],
+  gv: [28231684509,22251569745,30782645781,22751392900,24646335080,24384829683,28981225899,25511903376,26332189457,28997832515],
+  gp: [10034689078,8022243436,11423713799,8627390150,8642396378,8266073498,10093436664,11505287809,11439239148,12739067863],
+  cp: [5710586571,5441734557,6224873464,4979020257,6251921224,5442123451,6351514137,5577018421,5220272175,6847690841]
+};
+
+const b2c = {
+  dt: [20601977043,20477724946,21380662388,19396600409,21800935774,23559608216,17636709345,20667099929,22378283911,24669014583],
+  gv: [9072221986,8580234142,8993428565,7795128328,9025271316,9768233558,6627753778,8080174216,8433684501,8985659753],
+  gp: [11529755057,11897490804,12387233823,11601472081,12775664458,13791374658,11008955567,12586925713,13944599410,15683354830],
+  cp: [9634423889,9031207729,9639584054,9007515682,11444740985,14711841749,9621528113,10942185320,11646567057,13586478967]
+};
+
+const total = {
+  dt: [], gv: [], gp: [], cp: [], op: []
+};
+for (let i = 0; i < 10; i++) {
+  total.dt[i] = b2b.dt[i] + b2c.dt[i];
+  total.gv[i] = b2b.gv[i] + b2c.gv[i];
+  total.gp[i] = b2b.gp[i] + b2c.gp[i];
+  total.cp[i] = b2b.cp[i] + b2c.cp[i];
+  total.op[i] = total.gp[i] - total.cp[i];
+}
+
+const B = 1e9;
+const fmt = (v) => (v / B).toFixed(1);
+const fmtP = (v, base) => ((v / base) * 100).toFixed(1) + '%';
+
+const cs = getComputedStyle(document.documentElement);
+function getVar(name) { return cs.getPropertyValue(name).trim(); }
+
+const chartFont = { family: "'Inter', sans-serif" };
+Chart.defaults.font.family = chartFont.family;
+Chart.defaults.font.size = 11;
+
+function themeColors() {
+  const s = getComputedStyle(document.documentElement);
+  return {
+    b2b: s.getPropertyValue('--b2b').trim(),
+    b2c: s.getPropertyValue('--b2c').trim(),
+    green: s.getPropertyValue('--green').trim(),
+    red: s.getPropertyValue('--red').trim(),
+    accent: s.getPropertyValue('--accent').trim(),
+    purple: s.getPropertyValue('--purple').trim(),
+    orange: s.getPropertyValue('--orange').trim(),
+    fg: s.getPropertyValue('--fg').trim(),
+    fgm: s.getPropertyValue('--fg-muted').trim(),
+    border: s.getPropertyValue('--border').trim(),
+  };
+}
+
+let charts = [];
+function buildCharts() {
+  charts.forEach(c => c.destroy());
+  charts = [];
+  const c = themeColors();
+  const gridColor = c.border;
+  const tickColor = c.fgm;
+
+  const commonScales = {
+    x: { grid: { display: false }, ticks: { color: tickColor } },
+    y: { grid: { color: gridColor }, ticks: { color: tickColor } }
+  };
+
+  // Revenue stacked bar
+  charts.push(new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+      labels: M,
+      datasets: [
+        { label: 'B2B', data: b2b.dt.map(v => v / B), backgroundColor: c.b2b + 'cc', borderRadius: 3 },
+        { label: 'B2C', data: b2c.dt.map(v => v / B), backgroundColor: c.b2c + 'cc', borderRadius: 3 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + ' tỷ' } }
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: tickColor } },
+        y: { stacked: true, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + ' tỷ' } }
+      }
+    }
+  }));
+
+  // GP margin line
+  const gpB2B = b2b.dt.map((d, i) => ((b2b.gp[i] / d) * 100).toFixed(1));
+  const gpB2C = b2c.dt.map((d, i) => ((b2c.gp[i] / d) * 100).toFixed(1));
+  const gpTot = total.dt.map((d, i) => ((total.gp[i] / d) * 100).toFixed(1));
+
+  charts.push(new Chart(document.getElementById('gpChart'), {
+    type: 'line',
+    data: {
+      labels: M,
+      datasets: [
+        { label: 'Tổng', data: gpTot, borderColor: c.green, backgroundColor: c.green + '18', fill: true, tension: 0.3, pointRadius: 3, borderWidth: 2 },
+        { label: 'B2B', data: gpB2B, borderColor: c.b2b, borderDash: [4,3], tension: 0.3, pointRadius: 2, borderWidth: 1.5 },
+        { label: 'B2C', data: gpB2C, borderColor: c.b2c, borderDash: [4,3], tension: 0.3, pointRadius: 2, borderWidth: 1.5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { boxWidth: 12, usePointStyle: true, pointStyle: 'line', color: tickColor, font: { size: 10 } } },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10 } } },
+        y: { min: 20, max: 70, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + '%', font: { size: 10 } } }
+      }
+    }
+  }));
+
+  // Operating profit bar
+  const opData = total.op.map(v => v / B);
+  charts.push(new Chart(document.getElementById('opChart'), {
+    type: 'bar',
+    data: {
+      labels: M,
+      datasets: [{
+        label: 'LN hoạt động',
+        data: opData,
+        backgroundColor: opData.map(v => v > 5 ? c.green + 'bb' : v > 3 ? c.orange + 'bb' : c.red + 'bb'),
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.y.toFixed(1) + ' tỷ' } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10 } } },
+        y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + ' tỷ', font: { size: 10 } } }
+      }
+    }
+  }));
+
+  // Revenue split %
+  const b2bPct = total.dt.map((d, i) => ((b2b.dt[i] / d) * 100).toFixed(1));
+  const b2cPct = total.dt.map((d, i) => ((b2c.dt[i] / d) * 100).toFixed(1));
+  charts.push(new Chart(document.getElementById('splitChart'), {
+    type: 'bar',
+    data: {
+      labels: M,
+      datasets: [
+        { label: 'B2B %', data: b2bPct, backgroundColor: c.b2b + 'cc', borderRadius: 2 },
+        { label: 'B2C %', data: b2cPct, backgroundColor: c.b2c + 'cc', borderRadius: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      indexAxis: 'x',
+      plugins: {
+        legend: { labels: { boxWidth: 10, color: tickColor, font: { size: 10 } } },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' } }
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: tickColor, font: { size: 10 } } },
+        y: { stacked: true, max: 100, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + '%', font: { size: 10 } } }
+      }
+    }
+  }));
+
+  // Expense / Revenue %
+  const expB2B = b2b.dt.map((d, i) => ((b2b.cp[i] / d) * 100).toFixed(1));
+  const expB2C = b2c.dt.map((d, i) => ((b2c.cp[i] / d) * 100).toFixed(1));
+  const expTot = total.dt.map((d, i) => ((total.cp[i] / d) * 100).toFixed(1));
+  charts.push(new Chart(document.getElementById('expChart'), {
+    type: 'line',
+    data: {
+      labels: M,
+      datasets: [
+        { label: 'Tổng', data: expTot, borderColor: c.red, backgroundColor: c.red + '18', fill: true, tension: 0.3, pointRadius: 3, borderWidth: 2 },
+        { label: 'B2B', data: expB2B, borderColor: c.b2b, borderDash: [4,3], tension: 0.3, pointRadius: 2, borderWidth: 1.5 },
+        { label: 'B2C', data: expB2C, borderColor: c.b2c, borderDash: [4,3], tension: 0.3, pointRadius: 2, borderWidth: 1.5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { boxWidth: 12, usePointStyle: true, pointStyle: 'line', color: tickColor, font: { size: 10 } } },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10 } } },
+        y: { min: 10, max: 70, grid: { color: gridColor }, ticks: { color: tickColor, callback: v => v + '%', font: { size: 10 } } }
+      }
+    }
+  }));
+}
+
+function buildTable(el, dt, gv, gp, cp) {
+  let html = '<thead><tr><th>Chỉ tiêu</th>';
+  M.forEach(m => html += '<th>' + m + '</th>');
+  html += '<th>Luỹ kế</th></tr></thead><tbody>';
+
+  const rows = [
+    { name: '1. DT Thuần', data: dt },
+    { name: '2. Giá vốn', data: gv },
+    { name: '3. LN Gộp', data: gp, cls: 'pos' },
+    { name: '   % Biên gộp', pct: true, num: gp, den: dt },
+    { name: '4. Chi phí', data: cp },
+    { name: '   % CP/DT', pct: true, num: cp, den: dt },
+    { name: '5. LN Hoạt động', calc: true, a: gp, b: cp, cls: '' },
+    { name: '   % Biên HĐ', pctCalc: true, a: gp, b: cp, den: dt }
+  ];
+
+  rows.forEach(r => {
+    html += '<tr' + (r.name.includes('LN Hoạt động') ? ' class="total"' : '') + '><td>' + r.name + '</td>';
+    for (let i = 0; i < 10; i++) {
+      if (r.pct) {
+        html += '<td>' + ((r.num[i] / r.den[i]) * 100).toFixed(1) + '%</td>';
+      } else if (r.calc) {
+        const v = (r.a[i] - r.b[i]) / B;
+        html += '<td class="' + (v > 0 ? 'pos' : 'neg') + '">' + v.toFixed(1) + '</td>';
+      } else if (r.pctCalc) {
+        const v = ((r.a[i] - r.b[i]) / r.den[i]) * 100;
+        html += '<td class="' + (v > 0 ? 'pos' : 'neg') + '">' + v.toFixed(1) + '%</td>';
+      } else {
+        html += '<td>' + (r.data[i] / B).toFixed(1) + '</td>';
+      }
+    }
+    // Luy ke
+    if (r.pct) {
+      const sn = r.num.reduce((a,b) => a+b, 0);
+      const sd = r.den.reduce((a,b) => a+b, 0);
+      html += '<td>' + ((sn / sd) * 100).toFixed(1) + '%</td>';
+    } else if (r.calc) {
+      const v = (r.a.reduce((a,b)=>a+b,0) - r.b.reduce((a,b)=>a+b,0)) / B;
+      html += '<td class="' + (v > 0 ? 'pos' : 'neg') + '">' + v.toFixed(1) + '</td>';
+    } else if (r.pctCalc) {
+      const sa = r.a.reduce((a,b)=>a+b,0);
+      const sb = r.b.reduce((a,b)=>a+b,0);
+      const sd = r.den.reduce((a,b)=>a+b,0);
+      const v = ((sa - sb) / sd) * 100;
+      html += '<td class="' + (v > 0 ? 'pos' : 'neg') + '">' + v.toFixed(1) + '%</td>';
+    } else {
+      html += '<td>' + (r.data.reduce((a,b)=>a+b,0) / B).toFixed(1) + '</td>';
+    }
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  el.innerHTML = html;
+}
+
+// Build main table
+buildTable(document.getElementById('mainTable'), total.dt, total.gv, total.gp, total.cp);
+buildTable(document.getElementById('b2bTable'), b2b.dt, b2b.gv, b2b.gp, b2b.cp);
+buildTable(document.getElementById('b2cTable'), b2c.dt, b2c.gv, b2c.gp, b2c.cp);
+
+// Insight
+const bestMonth = total.op.indexOf(Math.max(...total.op));
+const worstMonth = total.op.indexOf(Math.min(...total.op));
+const gpTrend = ((total.gp[9] / total.dt[9]) * 100).toFixed(1);
+const gpStart = ((total.gp[0] / total.dt[0]) * 100).toFixed(1);
+
+document.getElementById('insightBox').innerHTML =
+  '<strong>Nhận xét:</strong> ' +
+  'Biên gộp cải thiện từ ' + gpStart + '% (T1) lên ' + gpTrend + '% (T10), tăng ' + (gpTrend - gpStart).toFixed(1) + ' điểm %. ' +
+  'Tháng có LN hoạt động cao nhất: <strong>' + M[bestMonth] + '</strong> (' + (total.op[bestMonth] / B).toFixed(1) + ' tỷ). ' +
+  'Tháng thấp nhất: <strong>' + M[worstMonth] + '</strong> (' + (total.op[worstMonth] / B).toFixed(1) + ' tỷ — do chi phí B2C tăng đột biến ' +
+  (b2c.cp[worstMonth] / B).toFixed(1) + ' tỷ). ' +
+  'LN ròng công ty sau thu nhập khác: <strong>66,4 tỷ</strong> (11,5% DT).';
+
+buildCharts();
+
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+mq.addEventListener('change', buildCharts);
+new MutationObserver(() => buildCharts()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>
