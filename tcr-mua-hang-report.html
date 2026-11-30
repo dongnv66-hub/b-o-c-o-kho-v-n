@@ -1,0 +1,919 @@
+<title>Phòng Mua Hàng TCR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* Purchasing department report — utilitarian dashboard with warm industrial tone */
+:root {
+  --bg: #FAFAF8;
+  --fg: #1a1a1a;
+  --fg-muted: #6b6b6b;
+  --surface: #ffffff;
+  --surface-alt: #f0efeb;
+  --border: #e2e0da;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --green: #16a34a;
+  --green-light: #dcfce7;
+  --amber: #d97706;
+  --amber-light: #fef3c7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --purple: #7c3aed;
+  --purple-light: #ede9fe;
+  --teal: #0d9488;
+  --teal-light: #ccfbf1;
+  --brand-marvis: #1e3a5f;
+  --brand-armaf: #8b5e3c;
+  --brand-vagisil: #be4bdb;
+  --brand-althea: #2e8b57;
+  --brand-hetras: #c0392b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111113;
+    --fg: #e8e8e6;
+    --fg-muted: #9a9a98;
+    --surface: #1c1c1f;
+    --surface-alt: #232326;
+    --border: #333336;
+    --accent: #60a5fa;
+    --accent-light: #1e3a5f;
+    --green: #4ade80;
+    --green-light: #14352a;
+    --amber: #fbbf24;
+    --amber-light: #422006;
+    --red: #f87171;
+    --red-light: #450a0a;
+    --purple: #a78bfa;
+    --purple-light: #2e1065;
+    --teal: #2dd4bf;
+    --teal-light: #042f2e;
+    --brand-marvis: #60a5fa;
+    --brand-armaf: #d4a574;
+    --brand-vagisil: #d8a8e8;
+    --brand-althea: #6bcf8e;
+    --brand-hetras: #f07070;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111113;
+  --fg: #e8e8e6;
+  --fg-muted: #9a9a98;
+  --surface: #1c1c1f;
+  --surface-alt: #232326;
+  --border: #333336;
+  --accent: #60a5fa;
+  --accent-light: #1e3a5f;
+  --green: #4ade80;
+  --green-light: #14352a;
+  --amber: #fbbf24;
+  --amber-light: #422006;
+  --red: #f87171;
+  --red-light: #450a0a;
+  --purple: #a78bfa;
+  --purple-light: #2e1065;
+  --teal: #2dd4bf;
+  --teal-light: #042f2e;
+  --brand-marvis: #60a5fa;
+  --brand-armaf: #d4a574;
+  --brand-vagisil: #d8a8e8;
+  --brand-althea: #6bcf8e;
+  --brand-hetras: #f07070;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  line-height: 1.5;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; font-weight: 600; }
+
+.header {
+  padding-block: 2rem 1.5rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 2rem;
+}
+.header-meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-accent { background: var(--accent-light); color: var(--accent); }
+
+.section { margin-bottom: 2.5rem; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+.stat-value {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stat-sub {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  margin-top: 0.15rem;
+}
+
+.table-wrap { overflow-x: auto; border-radius: 0.75rem; border: 1px solid var(--border); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+thead { background: var(--surface-alt); }
+th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+td {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--border);
+  white-space: nowrap;
+}
+tr:hover td { background: var(--surface-alt); }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.font-medium { font-weight: 500; }
+.font-bold { font-weight: 600; }
+
+.chart-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.chart-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+canvas { max-width: 100%; }
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.5rem;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  align-items: start;
+}
+.timeline-brand {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+.timeline-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.timeline-bar {
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.timeline-label {
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+}
+
+.locked-files {
+  background: var(--red-light);
+  border: 1px solid var(--red);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+.locked-files h3 { color: var(--red); margin-bottom: 0.5rem; }
+.locked-files ul { list-style: none; padding: 0; margin: 0; }
+.locked-files li {
+  padding: 0.3rem 0;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note-box {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  margin-top: 1rem;
+}
+
+.footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.35rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat-value { font-size: 1.2rem; }
+  .timeline-item { grid-template-columns: 80px 1fr; }
+}
+</style>
+
+<div class="header">
+  <h1>Phòng Mua Hàng TCR Holdings</h1>
+  <div class="header-meta">
+    <span>Cập nhật: 29/11/2026</span>
+    <span class="badge badge-green">4/6 file truy cập</span>
+    <span class="badge badge-red">2 file bị khoá</span>
+    <span>Chuyển giao: purchase.ttcvn &rarr; tcr.phongmuahang</span>
+  </div>
+</div>
+
+<!-- Section 1: Overview Stats -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--accent-light);color:var(--accent);">&#9776;</div>
+    <h2>Tổng quan</h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Thương hiệu quản lý</div>
+      <div class="stat-value">13</div>
+      <div class="stat-sub">Marvis, Armaf, Vagisil, Dr.Althea, Hetras, Dermedic, DeoKlear, La Rive, Astrid, Proraso, Once, Afnan, +1</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Tài liệu phòng MH</div>
+      <div class="stat-value">6</div>
+      <div class="stat-sub">Truy cập 4 | Khoá 2</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Hàng về T11/2026</div>
+      <div class="stat-value" style="color:var(--green);">150,660</div>
+      <div class="stat-sub">pcs (Marvis + Vagisil)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Forecast 2027 Armaf</div>
+      <div class="stat-value" style="color:var(--accent);">1.58M</div>
+      <div class="stat-sub">pcs nước hoa / năm</div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 2: Supplier Payables -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--amber-light);color:var(--amber);">&#9733;</div>
+    <h2>Công nợ NCC theo thương hiệu</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Thương hiệu</th>
+          <th class="text-right">Tổng mua YTD</th>
+          <th class="text-right">Đã thanh toán</th>
+          <th class="text-right">Dư nợ / Tạm ứng</th>
+          <th>Tiền tệ</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="font-medium" style="color:var(--brand-marvis);">Marvis</td>
+          <td class="text-right">802,335</td>
+          <td class="text-right">802,335</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>EUR</td>
+          <td><span class="badge badge-green">Sạch nợ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium" style="color:var(--brand-armaf);">Armaf</td>
+          <td class="text-right">1,161,481</td>
+          <td class="text-right">1,486,449</td>
+          <td class="text-right font-bold" style="color:var(--green);">-615,188 (2025)</td>
+          <td>USD</td>
+          <td><span class="badge badge-amber">Đang trả nợ cũ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium" style="color:var(--brand-vagisil);">Vagisil</td>
+          <td class="text-right">955,121</td>
+          <td class="text-right">955,121</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>AUD</td>
+          <td><span class="badge badge-green">Thanh toán đủ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium" style="color:var(--brand-althea);">Dr. Althea</td>
+          <td class="text-right">1,548,100</td>
+          <td class="text-right">1,548,100</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>USD</td>
+          <td><span class="badge badge-green">Thanh toán đủ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium" style="color:var(--brand-hetras);">Hetras</td>
+          <td class="text-right">778,643</td>
+          <td class="text-right">778,642</td>
+          <td class="text-right font-bold" style="color:var(--green);">~0</td>
+          <td>USD</td>
+          <td><span class="badge badge-green">Thanh toán đủ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium">Dermedic</td>
+          <td class="text-right">143,402</td>
+          <td class="text-right">143,402</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>USD</td>
+          <td><span class="badge badge-green">Sạch nợ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium">La Rive</td>
+          <td class="text-right">331,983</td>
+          <td class="text-right">331,983</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>EUR</td>
+          <td><span class="badge badge-green">Sạch nợ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium">DeoKlear</td>
+          <td class="text-right">143,153</td>
+          <td class="text-right">143,153</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>USD</td>
+          <td><span class="badge badge-green">Sạch nợ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium">Afnan</td>
+          <td class="text-right">~1,246,408</td>
+          <td class="text-right">~843,124</td>
+          <td class="text-right font-bold" style="color:var(--amber);">403,285</td>
+          <td>AED</td>
+          <td><span class="badge badge-amber">Còn nợ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium">Proraso</td>
+          <td class="text-right">4,480</td>
+          <td class="text-right">4,480</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>EUR</td>
+          <td><span class="badge badge-green">Sạch nợ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium">Once</td>
+          <td class="text-right">21,408</td>
+          <td class="text-right">21,408</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>EUR</td>
+          <td><span class="badge badge-green">Sạch nợ</span></td>
+        </tr>
+        <tr>
+          <td class="font-medium">Astrid</td>
+          <td class="text-right">91,245</td>
+          <td class="text-right">91,245</td>
+          <td class="text-right font-bold" style="color:var(--green);">0</td>
+          <td>EUR</td>
+          <td><span class="badge badge-green">Sạch nợ</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note-box">
+    <strong>Nhận xét:</strong> 10/12 thương hiệu sạch nợ. Armaf đang trả dần khoản nợ từ 2025 ($615K). Afnan còn nợ ~403K AED cho các đơn T3-T4/2026 chưa thanh toán đợt 2.
+  </div>
+</div>
+
+<!-- Section 3: Goods in Transit -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--teal-light);color:var(--teal);">&#9881;</div>
+    <h2>Hàng đang trên đường (Tháng 10-11/2026)</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Thương hiệu</th>
+          <th>Đơn hàng</th>
+          <th class="text-right">Giá trị</th>
+          <th>Tiền tệ</th>
+          <th>Ngày về dự kiến</th>
+          <th>Kho</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="font-medium" style="color:var(--brand-vagisil);">Vagisil</td>
+          <td>1006029, 1006206, 1006503</td>
+          <td class="text-right">302,040</td>
+          <td>AUD</td>
+          <td>T10-T11</td>
+          <td>HCM</td>
+        </tr>
+        <tr>
+          <td class="font-medium" style="color:var(--brand-althea);">Dr. Althea</td>
+          <td>TCR024</td>
+          <td class="text-right">226,579</td>
+          <td>USD</td>
+          <td>T10</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td class="font-medium" style="color:var(--brand-hetras);">Hetras</td>
+          <td>Batches 27, 28</td>
+          <td class="text-right">211,019</td>
+          <td>USD</td>
+          <td>T10</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Dermedic</td>
+          <td>01/10/2026</td>
+          <td class="text-right">54,854</td>
+          <td>USD</td>
+          <td>T10</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td class="font-medium">DeoKlear</td>
+          <td>PI2610/1, PI2610/2</td>
+          <td class="text-right">57,281</td>
+          <td>USD</td>
+          <td>T10</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td class="font-medium">La Rive</td>
+          <td>120003260</td>
+          <td class="text-right">131,121</td>
+          <td>EUR</td>
+          <td>Đang đi</td>
+          <td>HCM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Section 4: T11 Goods Arrival -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--green-light);color:var(--green);">&#8595;</div>
+    <h2>Hàng về tháng 11/2026 &mdash; Chi tiết phân bổ</h2>
+  </div>
+  <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));">
+    <div class="stat-card">
+      <div class="stat-label">Tổng SL</div>
+      <div class="stat-value">150,660</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Marvis</div>
+      <div class="stat-value" style="font-size:1.2rem;">~124,488</div>
+      <div class="stat-sub">pcs (13 SKUs)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Vagisil</div>
+      <div class="stat-value" style="font-size:1.2rem;">~26,172</div>
+      <div class="stat-sub">pcs (5 SKUs)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Kho HN</div>
+      <div class="stat-value" style="font-size:1.2rem;">~87,660</div>
+      <div class="stat-sub">58% tổng</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Kho HCM</div>
+      <div class="stat-value" style="font-size:1.2rem;">~63,000</div>
+      <div class="stat-sub">42% tổng</div>
+    </div>
+  </div>
+  <div class="chart-container">
+    <div class="chart-title">Phân bổ hàng T11 theo kênh bán (Marvis)</div>
+    <canvas id="channelChart" height="250"></canvas>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Sản phẩm</th>
+          <th class="text-right">SL</th>
+          <th class="text-right">Sỉ</th>
+          <th class="text-right">Ecom</th>
+          <th class="text-right">MT</th>
+          <th class="text-right">GT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="font-medium">Whitening Mint 85ml</td>
+          <td class="text-right font-bold">83,004</td>
+          <td class="text-right">47,436</td>
+          <td class="text-right">6,886</td>
+          <td class="text-right">18,773</td>
+          <td class="text-right">9,909</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Smokers Whitening 85ml</td>
+          <td class="text-right font-bold">20,964</td>
+          <td class="text-right">7,669</td>
+          <td class="text-right">157</td>
+          <td class="text-right">10,596</td>
+          <td class="text-right">2,542</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Jasmin Mint 85ml</td>
+          <td class="text-right font-bold">6,912</td>
+          <td class="text-right">2,378</td>
+          <td class="text-right">958</td>
+          <td class="text-right">2,919</td>
+          <td class="text-right">657</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Kissing Rose 75ml</td>
+          <td class="text-right font-bold">7,092</td>
+          <td class="text-right">2,709</td>
+          <td class="text-right">2,579</td>
+          <td class="text-right">1,753</td>
+          <td class="text-right">51</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Cinnamon Mint 85ml</td>
+          <td class="text-right font-bold">5,508</td>
+          <td class="text-right">2,536</td>
+          <td class="text-right">982</td>
+          <td class="text-right">1,268</td>
+          <td class="text-right">722</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Dreamy Osmanthus 75ml</td>
+          <td class="text-right font-bold">5,904</td>
+          <td class="text-right">2,487</td>
+          <td class="text-right">1,020</td>
+          <td class="text-right">2,397</td>
+          <td class="text-right">0</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Classic Strong Mint 85ml</td>
+          <td class="text-right font-bold">5,616</td>
+          <td class="text-right">2,607</td>
+          <td class="text-right">514</td>
+          <td class="text-right">2,278</td>
+          <td class="text-right">217</td>
+        </tr>
+        <tr style="background:var(--surface-alt);">
+          <td class="font-bold">Vagisil (Tổng 5 SKUs)</td>
+          <td class="text-right font-bold">26,172</td>
+          <td class="text-right">8,506</td>
+          <td class="text-right">15,150</td>
+          <td class="text-right">2,009</td>
+          <td class="text-right">691</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Section 5: Lead Time Framework -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--purple-light);color:var(--purple);">&#9201;</div>
+    <h2>Khung order 2027 &mdash; Lead time theo thương hiệu</h2>
+  </div>
+  <div class="chart-container">
+    <div class="chart-title">Tổng lead time (ngày) &mdash; Có hàng sẵn vs Đợi sản xuất</div>
+    <canvas id="leadtimeChart" height="300"></canvas>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Thương hiệu</th>
+          <th>Vận chuyển</th>
+          <th class="text-right">Có hàng (AIR)</th>
+          <th class="text-right">Có hàng (SEA)</th>
+          <th class="text-right">Đợi SX (AIR)</th>
+          <th class="text-right">Đợi SX (SEA)</th>
+          <th>Deadline order</th>
+          <th>Số tháng bán/lô</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="font-medium">Once</td><td>AIR</td><td class="text-right">17</td><td class="text-right">70</td><td class="text-right">17</td><td class="text-right">70</td><td>N-3 tháng</td><td>1 tháng</td></tr>
+        <tr><td class="font-medium">Proraso</td><td>AIR</td><td class="text-right">28</td><td class="text-right">74</td><td class="text-right">88</td><td class="text-right">134</td><td>N-5 tháng</td><td>1.5-4 tháng</td></tr>
+        <tr><td class="font-medium">Astrid</td><td>AIR</td><td class="text-right">30</td><td class="text-right">80</td><td class="text-right">30</td><td class="text-right">80</td><td>N-5 tháng</td><td>1.5 tháng</td></tr>
+        <tr><td class="font-medium" style="color:var(--brand-marvis);">Marvis</td><td>SEA</td><td class="text-right">21</td><td class="text-right font-bold" style="color:var(--red);">79</td><td class="text-right">81</td><td class="text-right font-bold" style="color:var(--red);">134</td><td>N-12 tháng</td><td>3-5 tháng</td></tr>
+        <tr><td class="font-medium">Dermedic</td><td>SEA</td><td class="text-right">21</td><td class="text-right">79</td><td class="text-right">21</td><td class="text-right">74</td><td>N-12 tháng</td><td>3 tháng</td></tr>
+        <tr><td class="font-medium">La Rive</td><td>SEA</td><td class="text-right">24</td><td class="text-right">75</td><td class="text-right">24</td><td class="text-right">70</td><td>N-12 tháng</td><td>3 tháng</td></tr>
+        <tr><td class="font-medium" style="color:var(--brand-armaf);">Armaf</td><td>SEA</td><td class="text-right">26</td><td class="text-right">71</td><td class="text-right">56</td><td class="text-right font-bold" style="color:var(--amber);">96</td><td>N-11 tháng</td><td>3-3.5 tháng</td></tr>
+        <tr><td class="font-medium">Afnan</td><td>SEA</td><td class="text-right">19</td><td class="text-right">64</td><td class="text-right">40</td><td class="text-right">80</td><td>N-10 tháng</td><td>3 tháng</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note-box">
+    <strong>Lưu ý quan trọng:</strong> Marvis và Proraso có lead time dài nhất khi đợi sản xuất (134 ngày = ~4.5 tháng). Quy trình: KD gửi forecast 6-12 tháng &rarr; KD confirm order ngày 28 hàng tháng &rarr; MH đặt hàng ngày 5-10.
+  </div>
+</div>
+
+<!-- Section 6: Forecast 2027 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--accent-light);color:var(--accent);">&#9733;</div>
+    <h2>Forecast 2027</h2>
+  </div>
+  <div class="chart-container">
+    <div class="chart-title">Armaf &mdash; Forecast nước hoa 2027 theo tháng</div>
+    <canvas id="forecastChart" height="220"></canvas>
+  </div>
+  <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+    <div class="stat-card">
+      <div class="stat-label">Armaf tổng năm 2027</div>
+      <div class="stat-value" style="color:var(--brand-armaf);">1,577,996</div>
+      <div class="stat-sub">pcs nước hoa full size</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Armaf trung bình/tháng</div>
+      <div class="stat-value">131,500</div>
+      <div class="stat-sub">pcs/tháng</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Marvis T1/2027</div>
+      <div class="stat-value" style="color:var(--brand-marvis);">145,773</div>
+      <div class="stat-sub">pcs (T2-T12 chưa có FC)</div>
+    </div>
+  </div>
+  <div class="note-box" style="border-left-color:var(--amber);">
+    <strong>Cảnh báo:</strong> Forecast 2027 Marvis mới chỉ có dữ liệu tháng 1. Các tháng T2-T12 đều bằng 0 &mdash; cần KD hoàn thành forecast để MH lên kế hoạch đặt hàng (deadline order Marvis: ngày 5 tháng N-3).
+  </div>
+</div>
+
+<!-- Section 7: Document & Transition Status -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--surface-alt);color:var(--fg);">&#128196;</div>
+    <h2>Tình trạng tài liệu & Chuyển giao</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tài liệu</th>
+          <th>Trạng thái</th>
+          <th>Chủ sở hữu cũ</th>
+          <th>Chủ sở hữu mới</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="font-medium">Công nợ NCC</td>
+          <td><span class="badge badge-green">Truy cập OK</span></td>
+          <td>purchase.ttcvn</td>
+          <td>tcr.phongmuahang</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Hàng về 2026</td>
+          <td><span class="badge badge-green">Truy cập OK</span></td>
+          <td>purchase.ttcvn</td>
+          <td>tcr.phongmuahang</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Forecast 2027</td>
+          <td><span class="badge badge-green">Truy cập OK</span></td>
+          <td>purchase.ttcvn</td>
+          <td>tcr.phongmuahang</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Khung order 2027</td>
+          <td><span class="badge badge-green">Truy cập OK</span></td>
+          <td>purchase.ttcvn</td>
+          <td>tcr.phongmuahang</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Marvis Bill</td>
+          <td><span class="badge badge-red">Bị khoá</span></td>
+          <td>purchase.ttcvn</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td class="font-medium">Marvis Invoice</td>
+          <td><span class="badge badge-red">Bị khoá</span></td>
+          <td>purchase.ttcvn</td>
+          <td>-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="locked-files" style="margin-top:1rem;">
+    <h3>2 file cần được chia sẻ quyền truy cập</h3>
+    <ul>
+      <li>&#128274; Marvis Bill &mdash; Chủ sở hữu: purchase.ttcvn@gmail.com</li>
+      <li>&#128274; Marvis Invoice &mdash; Chủ sở hữu: purchase.ttcvn@gmail.com</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Section 8: Key Findings -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--green-light);color:var(--green);">&#10003;</div>
+    <h2>Đánh giá & Khuyến nghị</h2>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:0.75rem;">
+    <div class="stat-card" style="border-left:3px solid var(--green);">
+      <div class="font-bold" style="color:var(--green);margin-bottom:0.25rem;">Thanh toán NCC tốt</div>
+      <div style="font-size:0.85rem;">10/12 thương hiệu sạch nợ. Thanh toán đúng hạn, nhiều đơn trả trước (Dr. Althea, Vagisil, DeoKlear). Quy trình thanh toán chặt chẽ.</div>
+    </div>
+    <div class="stat-card" style="border-left:3px solid var(--amber);">
+      <div class="font-bold" style="color:var(--amber);margin-bottom:0.25rem;">Armaf nợ từ 2025</div>
+      <div style="font-size:0.85rem;">Armaf còn khoản nợ $615K từ 2025 đang được trả dần qua các đợt mua hàng 2026. Cần theo dõi tiến độ trả nợ.</div>
+    </div>
+    <div class="stat-card" style="border-left:3px solid var(--red);">
+      <div class="font-bold" style="color:var(--red);margin-bottom:0.25rem;">Forecast 2027 Marvis chưa hoàn thành</div>
+      <div style="font-size:0.85rem;">Chỉ có T1/2027, T2-T12 = 0. Với lead time 3-5 tháng, deadline order ngày 5 N-3 &rarr; cần FC xong trước cuối T12/2026 để kịp đặt hàng T3/2027.</div>
+    </div>
+    <div class="stat-card" style="border-left:3px solid var(--accent);">
+      <div class="font-bold" style="color:var(--accent);margin-bottom:0.25rem;">Hàng T11 về đúng tiến độ</div>
+      <div style="font-size:0.85rem;">150,660 pcs hàng về T11 (Marvis 83%, Vagisil 17%), phân bổ hợp lý cho 4 kênh. Top SKU: Whitening Mint 83K pcs (55%).</div>
+    </div>
+    <div class="stat-card" style="border-left:3px solid var(--purple);">
+      <div class="font-bold" style="color:var(--purple);margin-bottom:0.25rem;">Chuyển giao tài liệu 67% hoàn thành</div>
+      <div style="font-size:0.85rem;">4/6 file đã chuyển từ purchase.ttcvn sang tcr.phongmuahang. Còn 2 file Marvis Bill/Invoice cần được chia sẻ quyền.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  TCR Holdings &mdash; AI Office &mdash; Dữ liệu trích xuất từ Google Sheets ngày 29/11/2026
+</div>
+
+<script>
+const style = getComputedStyle(document.documentElement);
+const getColor = (name) => style.getPropertyValue(name).trim();
+
+Chart.defaults.color = getColor('--fg-muted');
+Chart.defaults.borderColor = getColor('--border');
+Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+Chart.defaults.font.size = 11;
+
+// Channel distribution chart
+new Chart(document.getElementById('channelChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Whitening\nMint 85', 'Smokers\nWhitening', 'Kissing\nRose 75', 'Jasmin\nMint 85', 'Dreamy\nOsm. 75', 'Classic\nStrong', 'Cinnamon\nMint 85'],
+    datasets: [
+      { label: 'Sỉ', data: [47436,7669,2709,2378,2487,2607,2536], backgroundColor: '#2563eb' },
+      { label: 'Ecom', data: [6886,157,2579,958,1020,514,982], backgroundColor: '#7c3aed' },
+      { label: 'MT', data: [18773,10596,1753,2919,2397,2278,1268], backgroundColor: '#d97706' },
+      { label: 'GT', data: [9909,2542,51,657,0,217,722], backgroundColor: '#16a34a' }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, padding: 12 } } },
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: { stacked: true, ticks: { callback: v => (v/1000).toFixed(0)+'K' } }
+    }
+  }
+});
+
+// Lead time chart
+const brands = ['Once','Proraso','Astrid','Marvis','Dermedic','La Rive','Armaf','Afnan'];
+const available = [70,74,80,79,79,75,71,64];
+const waitProd = [70,134,80,134,74,70,96,80];
+
+new Chart(document.getElementById('leadtimeChart'), {
+  type: 'bar',
+  data: {
+    labels: brands,
+    datasets: [
+      { label: 'Có hàng (SEA)', data: available, backgroundColor: '#2563eb88', borderColor: '#2563eb', borderWidth: 1 },
+      { label: 'Đợi SX (SEA)', data: waitProd, backgroundColor: '#dc262688', borderColor: '#dc2626', borderWidth: 1 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, padding: 12 } } },
+    scales: {
+      x: { title: { display: true, text: 'Ngày' }, grid: { color: getColor('--border') } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// Forecast chart
+const months = ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
+const armafFC = [176522,155580,112892,128665,130893,128821,122943,123527,121787,126109,123911,126346];
+
+new Chart(document.getElementById('forecastChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'Armaf (pcs)',
+      data: armafFC,
+      borderColor: '#8b5e3c',
+      backgroundColor: '#8b5e3c22',
+      fill: true,
+      tension: 0.3,
+      pointRadius: 4,
+      pointBackgroundColor: '#8b5e3c'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { ticks: { callback: v => (v/1000).toFixed(0)+'K' }, beginAtZero: false }
+    }
+  }
+});
+</script>
