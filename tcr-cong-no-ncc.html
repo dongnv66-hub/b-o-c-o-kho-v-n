@@ -1,0 +1,406 @@
+<title>Công nợ NCC TCR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #FAFAF8; --fg: #1a1a1a; --fg2: #6b6b6b; --surface: #fff; --surface2: #f0efeb;
+  --border: #e2e0da; --accent: #2563eb; --accent-l: #dbeafe;
+  --g: #16a34a; --gl: #dcfce7; --a: #d97706; --al: #fef3c7; --r: #dc2626; --rl: #fee2e2;
+  --p: #7c3aed; --pl: #ede9fe; --t: #0d9488;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111113;--fg:#e8e8e6;--fg2:#9a9a98;--surface:#1c1c1f;--surface2:#232326;
+  --border:#333336;--accent:#60a5fa;--accent-l:#1e3a5f;
+  --g:#4ade80;--gl:#14352a;--a:#fbbf24;--al:#422006;--r:#f87171;--rl:#450a0a;
+  --p:#a78bfa;--pl:#2e1065;--t:#2dd4bf;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#111113;--fg:#e8e8e6;--fg2:#9a9a98;--surface:#1c1c1f;--surface2:#232326;
+  --border:#333336;--accent:#60a5fa;--accent-l:#1e3a5f;
+  --g:#4ade80;--gl:#14352a;--a:#fbbf24;--al:#422006;--r:#f87171;--rl:#450a0a;
+  --p:#a78bfa;--pl:#2e1065;--t:#2dd4bf;color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;line-height:1.5;max-width:1200px;margin:0 auto;}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;text-wrap:balance;margin:0;}
+h1{font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;}
+h2{font-size:1.15rem;font-weight:600;}
+h3{font-size:0.95rem;font-weight:600;}
+.hdr{padding-block:1.5rem 1rem;border-bottom:2px solid var(--border);margin-bottom:1.5rem;}
+.hdr-m{display:flex;gap:.75rem;align-items:center;margin-top:.4rem;color:var(--fg2);font-size:.78rem;flex-wrap:wrap;}
+.b{display:inline-flex;align-items:center;gap:.2rem;padding:.12rem .45rem;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;}
+.bg{background:var(--gl);color:var(--g);}.ba{background:var(--al);color:var(--a);}.br{background:var(--rl);color:var(--r);}.bb{background:var(--accent-l);color:var(--accent);}
+.sec{margin-bottom:2rem;}
+.sh{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border);}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin-bottom:1rem;}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:.6rem;padding:.75rem;}
+.sl{font-size:.7rem;color:var(--fg2);text-transform:uppercase;letter-spacing:.04em;font-weight:500;margin-bottom:.15rem;}
+.sv{font-family:'Space Grotesk',system-ui,sans-serif;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;}
+.ss{font-size:.72rem;color:var(--fg2);margin-top:.1rem;}
+.tw{overflow-x:auto;border-radius:.6rem;border:1px solid var(--border);margin-bottom:.75rem;}
+table{width:100%;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums;}
+thead{background:var(--surface2);}
+th{text-align:left;padding:.5rem .6rem;font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--fg2);white-space:nowrap;}
+td{padding:.45rem .6rem;border-top:1px solid var(--border);white-space:nowrap;}
+tr:hover td{background:var(--surface2);}
+.r{text-align:right;}.c{text-align:center;}.fm{font-weight:500;}.fb{font-weight:600;}
+.cc{background:var(--surface);border:1px solid var(--border);border-radius:.6rem;padding:.75rem;margin-bottom:.75rem;}
+.ct{font-size:.8rem;font-weight:600;margin-bottom:.5rem;}
+canvas{max-width:100%;}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:1rem;overflow-x:auto;}
+.tab{padding:.5rem 1rem;font-size:.78rem;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;color:var(--fg2);transition:all .15s;}
+.tab:hover{color:var(--fg);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.panel{display:none;}.panel.active{display:block;}
+.nb{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 .4rem .4rem 0;padding:.6rem .8rem;font-size:.8rem;margin-top:.75rem;}
+.aging-bar{display:flex;height:1.5rem;border-radius:.3rem;overflow:hidden;font-size:.65rem;font-weight:600;color:#fff;}
+.aging-bar>div{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 .4rem;}
+.ft{padding-block:1rem;border-top:1px solid var(--border);color:var(--fg2);font-size:.7rem;text-align:center;margin-top:1rem;}
+@media(max-width:600px){h1{font-size:1.3rem;}.sg{grid-template-columns:1fr 1fr;}.sv{font-size:1.1rem;}.tab{padding:.4rem .6rem;font-size:.72rem;}}
+</style>
+
+<div class="hdr">
+  <h1>Chi tiết Công nợ Nhà cung cấp</h1>
+  <div class="hdr-m">
+    <span>TCR Holdings &mdash; Phòng Mua Hàng</span>
+    <span>Dữ liệu: T1-T11/2026</span>
+    <span class="b bg">10/12 sạch nợ</span>
+    <span class="b ba">2 còn dư nợ</span>
+  </div>
+</div>
+
+<!-- Overview -->
+<div class="sec">
+  <div class="sh"><h2>Tổng quan công nợ theo thương hiệu</h2></div>
+  <div class="sg">
+    <div class="sc">
+      <div class="sl">Tổng mua YTD (quy đổi)</div>
+      <div class="sv" style="color:var(--accent);">~230 tỷ</div>
+      <div class="ss">VND (ước tính 12 brands)</div>
+    </div>
+    <div class="sc">
+      <div class="sl">Đã thanh toán</div>
+      <div class="sv" style="color:var(--g);">~96%</div>
+      <div class="ss">tổng giá trị đơn hàng</div>
+    </div>
+    <div class="sc">
+      <div class="sl">Dư nợ Marvis</div>
+      <div class="sv" style="color:var(--r);">&euro;253K</div>
+      <div class="ss">Chờ TT đợt 2 (T8-T10)</div>
+    </div>
+    <div class="sc">
+      <div class="sl">Dư nợ Armaf</div>
+      <div class="sv" style="color:var(--a);">~$234K</div>
+      <div class="ss">Nợ cũ 2025 đang trả dần</div>
+    </div>
+  </div>
+  <div class="cc">
+    <div class="ct">Giá trị mua hàng YTD theo thương hiệu (đơn vị gốc)</div>
+    <canvas id="purchaseChart" height="280"></canvas>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="sec">
+  <div class="sh"><h2>Chi tiết theo thương hiệu</h2></div>
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-t="marvis">Marvis</div>
+    <div class="tab" data-t="armaf">Armaf</div>
+    <div class="tab" data-t="vagisil">Vagisil</div>
+    <div class="tab" data-t="althea">Dr.Althea</div>
+    <div class="tab" data-t="hetras">Hetras</div>
+    <div class="tab" data-t="afnan">Afnan</div>
+    <div class="tab" data-t="others">Khác</div>
+  </div>
+
+  <!-- MARVIS -->
+  <div class="panel active" id="marvis">
+    <div class="sg" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+      <div class="sc"><div class="sl">Tiền tệ</div><div class="sv" style="font-size:1rem;">EUR</div></div>
+      <div class="sc"><div class="sl">Tổng Invoice YTD</div><div class="sv" style="font-size:1rem;">&euro;3,084,681</div></div>
+      <div class="sc"><div class="sl">Đã TT</div><div class="sv" style="font-size:1rem;color:var(--g);">&euro;2,743,298</div></div>
+      <div class="sc"><div class="sl">Dư nợ</div><div class="sv" style="font-size:1rem;color:var(--r);">&euro;253,494</div><div class="ss">Chờ TT đợt 2</div></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Tháng</th><th class="r">Invoice (EUR)</th><th class="r">TT Đợt 1</th><th>Ngày</th><th class="r">TT Đợt 2</th><th>Ngày</th><th class="r">Tổng TT</th><th class="r">Dư nợ</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+          <tr><td class="fm">JAN (Lô 1)</td><td class="r">146,213</td><td class="r">74,793</td><td>16/01</td><td class="r">71,420</td><td>Offset</td><td class="r">146,213</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">JAN (Lô 2)</td><td class="r">39,775</td><td class="r">20,312</td><td>26/01</td><td class="r">19,464</td><td>Offset</td><td class="r">39,775</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">FEB (Lô 1)</td><td class="r">74,137</td><td class="r">46,564</td><td>06/02</td><td class="r">27,573</td><td>Offset</td><td class="r">74,137</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">FEB (Lô 2)</td><td class="r">17,068</td><td class="r">8,707</td><td>13/02</td><td class="r">8,361</td><td>Offset</td><td class="r">17,068</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">FEB (Lô 3)</td><td class="r">22,947</td><td class="r">11,713</td><td>27/02</td><td class="r">11,234</td><td>Offset</td><td class="r">22,947</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">MAR (Lô 1)</td><td class="r">259,942</td><td class="r">132,589</td><td>02/03</td><td class="r">125,705</td><td>Offset</td><td class="r">258,294</td><td class="r fb" style="color:var(--g);">-1,649</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">MAR (Lô 2)</td><td class="r">73,708</td><td class="r">37,605</td><td>18/03</td><td class="r">36,104</td><td>25/05</td><td class="r">73,708</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">MAR (Lô 3)</td><td class="r">111,147</td><td class="r">57,098</td><td>25/03</td><td class="r">54,049</td><td>01-04/06</td><td class="r">111,147</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">MAR (Lô 4)</td><td class="r">18,840</td><td class="r">9,612</td><td>30/03</td><td class="r">9,228</td><td>01-04/06</td><td class="r">18,840</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">APR</td><td class="r">288,273</td><td class="r">144,137</td><td>09/04</td><td class="r">144,137</td><td>03-17/06</td><td class="r">288,273</td><td class="r fb" style="color:var(--g);">~0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">MAY (Lô 1)</td><td class="r">80,853</td><td class="r">40,427</td><td>04/05</td><td class="r">40,427</td><td>01/07</td><td class="r">80,853</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">MAY (Lô 2)</td><td class="r">269,015</td><td class="r">134,508</td><td>11/05</td><td class="r">134,508</td><td>22-24/07</td><td class="r">269,015</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">MAY (Lô 3)</td><td class="r">100,116</td><td class="r">50,058</td><td>18/05</td><td class="r">53,525</td><td>03/08</td><td class="r">103,583</td><td class="r fb" style="color:var(--g);">3,467</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">JUN (Lô 1)</td><td class="r">210,222</td><td class="r">105,111</td><td>15/06</td><td class="r">109,146</td><td>18-22/08-09</td><td class="r">214,257</td><td class="r fb" style="color:var(--g);">4,035</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">JUL (Lô 1)</td><td class="r">189,603</td><td class="r">94,814</td><td>09/07</td><td class="r">94,789</td><td>29/09</td><td class="r">189,603</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">JUL (Lô 2)</td><td class="r">198,556</td><td class="r">99,278</td><td>10/07</td><td class="r">99,278</td><td>22/09</td><td class="r">198,556</td><td class="r fb" style="color:var(--g);">0</td><td><span class="b bg">OK</span></td></tr>
+          <tr style="background:var(--rl);">
+            <td class="fm">AUG</td><td class="r">383,115</td><td class="r">194,184</td><td>14/08</td><td class="r">10,156</td><td>27/10</td><td class="r">204,340</td><td class="r fb" style="color:var(--r);">-178,775</td><td><span class="b br">Chờ TT2</span></td>
+          </tr>
+          <tr style="background:var(--rl);">
+            <td class="fm">SEP</td><td class="r">352,891</td><td class="r">196,514</td><td>18/09</td><td class="r">0</td><td>-</td><td class="r">196,514</td><td class="r fb" style="color:var(--r);">-156,377</td><td><span class="b br">Chờ TT2</span></td>
+          </tr>
+          <tr style="background:var(--al);">
+            <td class="fm">OCT</td><td class="r">422,808</td><td class="r">211,404</td><td>15-21/10</td><td class="r">0</td><td>-</td><td class="r">211,404</td><td class="r fb" style="color:var(--a);">Chờ TT2</td><td><span class="b ba">Đang TT</span></td>
+          </tr>
+          <tr style="background:var(--surface2);">
+            <td class="fb">TỔNG</td><td class="r fb">3,084,681</td><td class="r fb">1,685,540</td><td></td><td class="r fb">1,057,758</td><td></td><td class="r fb">2,743,298</td><td class="r fb" style="color:var(--r);">-253,494</td><td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nb">
+      <strong>Phân tích:</strong> Marvis thanh toán theo cơ chế 50/50 (đợt 1 khi đặt hàng, đợt 2 sau ~2 tháng). Dư nợ &euro;253K tập trung ở đợt 2 của T8-T10 chưa đến hạn thanh toán. Lịch sử T1-T7 cho thấy thanh toán đúng hạn 100%.
+    </div>
+  </div>
+
+  <!-- ARMAF -->
+  <div class="panel" id="armaf">
+    <div class="sg" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+      <div class="sc"><div class="sl">Tiền tệ</div><div class="sv" style="font-size:1rem;">USD</div></div>
+      <div class="sc"><div class="sl">Nợ từ 2025</div><div class="sv" style="font-size:1rem;color:var(--r);">$615,188</div></div>
+      <div class="sc"><div class="sl">Mua 2026 YTD</div><div class="sv" style="font-size:1rem;">~$4.5M</div></div>
+      <div class="sc"><div class="sl">Dư nợ ước tính</div><div class="sv" style="font-size:1rem;color:var(--a);">~$234K</div><div class="ss">Chờ TT các đơn T7</div></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Tháng</th><th>Hình thức</th><th class="r">Giá trị (USD)</th><th class="r">Đã TT</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+        <tbody>
+          <tr><td class="fm">JAN</td><td>AIR+SEA</td><td class="r">699,064</td><td class="r">644,115</td><td><span class="b bg">Đã về</span></td><td>5 lô: CDN, lăn, nước hoa</td></tr>
+          <tr><td class="fm">FEB</td><td>AIR</td><td class="r">37,996</td><td class="r">35,022</td><td><span class="b bg">Đã về</span></td><td>DG packing $585-945</td></tr>
+          <tr><td class="fm">MAR</td><td>AIR+SEA</td><td class="r">424,621</td><td class="r">807,513</td><td><span class="b bg">Đã về</span></td><td>Bao gồm TT nợ 2025</td></tr>
+          <tr><td class="fm">APR</td><td>AIR+SEA</td><td class="r">799,578</td><td class="r">821,671</td><td><span class="b bg">Đã về</span></td><td>$650K sea cont, hỗ trợ HĐT -$7.9K</td></tr>
+          <tr><td class="fm">MAY</td><td>AIR+SEA</td><td class="r">875,686</td><td class="r">510,694</td><td><span class="b bg">Đã về</span></td><td>5 lô, DG+non-DG, TT nhiều đợt</td></tr>
+          <tr><td class="fm">JUL</td><td>AIR+SEA</td><td class="r">828,735</td><td class="r">542,023</td><td><span class="b bg">Đã về</span></td><td>$13K chưa trả (Opus+Odyssey), HĐT -$36.7K</td></tr>
+          <tr style="background:var(--al);">
+            <td class="fm">JUL (HN)</td><td>SEA</td><td class="r">301,820</td><td class="r">294,609</td><td><span class="b ba">Thiếu hàng</span></td><td>Hãng giao thiếu 312 chai CDNIM Limited</td>
+          </tr>
+          <tr><td class="fm">AUG</td><td>AIR</td><td class="r">26,707</td><td class="r">13,510</td><td><span class="b bg">Đã về</span></td><td>Lăn khử mùi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nb">
+      <strong>Đặc điểm:</strong> Armaf là NCC lớn nhất (~$4.5M/năm), thanh toán phức tạp: nhiều đợt, offset với hỗ trợ HĐT (hàng đổi trả), phí vận chuyển DG. Nợ 2025 ($615K) đang được trả dần qua mua hàng 2026. Hãng giao thiếu 312 chai CDNIM Limited ở lô T7.
+    </div>
+  </div>
+
+  <!-- VAGISIL -->
+  <div class="panel" id="vagisil">
+    <div class="sg" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+      <div class="sc"><div class="sl">Tiền tệ</div><div class="sv" style="font-size:1rem;">AUD</div></div>
+      <div class="sc"><div class="sl">Tổng Invoice</div><div class="sv" style="font-size:1rem;">A$955,121</div></div>
+      <div class="sc"><div class="sl">Đã TT</div><div class="sv" style="font-size:1rem;color:var(--g);">A$955,121</div></div>
+      <div class="sc"><div class="sl">Dư nợ</div><div class="sv" style="font-size:1rem;color:var(--g);">0</div></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Tháng</th><th>PI/CI No</th><th class="r">Invoice (AUD)</th><th class="r">Paid</th><th>Ngày TT</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+          <tr><td class="fm">JAN</td><td>57842</td><td class="r">40,800</td><td class="r">113,424</td><td>15/01</td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td></td><td>57843</td><td class="r">72,624</td><td class="r">(gộp)</td><td></td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td class="fm">FEB</td><td>58011</td><td class="r">12,607</td><td class="r">106,994</td><td>27/02</td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td></td><td>58012</td><td class="r">94,387</td><td class="r">(gộp)</td><td></td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td class="fm">MAY</td><td>1002808</td><td class="r">40,266</td><td class="r">40,266</td><td>14/05</td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td></td><td>1002975</td><td class="r">98,879</td><td class="r">99,042</td><td>22/05</td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td class="fm">JUN</td><td>1003790</td><td class="r">24,905</td><td class="r">24,905</td><td>16/06</td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td></td><td>1003792</td><td class="r">144,469</td><td class="r">144,469</td><td>18/06</td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td class="fm">AUG</td><td>1005286</td><td class="r">99,200</td><td class="r">99,200</td><td>24/08</td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td class="fm">SEP</td><td>1005556</td><td class="r">24,780</td><td class="r">24,780</td><td>08/09</td><td><span class="b bg">Đã về</span></td></tr>
+          <tr><td class="fm">OCT</td><td>1006029</td><td class="r">106,886</td><td class="r">106,886</td><td>06/10</td><td><span class="b ba">Đang đi</span></td></tr>
+          <tr><td></td><td>1006206</td><td class="r">83,394</td><td class="r">83,394</td><td>14-30/10</td><td><span class="b ba">Đang đi</span></td></tr>
+          <tr><td></td><td>1006503</td><td class="r">111,760</td><td class="r">111,760</td><td>30/10</td><td><span class="b ba">Đang đi</span></td></tr>
+          <tr style="background:var(--surface2);">
+            <td class="fb">TỔNG</td><td></td><td class="r fb">955,121</td><td class="r fb">955,121</td><td></td><td><span class="b bg">Sạch nợ</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nb"><strong>Nhận xét:</strong> Vagisil thanh toán trước 100% khi đặt hàng. T10 có 3 đơn trị giá A$302K đang trên đường. Thiếu 48 chai ở đơn 1002975 (May).</div>
+  </div>
+
+  <!-- DR. ALTHEA -->
+  <div class="panel" id="althea">
+    <div class="sg" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+      <div class="sc"><div class="sl">Tiền tệ</div><div class="sv" style="font-size:1rem;">USD</div></div>
+      <div class="sc"><div class="sl">Tổng Invoice</div><div class="sv" style="font-size:1rem;">$1,548,100</div></div>
+      <div class="sc"><div class="sl">Đã TT</div><div class="sv" style="font-size:1rem;color:var(--g);">$1,548,100</div></div>
+      <div class="sc"><div class="sl">Dư nợ</div><div class="sv" style="font-size:1rem;color:var(--g);">0</div></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Tháng</th><th>PI/CI No</th><th class="r">Invoice (USD)</th><th class="r">Paid</th><th>Ngày TT</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+        <tbody>
+          <tr><td class="fm">03/2026</td><td>TCR011-14</td><td class="r">193,588</td><td class="r">193,588</td><td>02-02/04</td><td><span class="b bg">Đã về</span></td><td>Thiếu hàng TCR014, bù sau</td></tr>
+          <tr><td class="fm">04/2026</td><td>TCR015</td><td class="r">124,194</td><td class="r">124,194</td><td>04-05/05</td><td><span class="b bg">Đã về</span></td><td>Bù hàng TCR014</td></tr>
+          <tr><td class="fm">05/2026</td><td>TCR016</td><td class="r">168,608</td><td class="r">168,927</td><td>25/05</td><td><span class="b bg">Đã về</span></td><td>Thiếu 1 thùng 147</td></tr>
+          <tr><td class="fm">06/2026</td><td>TCR017-18</td><td class="r">218,886</td><td class="r">218,886</td><td>30/06-03/07</td><td><span class="b bg">Đã về</span></td><td></td></tr>
+          <tr><td class="fm">07/2026</td><td>TCR019</td><td class="r">26,358</td><td class="r">26,358</td><td>24/07</td><td><span class="b bg">Đã về</span></td><td></td></tr>
+          <tr><td class="fm">08/2026</td><td>TCR020-21</td><td class="r">228,477</td><td class="r">228,159</td><td>12-14/08</td><td><span class="b bg">Đã về</span></td><td>Bù 1 thùng 147 từ TCR016</td></tr>
+          <tr><td class="fm">09/2026</td><td>TCR022-23</td><td class="r">197,479</td><td class="r">197,479</td><td>08-16/09</td><td><span class="b bg">Đã về</span></td><td></td></tr>
+          <tr><td class="fm">10/2026</td><td>TCR024</td><td class="r">226,579</td><td class="r">226,579</td><td>01/10</td><td><span class="b ba">Đang đi</span></td><td>Trả trước 100%</td></tr>
+          <tr style="background:var(--surface2);">
+            <td class="fb">TỔNG 2026</td><td></td><td class="r fb">~1,548,100</td><td class="r fb">~1,548,100</td><td></td><td><span class="b bg">Sạch nợ</span></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nb"><strong>Nhận xét:</strong> Dr. Althea là NCC ổn định nhất &mdash; thanh toán trước 100%, giao hàng nhanh (lead time 0.5-1 tháng). NCC thường xuyên thiếu hàng nhưng luôn bù đủ ở lô sau. Trung bình $194K/tháng.</div>
+  </div>
+
+  <!-- HETRAS -->
+  <div class="panel" id="hetras">
+    <div class="sg" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+      <div class="sc"><div class="sl">Tiền tệ</div><div class="sv" style="font-size:1rem;">USD</div></div>
+      <div class="sc"><div class="sl">Tổng Invoice</div><div class="sv" style="font-size:1rem;">$778,643</div></div>
+      <div class="sc"><div class="sl">Đã TT</div><div class="sv" style="font-size:1rem;color:var(--g);">$778,642</div></div>
+      <div class="sc"><div class="sl">Hàng đang đi</div><div class="sv" style="font-size:1rem;color:var(--a);">$211,019</div><div class="ss">Batches 27+28 (Oct)</div></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Tháng</th><th>Lô hàng</th><th class="r">Invoice (USD)</th><th class="r">Paid</th><th>Ngày TT</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+        <tbody>
+          <tr><td class="fm">01/2026</td><td>Batches 10-11</td><td class="r">60,834</td><td class="r">60,834</td><td>14/01</td><td><span class="b bg">Đã về</span></td><td></td></tr>
+          <tr><td class="fm">03/2026</td><td>Batches 14</td><td class="r">64,179</td><td class="r">64,179</td><td>23/03</td><td><span class="b bg">Đã về</span></td><td>+phí CFS $129</td></tr>
+          <tr><td class="fm">04/2026</td><td>Batches 16-17</td><td class="r">78,786</td><td class="r">83,197</td><td>22/04</td><td><span class="b bg">Đã về</span></td><td>Thiếu hàng B17 ($4,411)</td></tr>
+          <tr><td class="fm">06/2026</td><td>Batches 22</td><td class="r">45,358</td><td class="r">49,770</td><td>15/06</td><td><span class="b bg">Đã về</span></td><td>Giảm TT do thiếu hàng B17</td></tr>
+          <tr><td class="fm">07/2026</td><td>Batches 23-25</td><td class="r">143,222</td><td class="r">134,399</td><td>10-24/07</td><td><span class="b bg">Đã về</span></td><td></td></tr>
+          <tr><td class="fm">09/2026</td><td>Batches 26</td><td class="r">175,244</td><td class="r">175,243</td><td>16/09</td><td><span class="b bg">Đã về</span></td><td>+phí LOA/CFS $1,107</td></tr>
+          <tr><td class="fm">10/2026</td><td>Batches 27</td><td class="r">14,740</td><td class="r">14,740</td><td>01/10</td><td><span class="b ba">Đang đi</span></td><td></td></tr>
+          <tr><td class="fm">10/2026</td><td>Batches 28</td><td class="r">196,279</td><td class="r">196,279</td><td>23/10</td><td><span class="b ba">Đang đi</span></td><td></td></tr>
+          <tr style="background:var(--surface2);">
+            <td class="fb">TỔNG</td><td></td><td class="r fb">778,643</td><td class="r fb">778,642</td><td></td><td><span class="b bg">Sạch nợ</span></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nb"><strong>Nhận xét:</strong> Hetras thanh toán trước 100%. Có vấn đề thiếu hàng Batches 17 ($4,411) nhưng đã xử lý bằng giảm trừ ở Batches 22. Lô tháng 10 trị giá $211K đang trên đường.</div>
+  </div>
+
+  <!-- AFNAN -->
+  <div class="panel" id="afnan">
+    <div class="sg" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+      <div class="sc"><div class="sl">Tiền tệ</div><div class="sv" style="font-size:1rem;">AED + USD</div></div>
+      <div class="sc"><div class="sl">Tổng Invoice (AED)</div><div class="sv" style="font-size:1rem;">2,021,161</div></div>
+      <div class="sc"><div class="sl">Đã TT (AED)</div><div class="sv" style="font-size:1rem;color:var(--g);">2,021,182</div></div>
+      <div class="sc"><div class="sl">Phí uỷ quyền 5%</div><div class="sv" style="font-size:1rem;">$9,458</div></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Tháng</th><th>Invoice No</th><th class="r">Proforma (AED)</th><th class="r">Invoice (AED)</th><th class="r">Paid (AED)</th><th>Vận chuyển</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+          <tr><td class="fm">JAN</td><td>EXP/4723</td><td class="r">215,400</td><td class="r">215,400</td><td class="r">215,400</td><td>SEA-TN</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">FEB</td><td>-</td><td class="r">401,631</td><td class="r">0</td><td class="r">401,631</td><td>HỦY</td><td><span class="b bg">Đã offset</span></td></tr>
+          <tr><td class="fm">MAR</td><td>EXP/4911</td><td class="r">238,782</td><td class="r">238,782</td><td class="r">75,977</td><td>AIR-CN+TN</td><td><span class="b ba">+162,805</span></td></tr>
+          <tr><td class="fm">APR</td><td>EXP/4945-46</td><td class="r">240,481</td><td class="r">240,481</td><td class="r">0</td><td>AIR-CN+TN</td><td><span class="b br">+240,481</span></td></tr>
+          <tr><td class="fm">MAY</td><td>EXP/5038-40</td><td class="r">234,112</td><td class="r">234,112</td><td class="r">234,095</td><td>AIR-CN+TN+HN</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">JUN</td><td>EXP/5082</td><td class="r">331,403</td><td class="r">313,419</td><td class="r">331,403</td><td>SEA-CN</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">JUL</td><td>EXP 07/26</td><td class="r">405,257</td><td class="r">405,257</td><td class="r">389,095</td><td>AIR-HN-CN</td><td><span class="b bg">~OK</span></td></tr>
+          <tr><td class="fm">OCT</td><td>7164</td><td class="r">151,101</td><td class="r">148,015</td><td class="r">151,115</td><td>AIR-HN-CN</td><td><span class="b bg">OK</span></td></tr>
+          <tr><td class="fm">NOV</td><td>12593-94</td><td class="r">225,695</td><td class="r">225,695</td><td class="r">222,465</td><td>AIR-HN+TN</td><td><span class="b ba">+3,230</span></td></tr>
+          <tr style="background:var(--surface2);">
+            <td class="fb">TỔNG</td><td></td><td class="r fb">2,443,861</td><td class="r fb">2,021,161</td><td class="r fb">2,021,182</td><td></td><td><span class="b bg">~Sạch nợ</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nb"><strong>Nhận xét:</strong> Afnan thanh toán phức tạp với 2 tiền tệ (AED + USD). Đơn FEB bị huỷ nhưng đã offset. Dư nợ gộp ~-21 AED (bằng 0). T3-T4 chưa TT đợt 2 nhưng được bù bằng TT thừa ở các đơn sau. Phí uỷ quyền 5% = $9,458.</div>
+  </div>
+
+  <!-- OTHERS -->
+  <div class="panel" id="others">
+    <h3 style="margin-bottom:.75rem;">Các thương hiệu nhỏ &mdash; Tất cả sạch nợ</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Thương hiệu</th><th>Tiền tệ</th><th class="r">Tổng Invoice</th><th class="r">Đã TT</th><th class="r">Dư nợ</th><th>Số đơn</th><th>Ghi chú</th></tr></thead>
+        <tbody>
+          <tr><td class="fm">La Rive</td><td>EUR</td><td class="r">331,983</td><td class="r">331,983</td><td class="r fb" style="color:var(--g);">0</td><td>7</td><td>T3-T9/2026, SEA lô cuối đang đi</td></tr>
+          <tr><td class="fm">Dermedic</td><td>USD</td><td class="r">143,402</td><td class="r">143,402</td><td class="r fb" style="color:var(--g);">0</td><td>3</td><td>T1 + T10/2026, 1 lô đang đi</td></tr>
+          <tr><td class="fm">DeoKlear</td><td>USD</td><td class="r">143,153</td><td class="r fb">143,153</td><td class="r fb" style="color:var(--g);">0</td><td>5</td><td>T4-T10/2026, NCC giao thêm $331</td></tr>
+          <tr><td class="fm">Astrid</td><td>EUR</td><td class="r">90,691</td><td class="r">91,245</td><td class="r fb" style="color:var(--g);">-555</td><td>1</td><td>T1/2026, credit note -&euro;555</td></tr>
+          <tr><td class="fm">Proraso</td><td>EUR</td><td class="r">4,480</td><td class="r">4,480</td><td class="r fb" style="color:var(--g);">0</td><td>1</td><td>T1/2026, TT 2 đợt</td></tr>
+          <tr><td class="fm">Once</td><td>EUR</td><td class="r">21,408</td><td class="r">21,408</td><td class="r fb" style="color:var(--g);">0</td><td>1</td><td>T4/2026, AIR-CN+TN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nb"><strong>Tổng kết:</strong> 6 thương hiệu nhỏ tổng giá trị ~$735K, tất cả đều sạch nợ. La Rive và DeoKlear có volume đáng kể ($143K+ mỗi brand). Astrid chỉ 1 đơn lớn &euro;91K từ đầu năm.</div>
+  </div>
+</div>
+
+<!-- Payment aging -->
+<div class="sec">
+  <div class="sh"><h2>Phân tích tuổi nợ (Aging)</h2></div>
+  <div class="cc">
+    <div class="ct">Tình trạng thanh toán tổng hợp</div>
+    <div style="margin-bottom:.5rem;font-size:.78rem;color:var(--fg2);">Tỷ lệ theo giá trị</div>
+    <div class="aging-bar">
+      <div style="width:88%;background:var(--g);">Đã TT (88%)</div>
+      <div style="width:8%;background:var(--a);">Chờ TT2 (8%)</div>
+      <div style="width:4%;background:#6366f1;">Đang đi (4%)</div>
+    </div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Phân loại</th><th>Thương hiệu</th><th class="r">Giá trị (gốc)</th><th>Chi tiết</th><th>Mức độ</th></tr></thead>
+      <tbody>
+        <tr><td class="fm" style="color:var(--g);">Đã TT đủ</td><td>Vagisil, Dr.Althea, Hetras, La Rive, Dermedic, DeoKlear, Proraso, Once, Astrid, Afnan</td><td class="r">-</td><td>10 brands sạch nợ hoàn toàn</td><td><span class="b bg">Bình thường</span></td></tr>
+        <tr><td class="fm" style="color:var(--a);">Chờ TT Đợt 2</td><td>Marvis</td><td class="r">&euro;253,494</td><td>T8: &euro;179K, T9: &euro;156K (đợt 2 chưa đến hạn)</td><td><span class="b ba">Theo dõi</span></td></tr>
+        <tr><td class="fm" style="color:var(--a);">Nợ cũ 2025</td><td>Armaf</td><td class="r">$615,188</td><td>Đang trả dần qua mua hàng 2026</td><td><span class="b ba">Theo dõi</span></td></tr>
+        <tr><td class="fm" style="color:var(--p);">Hàng thiếu</td><td>Armaf</td><td class="r">312 chai</td><td>CDNIM Limited &mdash; lô T7 SEA</td><td><span class="b bb">Xử lý</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="ft">TCR Holdings &mdash; AI Office &mdash; Dữ liệu trích xuất từ Công nợ NCC (Google Sheets) ngày 29/11/2026</div>
+
+<script>
+const s=getComputedStyle(document.documentElement);
+const c=n=>s.getPropertyValue(n).trim();
+Chart.defaults.color=c('--fg2');Chart.defaults.borderColor=c('--border');
+Chart.defaults.font.family="'Inter',system-ui,sans-serif";Chart.defaults.font.size=11;
+
+new Chart(document.getElementById('purchaseChart'),{
+  type:'bar',
+  data:{
+    labels:['Marvis\n(EUR)','Armaf\n(USD)','Dr.Althea\n(USD)','Vagisil\n(AUD)','Hetras\n(USD)','La Rive\n(EUR)','Afnan\n(AED)','Dermedic\n(USD)','DeoKlear\n(USD)','Astrid\n(EUR)','Once\n(EUR)','Proraso\n(EUR)'],
+    datasets:[{
+      label:'Tổng Invoice YTD',
+      data:[3084681,4500000,1548100,955121,778643,331983,2021161,143402,143153,90691,21408,4480],
+      backgroundColor:['#2563eb','#8b5e3c','#2e8b57','#be4bdb','#c0392b','#6366f1','#d97706','#0d9488','#ec4899','#f59e0b','#06b6d4','#84cc16'],
+      borderRadius:4
+    },{
+      label:'Đã thanh toán',
+      data:[2743298,4266000,1548100,955121,778642,331983,2021182,143402,143153,91245,21408,4480],
+      backgroundColor:['#2563eb44','#8b5e3c44','#2e8b5744','#be4bdb44','#c0392b44','#6366f144','#d9770644','#0d948844','#ec489944','#f59e0b44','#06b6d444','#84cc1644'],
+      borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{position:'top',labels:{boxWidth:12,padding:10}}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{ticks:{callback:v=>{if(v>=1e6)return(v/1e6).toFixed(1)+'M';return(v/1e3).toFixed(0)+'K';}}}
+    }
+  }
+});
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.t).classList.add('active');
+  });
+});
+</script>
