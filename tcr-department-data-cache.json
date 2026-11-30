@@ -1,0 +1,315 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "created_at": "2026-11-30T10:00:00+07:00",
+    "description": "Cache dữ liệu chi tiết từ 8 file mới mở khóa — TC-KT, Mua Hàng, HCNS",
+    "files_loaded": 8
+  },
+
+  "tc_kt": {
+    "luong_aura_link_2026": {
+      "spreadsheet_id": "134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM",
+      "owner": "ketoan.ttcfra@gmail.com",
+      "sheets_count": 52,
+      "tong_hop": {
+        "period": "T05-T12/2026",
+        "unit": "VND",
+        "monthly": [
+          {"month": "T05/2026", "nv": 2, "luong_ngay_cong": 10890000, "tong_thu_nhap": 31749000, "bh_nld": 1143450, "thue_tncn": 107655, "tam_ung": 0, "thuc_linh": 30497000, "bh_kpcd_dn": 2559150, "tong_cp_luong_dn": 34308150},
+          {"month": "T06/2026", "nv": 20, "luong_ngay_cong": 24817000, "tong_thu_nhap": 237613975, "bh_nld": 1143450, "thue_tncn": 19681040, "tam_ung": 1644000, "thuc_linh": 215146000, "bh_kpcd_dn": 2559150, "tong_cp_luong_dn": 240173125},
+          {"month": "T07/2026", "nv": 18, "luong_ngay_cong": 13820000, "tong_thu_nhap": 236903183, "bh_nld": 1451100, "thue_tncn": 19608679, "tam_ung": 0, "thuc_linh": 215843000, "bh_kpcd_dn": 3247700, "tong_cp_luong_dn": 240150883},
+          {"month": "T08/2026", "nv": 19, "luong_ngay_cong": 13308148, "tong_thu_nhap": 189953061, "bh_nld": 11411400, "thue_tncn": 1109225, "tam_ung": 831100, "thuc_linh": 176598000, "bh_kpcd_dn": 25539800, "tong_cp_luong_dn": 215492861},
+          {"month": "T09/2026", "nv": 17, "luong_ngay_cong": 17270444, "tong_thu_nhap": 191488244, "bh_nld": 10239600, "thue_tncn": 867344, "tam_ung": 0, "thuc_linh": 180381000, "bh_kpcd_dn": 22917200, "tong_cp_luong_dn": 214405444},
+          {"month": "T10/2026", "nv": 24, "luong_ngay_cong": 43713028, "tong_thu_nhap": 258427961, "bh_nld": 9653700, "thue_tncn": 4390986, "tam_ung": 0, "thuc_linh": 244382000, "bh_kpcd_dn": 21689600, "tong_cp_luong_dn": 280117561}
+        ],
+        "cumulative": {
+          "luong_ngay_cong": 123818620,
+          "tong_thu_nhap": 1146135424,
+          "bh_nld": 35042700,
+          "thue_tncn": 45764929,
+          "thuc_linh": 1062847000,
+          "bh_kpcd_dn": 78512600,
+          "tong_cp_luong_dn": 1224648024
+        }
+      }
+    },
+
+    "luong_fra_2026": {
+      "spreadsheet_id": "1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY",
+      "owner": "ketoan.ttcfra@gmail.com",
+      "sheets_count": 74,
+      "tong_hop": {
+        "period": "T01-T12/2026",
+        "unit": "VND",
+        "monthly": [
+          {"month": "T01/2026", "nv": 23, "luong_ngay_cong": 143407000, "tong_thu_nhap": 456169537, "bh_nld": 15057735, "thue_tncn": 3229054, "tam_ung": 61000000, "thuc_linh": 376165713, "bh_kpcd_dn": 33700645, "tong_cp_luong_dn": 489870182},
+          {"month": "T02/2026", "nv": 24, "luong_ngay_cong": 148717000, "tong_thu_nhap": 381406571, "bh_nld": 15615285, "thue_tncn": 898462, "tam_ung": 13500000, "thuc_linh": 350654000, "bh_kpcd_dn": 34948495, "tong_cp_luong_dn": 416355066},
+          {"month": "T03/2026", "nv": 24, "luong_ngay_cong": 148717000, "tong_thu_nhap": 416474458, "bh_nld": 15615285, "thue_tncn": 2310746, "tam_ung": 45000000, "thuc_linh": 352801000, "bh_kpcd_dn": 34948495, "tong_cp_luong_dn": 451422953},
+          {"month": "T04/2026", "nv": 24, "luong_ngay_cong": 148168000, "tong_thu_nhap": 428295000, "bh_nld": 15557640, "thue_tncn": 3116401, "tam_ung": 20000000, "thuc_linh": 388881000, "bh_kpcd_dn": 34819480, "tong_cp_luong_dn": 463114480},
+          {"month": "T05/2026", "nv": 28, "luong_ngay_cong": 166757808, "tong_thu_nhap": 472349808, "bh_nld": 17787840, "thue_tncn": 3254712, "tam_ung": 33934000, "thuc_linh": 416529000, "bh_kpcd_dn": 39810880, "tong_cp_luong_dn": 512160688},
+          {"month": "T06/2026", "nv": 29, "luong_ngay_cong": 174718000, "tong_thu_nhap": 465569000, "bh_nld": 18345390, "thue_tncn": 1921172, "tam_ung": 39500000, "thuc_linh": 404932000, "bh_kpcd_dn": 41058730, "tong_cp_luong_dn": 506627730},
+          {"month": "T07/2026", "nv": 22, "luong_ngay_cong": 159830000, "tong_thu_nhap": 324035000, "bh_nld": 16782150, "thue_tncn": 2894138, "tam_ung": 32500000, "thuc_linh": 271056000, "bh_kpcd_dn": 37560050, "tong_cp_luong_dn": 361595050},
+          {"month": "T08/2026", "nv": 22, "luong_ngay_cong": 158666923, "tong_thu_nhap": 327365923, "bh_nld": 17061450, "thue_tncn": 3017688, "tam_ung": 26000000, "thuc_linh": 280472000, "bh_kpcd_dn": 38185150, "tong_cp_luong_dn": 365551073},
+          {"month": "T09/2026", "nv": 26, "luong_ngay_cong": 315513962, "tong_thu_nhap": 394478998, "bh_nld": 19700100, "thue_tncn": 4802070, "tam_ung": 13000000, "thuc_linh": 356042000, "bh_kpcd_dn": 44090700, "tong_cp_luong_dn": 438569698},
+          {"month": "T10/2026", "nv": 32, "luong_ngay_cong": 359001935, "tong_thu_nhap": 484676751, "bh_nld": 18528300, "thue_tncn": 11606534, "tam_ung": 15000000, "thuc_linh": 438659000, "bh_kpcd_dn": 41468100, "tong_cp_luong_dn": 526144851}
+        ],
+        "cumulative": {
+          "luong_ngay_cong": 1923497628,
+          "tong_thu_nhap": 4150821046,
+          "bh_nld": 170051175,
+          "thue_tncn": 37050977,
+          "thuc_linh": 3636191713,
+          "bh_kpcd_dn": 380590725,
+          "tong_cp_luong_dn": 4531411771
+        }
+      }
+    },
+
+    "hop_dong": {
+      "spreadsheet_id": "1BuYi4S_C5Z45lQcJKeGi0YhjVnxa_GbC1-NZL3BYuv8",
+      "owner": "ketoan.ttcfra@gmail.com",
+      "sheets_count": 6,
+      "kenh_mt": {
+        "total_customers": 28,
+        "co_hd": 23,
+        "chua_co_hd": 5,
+        "major_customers": [
+          {"code": "", "name": "Hệ thống Hasaki", "payment": "45 ngày, gửi công nợ theo quý"},
+          {"code": "MT002-005", "name": "AEON (HN+HCM+Glam)", "payment": "45 ngày, đặc biệt 90 ngày"},
+          {"code": "", "name": "Matsukiyo", "payment": "30 ngày, đặc biệt 45 ngày"},
+          {"code": "MT007", "name": "L'S Place", "payment": "TT ngày 15 tháng kế tiếp"},
+          {"code": "MT009", "name": "Watsons", "payment": "30 ngày"},
+          {"code": "MT017", "name": "Guardian", "payment": "nợ 100tr đầu, sau 45 ngày"},
+          {"code": "", "name": "Lotte", "payment": "29 ngày (chia 2 kỳ)"},
+          {"code": "MT016", "name": "Medicare", "payment": "50 ngày"}
+        ]
+      },
+      "kenh_gt": {
+        "total_npp": 28,
+        "regions": "nationwide",
+        "sample_npp": ["Ngọc Liên-Phú Thọ", "Bảo Phát-Đà Nẵng", "Dược Liên-HP", "PLF-HCM", "Thanh Hải-Gia Lâm"]
+      },
+      "kenh_si_online_tcr": {
+        "total_customers": 29,
+        "all_co_hd": true,
+        "sample": ["Dương Bỉnh", "LAKA GLOBAL", "PEONY VIETNAM", "MTD GLOBAL", "BERRY BEAUTY", "VIE GROUP"]
+      }
+    }
+  },
+
+  "mua_hang": {
+    "marvis_bill": {
+      "spreadsheet_id": "1WU98LgWY1aHiaOncwsywpMQuhZqvUe7jEeehc5HBhos",
+      "owner": "purchase.ttcvn@gmail.com",
+      "sheets_count": 17,
+      "shipments_2026": {
+        "summary": "Multiple SEA and AIR shipments from Italy to HN and HCM",
+        "routes": ["SEA-HCM", "AIR-HN", "AIR-HCM"],
+        "sample_products": ["Whitening 85ml", "Classic Strong Mint 85ml", "Jasmin Mint 85ml", "Sensitive 75ml", "Sinuous Lily 75ml", "Dreamy Osmanthus 75ml", "Black Forest 75ml", "Kissing Rose", "Smoker 25ml", "Cinnamon 25ml", "NSM Strong Mint 30ml"],
+        "proraso_noted": true
+      },
+      "ve_14_11": {
+        "type": "shipment_tracking",
+        "chinh_ngach": 4,
+        "tieu_ngach": 1,
+        "total_gw_kg": 10480
+      },
+      "dau_T12": {
+        "type": "shipment_tracking",
+        "air_chinh_ngach": 3,
+        "air_tieu_ngach": 4,
+        "sea": 2,
+        "eta_range": "08/12-11/02",
+        "total_air_gw_kg": 21823
+      }
+    },
+
+    "marvis_invoice": {
+      "spreadsheet_id": "1kxObXawPeYxy27nhKJh-ZDU7Re26IRQgnOIqvcmQitk",
+      "owner": "purchase.ttcvn@gmail.com",
+      "sheets_count": 24,
+      "T10_2026": {
+        "invoices": [
+          {"route": "Air CN - HN", "oa": 189347, "items": 12, "total_bank_eur": 28120.39, "total_goc_eur": 30038.11, "pct_50_goc": 15019.06},
+          {"route": "Air CN - HCM", "oa": 189348, "items": 7, "total_bank_eur": 26213.90, "total_goc_eur": 26213.90, "pct_50_goc": 13106.95}
+        ],
+        "total_cn_eur": 54334.29,
+        "tt_l1_cn_eur": 28126.01,
+        "total_eur": 56252.01
+      },
+      "T11_2026": {
+        "invoices": [
+          {"route": "Air CN - HN", "oa": 189347, "items": 13, "total_bank_eur": 28120.39, "total_goc_eur": 30038.11},
+          {"route": "Air CN - HCM", "oa": 189348, "items": 7, "total_bank_eur": 26213.90, "total_goc_eur": 26213.90},
+          {"route": "A - HN - CN (1)", "oa": 191992, "product": "Jasmin Mint 85ml", "qty": 3408, "bank_eur": 7259.04}
+        ],
+        "total_eur": 56252.01,
+        "top_products_by_qty": [
+          {"name": "Classic Strong Mint 85ml", "qty_hn": 2796, "qty_hcm": 2808},
+          {"name": "Amarelli Licorice 85ml", "qty_hn": 2796, "qty_hcm": 2904},
+          {"name": "Sinuous Lily 75ml", "qty_both": 4608},
+          {"name": "Jasmin Mint 85ml", "qty_both": 7416},
+          {"name": "Black Forest 75ml", "qty_hn": 2796}
+        ]
+      }
+    }
+  },
+
+  "hcns": {
+    "bc_hcns_T10": {
+      "spreadsheet_id": "1vAloXncU7fufN-ZtNiqnvm8x2kjX1NfvGLC_NPSlIXQ",
+      "owner": "hr.ttcfra@gmail.com",
+      "sheets_count": 12,
+      "headcount_T10": {
+        "period": "01/10-31/10/2026",
+        "dau_ky": 134,
+        "cuoi_ky": 140,
+        "tuyen_moi": 20,
+        "nghi_viec": 14,
+        "ty_le_nghi": "10.22%",
+        "by_department": [
+          {"dept": "Kinh doanh sỉ Online-CSKH", "dau": 10, "cuoi": 10, "dinh_bien": 12, "chenh_lech": -2},
+          {"dept": "Kinh doanh MT", "dau": 2, "cuoi": 3, "tuyen": 1, "dinh_bien": 4, "chenh_lech": -1},
+          {"dept": "Kinh doanh GT", "dau": 2, "cuoi": 2, "dinh_bien": 2, "chenh_lech": 0},
+          {"dept": "Admin Kinh doanh", "dau": 1, "cuoi": 1, "dinh_bien": 1, "chenh_lech": 0},
+          {"dept": "Phòng TMĐT", "dau": 49, "cuoi": 47, "tuyen": 6, "nghi": 9, "chuyen_den": 1, "dinh_bien": 28, "chenh_lech": 19},
+          {"dept": "Kho vận miền Bắc", "dau": 10, "cuoi": 10, "dinh_bien": 11, "chenh_lech": -1},
+          {"dept": "Kho vận miền Nam", "dau": 7, "cuoi": 10, "tuyen": 4, "nghi": 1, "dinh_bien": 9, "chenh_lech": 1},
+          {"dept": "Ban Truyền Thông-MKT", "dau": 22, "cuoi": 26, "tuyen": 4, "dinh_bien": 34, "chenh_lech": -8},
+          {"dept": "MCN", "dau": 1, "cuoi": 0, "chuyen_di": 1, "dinh_bien": 4, "chenh_lech": -4},
+          {"dept": "Ban TC-KT", "dau": 12, "cuoi": 13, "tuyen": 1, "dinh_bien": 13, "chenh_lech": 0},
+          {"dept": "Ban Mua hàng", "dau": 4, "cuoi": 4, "tuyen": 1, "nghi": 1, "dinh_bien": 5, "chenh_lech": -1},
+          {"dept": "Ban HCNS", "dau": 12, "cuoi": 12, "tuyen": 1, "nghi": 1, "dinh_bien": 13, "chenh_lech": -1},
+          {"dept": "Ban Trợ Lý", "dau": 0, "cuoi": 0, "tuyen": 2, "nghi": 2, "dinh_bien": 1, "chenh_lech": -1},
+          {"dept": "Ban Lãnh Đạo", "dau": 2, "cuoi": 2, "dinh_bien": 2, "chenh_lech": 0}
+        ],
+        "total": {"dau": 134, "cuoi": 140, "tuyen": 20, "nghi": 14, "chuyen_den": 1, "chuyen_di": 1, "tang_giam": 6, "dinh_bien": 139, "chenh_lech": 1}
+      },
+      "chi_tiet_bien_dong_T10": {
+        "tuyen_moi_20": [
+          {"mnv": "TTC361", "name": "Nguyễn Minh Trang", "dept": "Ban Mua hàng", "pos": "NV Mua hàng Quốc Tế"},
+          {"mnv": "TTC371", "name": "Trần Khắc Nguyên Quân", "dept": "Kinh doanh MT", "pos": "Giám đốc Kênh MT"},
+          {"mnv": "TTC372", "name": "Nguyễn Văn Bách", "dept": "Ban TC-KT", "pos": "Kế toán trưởng"},
+          {"mnv": "TTC377", "name": "Nguyễn Thị Bé Ngoan", "dept": "Phòng TMĐT", "pos": "Leader Sale B2C ngoại sàn"},
+          {"mnv": "TTC380", "name": "Nguyễn Thị Tường Vi", "dept": "Ban Truyền Thông-MKT", "pos": "Marcom Leader"}
+        ],
+        "nghi_viec_14": {
+          "note": "14 người nghỉ việc, bao gồm:",
+          "notable": [
+            {"mnv": "TTC350", "name": "Khúc Thị Mai", "dept": "Ban HCNS", "pos": "CTV tạp vụ", "ngay_cuoi": "11/10/2026", "ly_do": "Có việc gia đình"},
+            {"mnv": "TTC011", "name": "Trần Kiều Kim Phụng", "dept": "Ban Mua hàng", "pos": "Trưởng nhóm mua hàng", "ngay_cuoi": "31/10/2026", "ly_do": "Có định hướng công việc khác"}
+          ]
+        }
+      },
+      "kpi_T10": {
+        "ban_tckt": [
+          {"mnv": "TTC019", "name": "Nguyễn Văn Phong", "pos": "Trưởng phòng TCKT", "kpi_T9": "96.90%", "kpi_T10": "98.20%"},
+          {"mnv": "TTC056", "name": "Trần Thị Thu", "pos": "Phó phòng", "kpi_T9": "97.50%", "kpi_T10": "97.20%"},
+          {"mnv": "TTC372", "name": "Nguyễn Văn Bách", "pos": "Kế toán trưởng", "kpi_T10": "pending"}
+        ],
+        "ban_mua_hang": [
+          {"mnv": "TTC011", "name": "Trần Kiều Kim Phụng", "kpi_T10": "99.00%", "note": "Đã nghỉ 31/10"},
+          {"mnv": "TTC083", "name": "Nguyễn Thùy Linh", "kpi_T10": "99.00%"},
+          {"mnv": "TTC220", "name": "Bùi Nguyễn Tú Uyên", "kpi_T10": "98.00%"},
+          {"mnv": "TTC272", "name": "Hoàng Quỳnh Trang", "kpi_T10": "100.00%"}
+        ]
+      },
+      "chi_phi_ns": {
+        "T01_2026": {"dt_bac": 22819443871, "dt_nam": 38407687803, "total_dt_vat": 61227131674, "total_dt_thuan": 59682163499, "cp_ns": 1943824463, "ty_le_cp_dt": "3.26%"},
+        "T02_2026": {"total_dt_vat": 52699406714, "total_dt_thuan": 51426979626, "cp_ns": 1924274705, "ty_le_cp_dt": "3.74%"},
+        "T03_2026": {"total_dt_vat": 66528081285, "total_dt_thuan": 64765875353, "cp_ns": 2334200776, "ty_le_cp_dt": "3.60%"},
+        "breakdown_T01": {
+          "ecom": {"dt_vat": 20787596837, "cp": 598824702, "ty_le": "2.91%"},
+          "gt": {"dt_vat": 3464191229, "cp": 83573042, "ty_le": "2.49%"},
+          "mt": {"dt_vat": 7884892898, "cp": 124072700, "ty_le": "1.70%"},
+          "si": {"dt_vat": 29090450710, "cp": 101382009, "ty_le": "0.36%"},
+          "ttc": {"cp": 77736741},
+          "support": {"cp": 915283550, "note": "MKT-TCKT-MH-HCNS-Kho-admin KD"},
+          "livestream": {"cp": 234051052, "dt": 4045517793, "ty_le": "5.79%"}
+        }
+      }
+    },
+
+    "du_lieu_nhan_su": {
+      "spreadsheet_id": "1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI",
+      "owner": "hr.ttcfra@gmail.com",
+      "sheets_count": 68,
+      "bien_dong_ns_2026": {
+        "monthly": [
+          {"month": "T01", "ton_dau": 109, "nghi": 4, "tang": 9, "ton_cuoi": 114, "ty_le_nghi": "3.59%"},
+          {"month": "T02", "ton_dau": 114, "nghi": 8, "tang": 4, "ton_cuoi": 110, "ty_le_nghi": "7.14%"},
+          {"month": "T03", "ton_dau": 110, "nghi": 5, "tang": 20, "ton_cuoi": 125, "ty_le_nghi": "4.26%"},
+          {"month": "T04", "ton_dau": 125, "nghi": 11, "tang": 17, "ton_cuoi": 131, "ty_le_nghi": "8.59%"},
+          {"month": "T05", "ton_dau": 131, "nghi": 10, "tang": 13, "ton_cuoi": 134, "ty_le_nghi": "7.55%"},
+          {"month": "T06", "ton_dau": 134, "nghi": 16, "tang": 19, "ton_cuoi": 137, "ty_le_nghi": "11.81%"},
+          {"month": "T07", "ton_dau": 137, "nghi": 5, "tang": 16, "ton_cuoi": 148, "ty_le_nghi": "3.51%"},
+          {"month": "T08", "ton_dau": 148, "nghi": 22, "tang": 10, "ton_cuoi": 136, "ty_le_nghi": "15.49%"},
+          {"month": "T09", "ton_dau": 136, "nghi": 8, "tang": 6, "ton_cuoi": 134, "ty_le_nghi": "5.93%"},
+          {"month": "T10", "ton_dau": 134, "nghi": 14, "tang": 20, "ton_cuoi": 140, "ty_le_nghi": "10.22%"},
+          {"month": "T11", "ton_dau": 140, "nghi": 14, "tang": 15, "ton_cuoi": 141, "ty_le_nghi": "9.96%"}
+        ],
+        "totals": {"tong_nghi": 117, "tong_tang": 149, "tb_nghi_thang": 9.75, "tb_tang_thang": 12.4, "ty_le_nghi_tb": "7.34%"},
+        "tham_nien_nghi": {
+          "duoi_3_thang": {"sl": 58, "pct": "50.43%"},
+          "3_den_9_thang": {"sl": 29, "pct": "25.22%"},
+          "tren_9_thang": {"sl": 28, "pct": "24.35%"}
+        }
+      },
+      "co_cau_ns_T11": {
+        "total": 141,
+        "chinh_thuc": 105,
+        "ctv": 5,
+        "khong_tron_tg": 18,
+        "thu_viec": 13,
+        "by_dept": [
+          {"dept": "Phòng TMĐT", "total": 49, "chinh_thuc": 26, "khong_tron_tg": 17, "thu_viec": 5, "ctv": 1},
+          {"dept": "Ban Truyền Thông-MKT", "total": 22, "chinh_thuc": 19, "thu_viec": 3},
+          {"dept": "Phòng Kho Vận", "total": 21, "chinh_thuc": 21},
+          {"dept": "Ban TC-KT", "total": 13, "chinh_thuc": 11, "khong_tron_tg": 1, "thu_viec": 1},
+          {"dept": "Ban HCNS", "total": 12, "chinh_thuc": 7, "ctv": 4, "thu_viec": 1},
+          {"dept": "Kinh doanh sỉ Online-CSKH", "total": 9, "chinh_thuc": 9},
+          {"dept": "Ban Mua hàng", "total": 4, "chinh_thuc": 4},
+          {"dept": "Kinh doanh MT", "total": 4, "chinh_thuc": 2, "thu_viec": 2},
+          {"dept": "Ban Lãnh Đạo", "total": 2, "chinh_thuc": 2},
+          {"dept": "Kinh doanh GT", "total": 2, "chinh_thuc": 2},
+          {"dept": "Admin Kinh doanh", "total": 1, "chinh_thuc": 1},
+          {"dept": "Ban Trợ Lý", "total": 1, "thu_viec": 1}
+        ]
+      },
+      "dsns_T11_sample": {
+        "total_in_sheet": 49,
+        "leadership": [
+          {"mnv": "TTC001", "name": "Nguyễn Văn Đồng", "pos": "Tổng Giám đốc", "company": "TTC-FRA", "start": "24/11/2020"},
+          {"mnv": "TTC002", "name": "Hoàng Thị Mai Trang", "pos": "Chủ tịch", "company": "TTC-FRA", "start": "24/11/2020"}
+        ],
+        "key_positions": [
+          {"mnv": "TTC019", "name": "Nguyễn Văn Phong", "pos": "Trưởng phòng TCKT", "dept": "Ban TC-KT"},
+          {"mnv": "TTC056", "name": "Trần Thị Thu", "pos": "Phó phòng TCKT", "dept": "Ban TC-KT"},
+          {"mnv": "TTC089", "name": "Nguyễn Thị Thơm", "pos": "Trưởng ban HCNS-PC", "dept": "Ban HCNS"},
+          {"mnv": "TTC168", "name": "Lê Thị Thanh Loan", "pos": "Trưởng phòng KD Sỉ online-CSKH"},
+          {"mnv": "TTC091", "name": "Trần Xuân Tùng", "pos": "Quản lý kho vận", "dept": "Kho vận MB"},
+          {"mnv": "TTC024", "name": "Phạm Trọng Hiếu", "pos": "Trưởng nhóm Kho vận MN"},
+          {"mnv": "TTC009", "name": "Lê Thị Hương Quỳnh", "pos": "TN Livestream & Content", "dept": "TMĐT"}
+        ],
+        "legal_entities": ["TTC-FRA", "TCR Distributing", "Perfume", "Saka", "Aura", "HKD Tùng"]
+      }
+    },
+
+    "data_luong": {
+      "spreadsheet_id": "1HcbxtJcYsI_DTsym1XOD60qtV8hIoJj5BVZ2Fd2bKzw",
+      "owner": "hr.ttcfra@gmail.com",
+      "sheets_count": 24,
+      "data_sheet": {
+        "type": "reference_tables",
+        "statuses": ["Đã nghỉ việc", "Đang làm việc"],
+        "classifications": ["Nhân viên chính thức", "Đang thử việc", "Đã nghỉ việc"],
+        "departments": ["Ban Lãnh Đạo", "Ban Kinh Doanh", "Ban Truyền thông-Marketing", "Phòng TMĐT", "Trung Tâm CSKH", "Ban Tài Chính-Kế Toán", "Ban HCNS-Pháp Chế", "Phòng Kho Vận", "Bạn Vận Hành KD Độc Lập"],
+        "positions_count": 24
+      },
+      "nhan_su_theo_phong_ban": {
+        "type": "salary_lookup_by_department",
+        "columns": ["MNV", "Họ tên", "Công ty ký HĐ", "Phòng Ban", "Bộ phận", "Vị trí", "Phân loại", "Lương cũ", "Lương mới", "PC", "Lương hiện hưởng", "Ngày tăng lương gần nhất"]
+      }
+    }
+  }
+}

@@ -4,15 +4,15 @@
     "created_at": "2026-11-28T00:00:00+07:00",
     "last_updated": "2026-11-30T10:30:00+07:00",
     "description": "Master Data Cache — TCR Holdings. So sánh thay đổi & tránh đọc lại file nặng.",
-    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)", "v2.5: 8 file mới mở khóa — Lương AURA+FRA, Hợp đồng MT/GT, Marvis Bill+Invoice, BC HCNS T10, Data NS, Data lương. Thêm headcount/contracts/marvis_import + 4 alerts mới"]
+    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)", "v2.5: 8 file mới mở khóa — Lương AURA (1.22 tỷ CP DN T5-T10), Lương FRA (4.53 tỷ CP DN T1-T10), Hợp đồng (MT 28 KH, GT 28 NPP, Sỉ 29 KH), Marvis Bill+Invoice (56K EUR T10-T11), BC HCNS T10 (140 HC, 10.22% nghỉ), Data NS (141 HC T11, 117 nghỉ YTD), Data lương. Cache file: tcr-department-data-cache.json"]
   },
   "sources": {
     "master_listing": {"spreadsheet_id": "1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk", "status": "read", "sheets_count": 8},
     "departments": {
-      "HCNS": {"spreadsheet_id": "1kX3bTg2C8U9I6gmNU8s77wkxLu8x2j3pA8FIRu5iN9g", "status": "read", "links_scan": "complete", "links_found": 29, "links_accessible": 5, "links_denied": 0},
+      "HCNS": {"spreadsheet_id": "1kX3bTg2C8U9I6gmNU8s77wkxLu8x2j3pA8FIRu5iN9g", "status": "read", "links_scan": "complete", "links_found": 29, "links_accessible": 2, "links_denied": 3},
       "tai_chinh": {"spreadsheet_id": "1okAzicstpfsR0PzWeaj9X87bD0LDg4d0OWFCjc4zWOc", "status": "read", "links_scan": "complete", "links_found": 13},
-      "mua_hang": {"spreadsheet_id": "1ZRCU_VL2tQjjOpBUYiJAHU5YWzIijjre6QIy4JmhLdY", "status": "read", "links_scan": "complete", "links_found": 6, "links_accessible": 2, "links_denied": 0},
-      "ecom": {"spreadsheet_id": "1UjTgFxb5WevLQ1sTgFB6VyEzVGVOrwyiOtK5Vxmd3so", "status": "read", "links_scan": "complete", "links_found": 35, "links_new": 28, "links_readable": 15, "links_denied": 11},
+      "mua_hang": {"spreadsheet_id": "1ZRCU_VL2tQjjOpBUYiJAHU5YWzIijjre6QIy4JmhLdY", "status": "read", "links_scan": "complete", "links_found": 6, "links_accessible": 0},
+      "ecom": {"spreadsheet_id": "1UjTgFxb5WevLQ1sTgFB6VyEzVGVOrwyiOtK5Vxmd3so", "status": "read", "links_scan": "complete", "links_found": 35, "links_new": 28, "links_readable": 13, "links_denied": 13},
       "mkt": {"spreadsheet_id": "1kLMgzx2JZoV38bOe6Mc5MW9UOJ0QvphOX3dH7nWBxNc", "status": "read", "links_scan": "complete", "links_found": 15, "links_all_known": true},
       "gt": {"spreadsheet_id": "1gd5KMNcvFLTfAUh_W1Yb7Wf5oZAICu3UxMHxPnII6JY", "status": "read_partial", "links_scan": "complete", "links_found": 0},
       "mt": {"spreadsheet_id": "16M1BllrYED6zFe91HRsDXDuf49NYGHOKhSEofwWZ1bM", "status": "read", "links_scan": "complete", "links_found": 6, "links_all_known": true},
@@ -25,24 +25,24 @@
       "thu_chi": {"id": "1b6KIaGF3n-Uh_KP-Le-ZbP9Xg_dtAC2rFbAUoCAJx88", "status": "read_partial", "extracted": false},
       "ads_tracking": {"id": "1RLUq2tqcN2uHxQC6pdDI4aoG_JrAsTwShMJfUNonw_g", "status": "read", "extracted": true, "last_read": "2026-11-28"},
       "salary_saka": {"id": "1_clDv53qryZIX_jsWXj1rhm6-bXmcZAAV-6M5nXAWVM", "status": "read", "extracted": true},
-      "salary_aura": {"id": "134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 52},
-      "salary_fra": {"id": "1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 74},
-      "hop_dong": {"id": "1BuYi4S_C5Z45lQcJKeGi0YhjVnxa_GbC1-NZL3BYuv8", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 6},
-      "marvis_bill": {"id": "1WU98LgWY1aHiaOncwsywpMQuhZqvUe7jEeehc5HBhos", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 17},
-      "marvis_invoice": {"id": "1kxObXawPeYxy27nhKJh-ZDU7Re26IRQgnOIqvcmQitk", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 24},
-      "bc_hcns_T10": {"id": "1vAloXncU7fufN-ZtNiqnvm8x2kjX1NfvGLC_NPSlIXQ", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 12},
-      "data_nhan_su": {"id": "1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 68},
-      "data_luong_hr": {"id": "1HcbxtJcYsI_DTsym1XOD60qtV8hIoJj5BVZ2Fd2bKzw", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 24},
+      "salary_aura": {"id": "134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 52, "owner": "ketoan.ttcfra@gmail.com"},
+      "salary_fra": {"id": "1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 74, "owner": "ketoan.ttcfra@gmail.com"},
+      "hop_dong": {"id": "1BuYi4S_C5Z45lQcJKeGi0YhjVnxa_GbC1-NZL3BYuv8", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 6, "owner": "ketoan.ttcfra@gmail.com"},
+      "marvis_bill": {"id": "1WU98LgWY1aHiaOncwsywpMQuhZqvUe7jEeehc5HBhos", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 17, "owner": "purchase.ttcvn@gmail.com"},
+      "marvis_invoice": {"id": "1kxObXawPeYxy27nhKJh-ZDU7Re26IRQgnOIqvcmQitk", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 24, "owner": "purchase.ttcvn@gmail.com"},
+      "bc_hcns_T10": {"id": "1vAloXncU7fufN-ZtNiqnvm8x2kjX1NfvGLC_NPSlIXQ", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 12, "owner": "hr.ttcfra@gmail.com"},
+      "data_nhan_su": {"id": "1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 68, "owner": "hr.ttcfra@gmail.com"},
+      "data_luong_hr": {"id": "1HcbxtJcYsI_DTsym1XOD60qtV8hIoJj5BVZ2Fd2bKzw", "status": "read", "extracted": true, "last_read": "2026-11-30", "sheets": 24, "owner": "hr.ttcfra@gmail.com"},
       "bc_cong_no": {"id": "1GKYFnfqhQYNT-DLcXOgNN75isdkBEk9lQE94_Z53DvA", "status": "read", "extracted": true, "last_read": "2026-11-28", "sheets": 83},
       "hcns_salary_summary": {"id": "1uAD5y_XK-5Gb8diGZtfTDklw2NBQj_10aSRb-8sW6No", "status": "read", "extracted": true},
       "hcns_hr_plan": {"id": "1_NQZRfahSTmsJE9jk0pJSgYK3w4gdJIunt2vvPPeUxE", "status": "read", "extracted": true},
       "mt_contact_list": {"id": "1-r428wVnTzlOaMmyqso_KWFVxz37dhiDFPmoxwNSDPY", "status": "read", "extracted": true},
-      "ecom_plan": {"id": "1Dz3hhICWw7h55A51weHsqX1IIOXewue54XF_Lm57LU8", "status": "read", "extracted": true},
-      "ecom_report_sales_v2": {"id": "1S15GsYrARCa3Xsxmk-Wd4gqyI4ucphl9jTTrgJjE2ug", "status": "read"},
-      "ecom_checklist_accounts": {"id": "1q0IjyJGkRwGZHYyjVQ2gnp6m4FFYQhEy6cm4P8HEY24", "status": "read", "extracted": true},
-      "affiliate_report": {"id": "1D1e9MhbY2GNb5bVUIv8DGFGp086tIDiufN7V26lbWAs", "status": "read", "extracted": true},
-      "warehouse_report_mb": {"id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "status": "read", "extracted": true},
-      "debit_note_folder": {"id": "14tSoRVGi5-Rgm_8ukl8cxENooMMOvJIL", "type": "folder", "status": "read", "extracted": true, "last_read": "2026-11-30", "cache_file": "tcr-debit-note-data.json", "notes_count": 12, "total_vnd": 334068634, "period": "T9-T10/2026", "brokers": ["Oscar (HCM)", "Mercury (HN)"]}
+      "ecom_plan": {"id": "1Dz3hhICWw7h55A51weHsqX1IIOXewue54XF_Lm57LU8", "status": "read", "extracted": true, "discovered": "chipRuns"},
+      "ecom_report_sales_v2": {"id": "1S15GsYrARCa3Xsxmk-Wd4gqyI4ucphl9jTTrgJjE2ug", "status": "read", "discovered": "chipRuns"},
+      "ecom_checklist_accounts": {"id": "1q0IjyJGkRwGZHYyjVQ2gnp6m4FFYQhEy6cm4P8HEY24", "status": "read", "extracted": true, "discovered": "chipRuns"},
+      "affiliate_report": {"id": "1D1e9MhbY2GNb5bVUIv8DGFGp086tIDiufN7V26lbWAs", "status": "read", "extracted": true, "discovered": "chipRuns"},
+      "warehouse_report_mb": {"id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "status": "read", "extracted": true, "discovered": "chipRuns"},
+      "debit_note_folder": {"id": "14tSoRVGi5-Rgm_8ukl8cxENooMMOvJIL", "type": "folder", "status": "read", "extracted": true, "last_read": "2026-11-30", "cache_file": "tcr-debit-note-data.json", "notes_count": 12, "total_vnd": 334068634, "period": "T9-T10/2026", "brokers": ["Oscar (HCM)", "Mercury (HN)"], "subfolders": ["DEBIT NOTE OSCAR-HCM", "DEBIT NOTE MECURY-HN"]}
     }
   },
   "cached_data": {
@@ -70,7 +70,7 @@
       },
       "plan_vs_actual": {
         "2026-10": {"plan": 22335000000, "actual": 25555059823, "variance_pct": 14.4},
-        "2026-11": {"plan": 24820000000, "actual_so_far": 22812045210, "pct_achieved": 91.9}
+        "2026-11": {"plan": 24820000000, "actual_so_far": 22812045210, "pct_achieved": 91.9, "note": "Ecom only, tổng DT T11 = 60.64 tỷ"}
       },
       "brand_share_pct": {"Armaf": 44.77, "Marvis": 25.97, "Vagisil": 21.49, "Hetras": 3.58, "Dr_Althea": 2.24}
     },
@@ -89,7 +89,7 @@
       "livestream_revenue_T12": {"kpi": 128250000, "actual": 425960322, "pct": 332}
     },
     "salary": {
-      "source": "hcns_salary_summary+entities+aura+fra", "last_read": "2026-11-30",
+      "source": "hcns_salary_summary+entities", "last_read": "2026-11-28",
       "total_10m_2026": {"revenue": 638686254614, "hr_cost": 22304400977, "ratio": "3.49%", "headcount_sum": 1376},
       "monthly_T10": {"headcount": 146, "cost": 2278138653, "revenue": 67063533591, "ratio": "3.40%"},
       "quarterly": {"Q1": 6283888552, "Q2": 6555618030, "Q3": 7061219495},
@@ -136,16 +136,16 @@
       "last_read": "2026-11-28",
       "account": "131 - Phải thu KH",
       "closing_by_month": {
-        "2026-08": {"total": 58239261704},
-        "2026-09": {"total": 61910411231},
-        "2026-10": {"total": 67383414494},
-        "2026-11": {"total": 48052895369, "note": "27/11, chưa hết tháng"}
+        "2026-08": {"total": 58239261704, "tcr_saka_aura": 52846860224, "holdings": 5392401480},
+        "2026-09": {"total": 61910411231, "tcr_saka_aura": 54971019286, "holdings": 6939391945},
+        "2026-10": {"total": 67383414494, "tcr_saka_aura": 61381256504, "holdings": 6002157990},
+        "2026-11": {"total": 48052895369, "tcr_saka_aura": 41590585239, "holdings": 6334070134, "astrid": 128239996, "note": "27/11, chưa hết tháng"}
       },
       "ar_revenue_ratio": {"T8": 1.01, "T9": 1.00, "T10": 0.99, "dso_days": 30},
       "top_10_T11": [
         {"name": "Hasaki", "channel": "MT", "ar": 9380045459},
         {"name": "BB Perfume", "channel": "Sỉ", "ar": 4426006065},
-        {"name": "Beauty Mall", "channel": "Sỉ", "ar": 4389744912},
+        {"name": "Beauty Mall (Holdings)", "channel": "Sỉ", "ar": 4389744912},
         {"name": "Shopee Armaf", "channel": "Ecom", "ar": 2313923180},
         {"name": "Shopee Marvis", "channel": "Ecom", "ar": 2191566835},
         {"name": "TikTok Marvis", "channel": "Ecom", "ar": 1997700596},
@@ -154,7 +154,7 @@
         {"name": "Liên Á Châu", "channel": "MT", "ar": 1091727962},
         {"name": "Watsons", "channel": "MT", "ar": 1046966768}
       ],
-      "concentration_risk": "Hasaki 9.38 tỷ (20%). Top 3 = 38% AR."
+      "concentration_risk": "Hasaki 9.38 tỷ (20% tổng AR). BB Perfume + Beauty Mall 8.82 tỷ (18%)"
     }
   },
   "access_issues": {
@@ -173,32 +173,50 @@
       {"id": "1XFQtcL2-5ubuaGLRevmImqVNDKLnaePHCrOQTUDKTcQ", "title": "CSKH report", "dept": "Ecom"},
       {"id": "1225YsnL3J4adPelmwHaMoTgYfOaV89PsRypDDcMk7eo", "title": "Hoà vốn live", "dept": "Ecom"}
     ],
-    "newly_accessible_count": 14,
-    "note": "14 file đã mở khóa (6 ngày 29/11, 8 ngày 30/11). Tất cả data_loaded = true."
+    "document_not_found_count": 0,
+    "document_not_found": [],
+    "newly_accessible": [
+      {"id": "1Mv9UTlzDeuZKHTn_Izdvjsk0G7kwQIprbpihWcumd5k", "title": "Tuyển host", "dept": "Ecom", "sheets": 3, "unlocked_at": "2026-11-29"},
+      {"id": "1S5LpyHEFnpvWi8DY3Tt514UpYe2HzdVd90KDNvsApX0", "title": "QT NV Live", "dept": "Ecom", "sheets": 5, "unlocked_at": "2026-11-29"},
+      {"id": "17tc-u4M1kvQJfbbCx37r67Mhzy9fhM1x26BADujXkRw", "title": "Công nợ NCC", "dept": "Mua Hàng", "sheets": 14, "unlocked_at": "2026-11-29"},
+      {"id": "1ViYa8_F9CtgWC42DYh3557DijwtA7r_oGtSBL6L7kl4", "title": "Hàng về 2026", "dept": "Mua Hàng", "sheets": 16, "unlocked_at": "2026-11-29"},
+      {"id": "1aY6XXRzpSPAQA5bwvpHezb6k6h17-D6vIvfT0pAUUT0", "title": "FORECAST 2027", "dept": "Mua Hàng", "sheets": 10, "unlocked_at": "2026-11-29"},
+      {"id": "1-A03xZ1JrAJDoMzYH0hzsuKZoesO0DxjKIT8h_ASzL4", "title": "Khung order 2027", "dept": "Mua Hàng", "sheets": 3, "unlocked_at": "2026-11-29"},
+      {"id": "134h0u-eEPb7mEuwFED2Nic8Oo0LktsuHl0ICqJMP_gM", "title": "Lương Aura Link 2026", "dept": "TC-KT", "sheets": 52, "unlocked_at": "2026-11-30", "data_loaded": true},
+      {"id": "1jjrLdyM3eXJvrjdb6iAVMfhdHu7hiiShiLgo0rMC2iY", "title": "Lương FRA 2026", "dept": "TC-KT", "sheets": 74, "unlocked_at": "2026-11-30", "data_loaded": true},
+      {"id": "1BuYi4S_C5Z45lQcJKeGi0YhjVnxa_GbC1-NZL3BYuv8", "title": "Theo dõi Hợp đồng", "dept": "TC-KT", "sheets": 6, "unlocked_at": "2026-11-30", "data_loaded": true},
+      {"id": "1WU98LgWY1aHiaOncwsywpMQuhZqvUe7jEeehc5HBhos", "title": "Marvis Bill", "dept": "Mua Hàng", "sheets": 17, "unlocked_at": "2026-11-30", "data_loaded": true},
+      {"id": "1kxObXawPeYxy27nhKJh-ZDU7Re26IRQgnOIqvcmQitk", "title": "Marvis Invoice", "dept": "Mua Hàng", "sheets": 24, "unlocked_at": "2026-11-30", "data_loaded": true},
+      {"id": "1vAloXncU7fufN-ZtNiqnvm8x2kjX1NfvGLC_NPSlIXQ", "title": "T10 BC HCNS Tổng hợp", "dept": "HCNS", "sheets": 12, "unlocked_at": "2026-11-30", "data_loaded": true},
+      {"id": "1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI", "title": "Dữ liệu nhân sự 2026", "dept": "HCNS", "sheets": 68, "unlocked_at": "2026-11-30", "data_loaded": true},
+      {"id": "1HcbxtJcYsI_DTsym1XOD60qtV8hIoJj5BVZ2Fd2bKzw", "title": "Data Lương TCR", "dept": "HCNS", "sheets": 24, "unlocked_at": "2026-11-30", "data_loaded": true}
+    ],
+    "office_files_count": 5,
+    "external_links_count": 2
   },
   "alerts_config": {
     "thresholds": {"revenue_change_pct": 5, "ads_overrun_pct": 10, "salary_change_pct": 3, "ecom_plan_variance_pct": 15},
+    "instruction": "So sánh dữ liệu mới với cached_data. DT >5% → cảnh báo. Ads >10% overrun → cảnh báo. Chỉ đọc lại sheet cũ hơn 7 ngày.",
     "current_alerts": [
       {"type": "ads_overrun", "detail": "Marvis TikTok: 319M/286M budget (+11.4%)"},
       {"type": "ecom_over_plan", "detail": "T10 Ecom: 25.6B actual vs 22.3B plan (+14.4%)"},
       {"type": "brand_decline", "detail": "Dr. Althea: 6.47B→2.87B (-55.7% T8→T10)"},
       {"type": "ar_concentration", "detail": "Hasaki 9.38 tỷ AR (20%). Top 3 = 38% AR."},
-      {"type": "high_turnover", "detail": "T08: 15.49% (22 nghỉ), T06: 11.81%. TB năm 7.34%. 50% nghỉ dưới 3 tháng."},
-      {"type": "ecom_overstaffed", "detail": "TMĐT 47 người vs định biên 28 (+19)."},
+      {"type": "high_turnover", "detail": "T08: 15.49% (22 nghỉ), T06: 11.81% (16 nghỉ). TB năm 7.34%. 50% nghỉ dưới 3 tháng thâm niên."},
+      {"type": "ecom_overstaffed", "detail": "TMĐT 47 người vs định biên 28 (+19). Cần review headcount."},
       {"type": "urgent_hire", "detail": "TP Ecom tuyển từ 11/8, Brand Mgr từ 18/9 — vẫn trống."},
-      {"type": "mt_high_fees", "detail": "K-Market 34% phí. Big C ~18%. Guardian trưng bày 2→3%."}
+      {"type": "mt_high_fees", "detail": "K-Market 34% phí thường xuyên. Big C ~18%. Guardian trưng bày 2→3%."}
     ]
   },
   "links_registry": {
     "status": "complete",
-    "last_scan": "2026-11-30",
+    "last_scan": "2026-11-29",
     "departments_scanned": "8/8",
     "total_unique_ids": 71,
     "readable": 59,
     "permission_denied": 11,
     "document_not_found": 0,
     "office_files": 5,
-    "external": 2,
-    "note": "11 file denied đều thuộc Ecom."
+    "external": 2
   }
 }
