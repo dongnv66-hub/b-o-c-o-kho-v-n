@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "version": "2.2",
+    "version": "2.4",
     "created_at": "2026-11-28T00:00:00+07:00",
-    "last_updated": "2026-11-29T10:00:00+07:00",
+    "last_updated": "2026-11-30T08:30:00+07:00",
     "description": "Master Data Cache — TCR Holdings. So sánh thay đổi & tránh đọc lại file nặng.",
-    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found"]
+    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)"]
   },
   "sources": {
     "master_listing": {"spreadsheet_id": "1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk", "status": "read", "sheets_count": 8},
@@ -35,7 +35,8 @@
       "ecom_report_sales_v2": {"id": "1S15GsYrARCa3Xsxmk-Wd4gqyI4ucphl9jTTrgJjE2ug", "status": "read", "discovered": "chipRuns"},
       "ecom_checklist_accounts": {"id": "1q0IjyJGkRwGZHYyjVQ2gnp6m4FFYQhEy6cm4P8HEY24", "status": "read", "extracted": true, "discovered": "chipRuns"},
       "affiliate_report": {"id": "1D1e9MhbY2GNb5bVUIv8DGFGp086tIDiufN7V26lbWAs", "status": "read", "extracted": true, "discovered": "chipRuns"},
-      "warehouse_report_mb": {"id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "status": "read", "extracted": true, "discovered": "chipRuns"}
+      "warehouse_report_mb": {"id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "status": "read", "extracted": true, "discovered": "chipRuns"},
+      "debit_note_folder": {"id": "14tSoRVGi5-Rgm_8ukl8cxENooMMOvJIL", "type": "folder", "status": "read", "extracted": true, "last_read": "2026-11-30", "cache_file": "tcr-debit-note-data.json", "notes_count": 12, "total_vnd": 334068634, "period": "T9-T10/2026", "brokers": ["Oscar (HCM)", "Mercury (HN)"], "subfolders": ["DEBIT NOTE OSCAR-HCM", "DEBIT NOTE MECURY-HN"]}
     }
   },
   "cached_data": {

@@ -1,0 +1,423 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-30",
+  "source": "Google Drive - DEBIT NOTE folder",
+  "folder_id": "14tSoRVGi5-Rgm_8ukl8cxENooMMOvJIL",
+  "description": "Chi phi thong quan (Customs clearance costs) - TCR Holdings",
+  "brokers": {
+    "oscar": {
+      "name": "Cong Ty TNHH Tiep Van Oscar",
+      "region": "HCM",
+      "warehouse": "TTC Dang Huynh (KCN Song Than)",
+      "bank_company": "Techcombank PMH - 19027027858011 (VND)",
+      "bank_person": "VIB Nha Be - Nguyen Thi Chau - 973309884 (VND)",
+      "tax_code": "0312221558"
+    },
+    "mercury": {
+      "name": "Cong Ty TNHH Tiep Van Mercury Viet Nam",
+      "region": "HN",
+      "address": "54 Phan Ke Binh, Ngoc Ha, Ha Noi",
+      "bank_company_vnd": "Techcombank Hoang Quoc Viet - 19020769888898",
+      "bank_company_usd": "Techcombank - 19020769888669",
+      "bank_person_vnd": "MB Bank - 0061106168888",
+      "bank_person_usd": "MB Bank - 0061100867008"
+    }
+  },
+  "debit_notes": [
+    {
+      "id": "DN-OSCAR-001",
+      "broker": "oscar",
+      "region": "HCM",
+      "brand": "Vagisil",
+      "bill_no": "AUMELAS3028978",
+      "pol": "Melbourne, Australia",
+      "pod": "Cat Lai HCM",
+      "container": "OOCU1092851 (20DC)",
+      "eta": "2026-10-04",
+      "tk_no": null,
+      "breakdown": {
+        "customs_clearance": 1620000,
+        "trucking": 4498200,
+        "phi_nang": 607000,
+        "phi_ha": 1315000,
+        "phi_tham_van_hq": 5000000
+      },
+      "subtotal_company": 6118200,
+      "subtotal_person": 6922000,
+      "total_vnd": 13040200,
+      "chi_phi_net": 12587000,
+      "vat": 453200,
+      "note": "PHU PHI XANG DAU 19%"
+    },
+    {
+      "id": "DN-OSCAR-002",
+      "broker": "oscar",
+      "region": "HCM",
+      "brand": "Hetras",
+      "bill_no": "OCLTN2610201",
+      "pol": "Incheon, Korea",
+      "pod": "Cat Lai HCM",
+      "container": "HLHU8103491 (40HC)",
+      "eta": "2026-10-11",
+      "tk_no": null,
+      "breakdown": {
+        "customs_clearance": 1620000,
+        "trucking": 4536000,
+        "phi_nang": 1064000,
+        "phi_ha": 1862000,
+        "phi_tham_van_hq": 6000000
+      },
+      "subtotal_company": 6156000,
+      "subtotal_person": 8926000,
+      "total_vnd": 15082000,
+      "note": "PHU PHI XANG DAU 20%"
+    },
+    {
+      "id": "DN-OSCAR-003",
+      "broker": "oscar",
+      "region": "HCM",
+      "brand": "Armaf",
+      "bill_no": "DXB1054527",
+      "pol": "Sohar",
+      "pod": "SPITC",
+      "container": "UETU6654356 (40HC)",
+      "eta": "2026-10-14",
+      "tk_no": null,
+      "breakdown": {
+        "customs_clearance": 2160000,
+        "trucking": 4816800,
+        "phi_nang": 2375000,
+        "phi_ha": 1782000,
+        "phi_tham_van_hq": 35000000
+      },
+      "subtotal_company": 6976800,
+      "subtotal_person": 39157000,
+      "total_vnd": 46133800,
+      "note": "PHU PHI XANG DAU 20% + BOT SPITC 260K. Phi tham van cao do hang DG (nuoc hoa)"
+    },
+    {
+      "id": "DN-OSCAR-004",
+      "broker": "oscar",
+      "region": "HCM",
+      "brand": "Armaf",
+      "bill_no": "DXB1058212B",
+      "pol": "Sohar",
+      "pod": "SPITC",
+      "container": "TCKU6272820 (40HC)",
+      "eta": "2026-10-14",
+      "tk_no": null,
+      "breakdown": {
+        "customs_clearance": 540000,
+        "trucking": 6760800,
+        "phi_nang": 9083000,
+        "phi_ha": 1800000
+      },
+      "subtotal_company": 7300800,
+      "subtotal_person": 10883000,
+      "total_vnd": 18183800,
+      "note": "PHU PHI XANG DAU 20% + BOT SPITC 260K"
+    },
+    {
+      "id": "DN-OSCAR-005",
+      "broker": "oscar",
+      "region": "HCM",
+      "brand": "Armaf",
+      "bill_no": "DXB-2026-0274",
+      "pol": "Jeddah",
+      "pod": "SPITC",
+      "container": "HAMU1687961 (40HC)",
+      "eta": "2026-09-02",
+      "tk_no": null,
+      "breakdown": {
+        "customs_clearance": 2160000,
+        "trucking": 4816800,
+        "phi_nang": 29207000,
+        "phi_ha": 1970000,
+        "phi_tham_van_hq_giam_sat_kiem_hoa": 45000000
+      },
+      "subtotal_company": 6976800,
+      "subtotal_person": 76177000,
+      "total_vnd": 83153800,
+      "chi_phi_net": 80327593,
+      "vat": 2826207,
+      "note": "HQ GIAM SAT + KIEM HOA + CHINH MNF. Lo lon nhat"
+    },
+    {
+      "id": "DN-MERCURY-001",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "DeoKlear",
+      "ref": "HL_2610/023",
+      "date": "2026-10-06",
+      "pol": "Laem Chabang",
+      "pod": "Hai Phong",
+      "mbl": "ALP/HPH9-T0771",
+      "volume": "4PP",
+      "weight_kg": 2301.5,
+      "tk_no": "108672377111",
+      "tk_date": "2026-10-01",
+      "breakdown": {
+        "phi_boc_xep_giao_nhan": 2518560,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 4104000,
+        "phi_ha_tang": 32504,
+        "chi_ngoai_hq": 5000000
+      },
+      "total_vnd": 13815064
+    },
+    {
+      "id": "DN-MERCURY-002",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "Afnan",
+      "ref": "HL_2610/102",
+      "date": "2026-10-19",
+      "pol": "Dubai",
+      "pod": "Noi Bai HN",
+      "mbl": "17662853313",
+      "flight": "EK0394/16OCT",
+      "volume": "4 KIEN",
+      "weight_kg": 1642,
+      "tk_no": "108725431251",
+      "tk_date": "2026-10-16",
+      "breakdown": {
+        "phi_luu_kho": 11672256,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 2160000,
+        "chi_ngoai_hq": 7000000
+      },
+      "total_vnd": 22992256,
+      "note": "Chi ngoai: Doi 4tr, ngoai gio 1tr, tiep nhan 2tr"
+    },
+    {
+      "id": "DN-MERCURY-003",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "Dermedic",
+      "ref": "HL_2610/189",
+      "date": "2026-10-30",
+      "pol": "Warszawa",
+      "pod": "Noi Bai HN",
+      "mbl": "UNIWAW002515",
+      "flight": "QR8956/25OCT",
+      "volume": "1 KIEN",
+      "weight_kg": 315,
+      "tk_no": "108760390430",
+      "tk_date": "2026-10-27",
+      "breakdown": {
+        "phi_luu_kho": 1220076,
+        "chi_ngoai_hq": 2000000,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 1620000
+      },
+      "total_vnd": 7000076
+    },
+    {
+      "id": "DN-MERCURY-004",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "Hetras",
+      "ref": "HL_2610/086",
+      "date": "2026-10-14",
+      "pol": "Incheon",
+      "pod": "Ha Noi",
+      "mbl": "OCLT2610011",
+      "flight": "VN0417/08OCT",
+      "volume": "2 KIEN",
+      "weight_kg": 410,
+      "tk_no": "108701340640",
+      "tk_date": "2026-10-09",
+      "breakdown": {
+        "phi_luu_kho": 1115199,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 1620000,
+        "chi_ngoai_hq": 2000000
+      },
+      "total_vnd": 6895199,
+      "note": "Kem tay Hetras AIR 410kg"
+    },
+    {
+      "id": "DN-MERCURY-005",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "Hetras",
+      "ref": "HL_2610/089",
+      "date": "2026-10-19",
+      "pol": "Incheon",
+      "pod": "Hai Phong",
+      "mbl": "OCLTN2610202",
+      "vessel": "DONGJIN CONTINENTAL V.0226W",
+      "volume": "2x40",
+      "weight_kg": 23594.6,
+      "tk_no": "108713074960",
+      "tk_date": "2026-10-13",
+      "breakdown": {
+        "phi_nang_ha": 3931200,
+        "phi_ha_vo": 3240000,
+        "phi_ha_tang": 1000000,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 17280000,
+        "chi_ngoai_hq": 17000000
+      },
+      "total_vnd": 44611200,
+      "note": "2x40 cont SEA. Chi ngoai: Doi 16tr/2cont, tiep nhan 1tr"
+    },
+    {
+      "id": "DN-MERCURY-006",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "La Rive",
+      "ref": "HL_2610/087",
+      "date": "2026-10-14",
+      "pol": "Katowice",
+      "pod": "Noi Bai HN",
+      "mbl": "UNIWAW002481",
+      "flight": "QR8956/11OCT",
+      "volume": "9 KIEN",
+      "weight_kg": 3846,
+      "tk_no": "108705469611",
+      "tk_date": "2026-10-09",
+      "breakdown": {
+        "phi_luu_kho": 29430497,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 5940000,
+        "chi_ngoai_hq": 11000000
+      },
+      "total_vnd": 48530497,
+      "note": "Luu kho cao (29.4tr). Chi ngoai: Doi 8tr, ngoai gio 3tr"
+    },
+    {
+      "id": "DN-MERCURY-007",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "Marvis",
+      "ref": "HL_2610/032",
+      "date": "2026-10-05",
+      "pol": "Firenze",
+      "pod": "Noi Bai HN",
+      "mbl": "260100109677",
+      "flight": "CX0741/30SEP",
+      "volume": "6PL",
+      "weight_kg": 2285.2,
+      "tk_no": "108675660661",
+      "tk_date": "2026-09-30",
+      "breakdown": {
+        "phi_luu_kho": 5310742,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 2160000,
+        "chi_ngoai_hq": 5000000
+      },
+      "total_vnd": 14630742
+    }
+  ],
+  "debit_notes_archive_t9": [
+    {
+      "id": "DN-MERCURY-A01",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "Marvis",
+      "ref": "HL_2609/066",
+      "date": "2026-09-09",
+      "pol": "Firenze",
+      "pod": "Noi Bai",
+      "flight": "CX2049/07SEP",
+      "mbl": "260100108850",
+      "volume": "10PL",
+      "weight_kg": 4029,
+      "tk_no": "108598988740",
+      "tk_date": "2026-09-07",
+      "breakdown": {
+        "dich_vu_xu_ly_hang_hoa": 9858833,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 2916000,
+        "chi_ngoai_hq": 8000000
+      },
+      "total_vnd": 22934833,
+      "note": "Kem danh rang Marvis 4 tan"
+    },
+    {
+      "id": "DN-MERCURY-A02",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "DeoKlear",
+      "ref": "HL_2609/012",
+      "date": "2026-09-09",
+      "pol": "Laem Chabang",
+      "pod": "Hai Phong",
+      "vessel": "SITC ZHENGDE V.2617N",
+      "mbl": "ALP/HPH9-T0693",
+      "volume": "4 KIEN",
+      "weight_kg": 1598,
+      "tk_no": "108588379210",
+      "tk_date": "2026-09-03",
+      "breakdown": {
+        "phi_boc_xep_giao_nhan": 2048490,
+        "phi_luu_kho": 115830,
+        "phi_ha_tang": 25568,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 3780000,
+        "chi_ngoai_hq": 6000000
+      },
+      "total_vnd": 14129888,
+      "note": "Hang le Thai Lan SEA"
+    },
+    {
+      "id": "DN-MERCURY-A03",
+      "broker": "mercury",
+      "region": "HN",
+      "brand": "Dr.Althea",
+      "ref": "HL_2609/011",
+      "date": "2026-09-09",
+      "pol": "Incheon",
+      "pod": "Hai Phong",
+      "vessel": "DONGJIN CONTINENTAL V.0223W",
+      "mbl": "OCLTN2608231",
+      "volume": "10PL",
+      "weight_kg": 2318,
+      "tk_no": "108578116840",
+      "tk_date": "2026-08-28",
+      "breakdown": {
+        "phi_boc_xep_giao_nhan": 6171660,
+        "phi_ha_tang": 37088,
+        "dich_vu_lam_hang": 2160000,
+        "cuoc_van_chuyen_noi_dia": 4104000,
+        "chi_ngoai_hq": 5000000
+      },
+      "total_vnd": 17472748,
+      "note": "Dr.Althea SEA tu Korea"
+    }
+  ],
+  "summary": {
+    "total_debit_notes": 15,
+    "period": "T8-T10/2026",
+    "oscar_hcm": {
+      "count": 5,
+      "total_vnd": 175593600,
+      "brands": ["Vagisil", "Hetras", "Armaf x3"]
+    },
+    "mercury_hn": {
+      "count": 7,
+      "total_vnd": 158475034,
+      "brands": ["DeoKlear", "Afnan", "Dermedic", "Hetras x2", "La Rive", "Marvis"]
+    },
+    "archive_t9_total_vnd": 54537469,
+    "grand_total_vnd": 388606103,
+    "by_brand": {
+      "Armaf": {"count": 3, "total": 147471400, "pct": "44.1%", "note": "Phi tham van HQ cao (35-45tr/lo) do hang DG"},
+      "La Rive": {"count": 1, "total": 48530497, "pct": "14.5%", "note": "Luu kho cao 29.4tr"},
+      "Hetras": {"count": 3, "total": 66588399, "pct": "19.9%"},
+      "Afnan": {"count": 1, "total": 22992256, "pct": "6.9%", "note": "Luu kho cao 11.7tr"},
+      "Marvis": {"count": 1, "total": 14630742, "pct": "4.4%"},
+      "DeoKlear": {"count": 1, "total": 13815064, "pct": "4.1%"},
+      "Vagisil": {"count": 1, "total": 13040200, "pct": "3.9%"},
+      "Dermedic": {"count": 1, "total": 7000076, "pct": "2.1%"}
+    },
+    "cost_structure_analysis": {
+      "phi_tham_van_hq_chi_ngoai": "Chiem ty trong lon nhat (35-45tr/lo Armaf DG, 5-17tr/lo thuong)",
+      "phi_luu_kho": "Bien dong lon: La Rive 29.4tr, Afnan 11.7tr, Marvis 5.3tr",
+      "trucking": "HCM 4.2-6.3tr/cont, HN 1.5-8tr tuong ung AIR/SEA",
+      "customs_clearance": "Co dinh 1.5-2tr/lo + VAT 8%",
+      "phi_nang_ha": "Bien dong: 0.6-29.2tr tuong ung kich thuoc cont va hang DG"
+    }
+  }
+}
