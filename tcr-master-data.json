@@ -2,9 +2,9 @@
   "_meta": {
     "version": "3.0",
     "created_at": "2026-11-28T00:00:00+07:00",
-    "last_updated": "2026-12-01T11:00:00+07:00",
+    "last_updated": "2026-12-01T12:30:00+07:00",
     "description": "Master Data Cache — TCR Holdings. So sánh thay đổi & tránh đọc lại file nặng.",
-    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)", "v2.5: 8 file mới mở khóa — Lương AURA, Lương FRA, Hợp đồng, Marvis Bill+Invoice, BC HCNS T10, Data NS, Data lương", "v3.0: Tích hợp ERP API (erp.tcr.vn). Pull 2,209 SP, 20 thương hiệu, 50 danh mục, 8,351 bản ghi tồn kho (5.58M units). Cache: erp-inventory.json"]
+    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)", "v2.5: 8 file mới mở khóa — Lương AURA, Lương FRA, Hợp đồng, Marvis Bill+Invoice, BC HCNS T10, Data NS, Data lương", "v3.0: Tích hợp ERP API (erp.tcr.vn). Pull 2,209 SP, 20 thương hiệu, 50 danh mục, 8,351 bản ghi tồn kho (5.58M units). Cache: erp-inventory.json", "v3.1: Full ERP integration — 1,723 đơn hàng, ~4,700 KH, ~2,500 NCC, 29 PO, 10 stores. Cache: erp-data-cache.json"]
   },
   "sources": {
     "master_listing": {"spreadsheet_id": "1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk", "status": "read", "sheets_count": 8},
@@ -27,21 +27,21 @@
       "auth_flow": "POST /auth/identify → POST /auth/login (identifier+password+tenant_id) → Bearer token (900s TTL)",
       "status": "connected",
       "last_pull": "2026-12-01",
-      "cache_file": "erp-inventory.json",
+      "cache_files": ["erp-inventory.json", "erp-data-cache.json"],
       "endpoints": {
         "products": {"total": 2209, "pulled": true},
         "brands": {"total": 20, "pulled": true},
         "categories": {"total": 50, "pulled": true},
         "inventory": {"total": 8351, "pulled": true},
-        "orders": {"total": 1722, "pulled": false},
-        "customers": {"available": true, "pulled": false},
-        "suppliers": {"available": true, "pulled": false},
-        "purchase_orders": {"available": true, "pulled": false},
-        "stores": {"total": 10, "names": ["ASTRID", "TCR-DIST", "TTC", "ROOCARE", "SAKA", "AURA", "TTC-FRA", "HOLDINGS", "CS01", "CS02"]},
+        "orders": {"total": 1723, "pulled": true, "sample": 400},
+        "customers": {"total_estimated": 4700, "pulled": true, "sample": 400},
+        "suppliers": {"total_estimated": 2500, "pulled": true, "sample": 200},
+        "purchase_orders": {"total": 29, "pulled": true},
+        "stores": {"total": 10, "active": 8, "names": ["TCR-DIST", "TTC-FRA", "TTC", "ROOCARE", "SAKA", "AURA", "HOLDINGS", "ASTRID", "CS01 (demo)", "CS02 (demo)"]},
         "promotions": {"available": true, "pulled": false},
-        "shipping": {"available": true, "pulled": false}
+        "shipping": {"count": 20, "pulled": false}
       },
-      "pagination": "page_size param (NOT limit), max 50/page"
+      "pagination": "page=N (20 items/page, no limit param)"
     },
     "data_spreadsheets": {
       "daily_revenue": {"id": "1n_0q_c4Sx_ODA8rmiPEhkQ-fPzi2CxE51Wld8VIedvc", "status": "read", "extracted": true, "last_read": "2026-11-28"},
@@ -183,6 +183,21 @@
         {"type": "inventory_concentration", "detail": "KHO TỔNG HCM chiếm 28.4% tổng tồn kho (1.58M/5.58M units)"}
       ]
     },
+    "erp_orders": {
+      "source": "erp.tcr.vn API", "last_pull": "2026-12-01", "cache_file": "erp-data-cache.json",
+      "total": 1723,
+      "by_state": {"COMPLETED": 178, "DELIVERING": 148, "CANCELED": 48, "PENDING": 13, "DRAFT": 9, "CONFIRMED": 3, "RETURNED": 1},
+      "by_store": {"TCR Distributing": 144, "Aura Link": 135, "Saka Beauty": 108, "TCR Holdings": 7, "RooCare": 5, "ASTRID": 1},
+      "rates": {"completion": "44.5%", "in_transit": "37.0%", "cancel": "12.0%"}
+    },
+    "erp_procurement": {
+      "source": "erp.tcr.vn API", "last_pull": "2026-12-01",
+      "purchase_orders": 29,
+      "po_status": {"invoiced": 13, "confirmed": 9, "cancelled": 6, "draft": 1},
+      "suppliers_total": 2500,
+      "customers_total": 4700,
+      "recent_po": {"PO-2026-000025": "60,929 USD confirmed (30/11)", "PO-2026-000024": "18,356 EUR confirmed (30/11)"}
+    },
     "warehouse": {"source_id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "total_orders": 3628},
     "accounts_receivable": {
       "source_id": "1GKYFnfqhQYNT-DLcXOgNN75isdkBEk9lQE94_Z53DvA",
@@ -262,7 +277,9 @@
       {"type": "key_resignation", "detail": "TTC011 Trần Kiều Kim Phụng — Trưởng nhóm Mua hàng nghỉ 31/10. Cần thay thế gấp."},
       {"type": "salary_full_view", "detail": "AURA 1.22 tỷ + FRA 4.53 tỷ = 5.76 tỷ CP DN (T1-T10). Tổng toàn tập đoàn ước ~28 tỷ/10 tháng."},
       {"type": "erp_low_stock", "detail": "2,373 SKU tồn kho thấp trên ERP. Cần kiểm tra bổ sung hàng."},
-      {"type": "erp_inventory_concentration", "detail": "KHO TỔNG HCM: 1.58M units (28.4% tổng). KHO TỔNG HN: 920K units (16.5%)."}
+      {"type": "erp_inventory_concentration", "detail": "KHO TỔNG HCM: 1.58M units (28.4% tổng). KHO TỔNG HN: 920K units (16.5%)."},
+      {"type": "erp_high_cancel_rate", "detail": "12% đơn hàng bị hủy (48/400 mẫu). Cần phân tích nguyên nhân theo store."},
+      {"type": "erp_po_pending", "detail": "PO-2026-000025: $60,929 USD + PO-2026-000024: €18,356 EUR đang confirmed, chưa invoiced."}
     ]
   },
   "links_registry": {

@@ -1,0 +1,167 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "pulled_at": "2026-12-01",
+    "source": "ERP API tcr-be-prod.fansipanlabs.com/v1",
+    "tenant": "6a33ce12a4270d463a26bf89",
+    "user": "dong@tcr.vn (owner)"
+  },
+  "stores": {
+    "total": 10,
+    "active": 8,
+    "demo": 2,
+    "list": [
+      {"code": "TCR-DIST", "name": "CÔNG TY CỔ PHẦN TCR DISTRIBUTING", "type": "legal_entity"},
+      {"code": "TTC-FRA", "name": "CÔNG TY TNHH XNK VÀ DỊCH VỤ TTC - FRA", "type": "legal_entity"},
+      {"code": "TTC", "name": "CÔNG TY TNHH PHÁT TRIỂN THƯƠNG MẠI VÀ DỊCH VỤ TTC", "type": "legal_entity"},
+      {"code": "ROOCARE", "name": "CÔNG TY TNHH PHÂN PHỐI ROOCARE", "type": "legal_entity"},
+      {"code": "SAKA", "name": "CÔNG TY TNHH PHÂN PHỐI SAKA BEAUTY", "type": "legal_entity"},
+      {"code": "AURA", "name": "CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ AURA LINK", "type": "legal_entity"},
+      {"code": "HOLDINGS", "name": "Công ty Cổ phần Tập đoàn TCR Holdings", "type": "holding"},
+      {"code": "ASTRID", "name": "ASTRID - Công ty RooCare", "type": "brand_entity"},
+      {"code": "CS01", "name": "Cửa hàng Demo", "type": "demo"},
+      {"code": "CS02", "name": "Cửa hàng Mỹ phẩm Demo Sỉ", "type": "demo"}
+    ]
+  },
+  "products": {
+    "total": 2209,
+    "brands": 20,
+    "categories": 50,
+    "by_brand": {
+      "Không thương hiệu": 856,
+      "Armaf": 588,
+      "Hetras 12.8": 143,
+      "Khác": 120,
+      "Larive": 68,
+      "Vagisil": 44,
+      "Dernedic": 33,
+      "Dr.Althea": 31,
+      "Proraso": 27,
+      "DMD": 21,
+      "Deoklear": 19,
+      "Astrid": 16,
+      "Manhae": 12,
+      "Etiaxil": 11,
+      "EL Ganso": 9,
+      "Arganicare": 8,
+      "Olysee": 7,
+      "Once": 5,
+      "Tigi": 4,
+      "Glatika": 3
+    },
+    "top_categories": {
+      "Nguyên vật liệu": 209,
+      "QT (Quà tặng)": 12,
+      "Marvis": 11,
+      "ASTRID": 5,
+      "TP (Thành phẩm)": 2,
+      "Nước tẩy trang": 2,
+      "Kem dưỡng": 2,
+      "SRM": 2
+    }
+  },
+  "orders": {
+    "total": 1723,
+    "pulled_sample": 400,
+    "by_state": {
+      "COMPLETED": 178,
+      "DELIVERING": 148,
+      "CANCELED": 48,
+      "PENDING": 13,
+      "DRAFT": 9,
+      "CONFIRMED": 3,
+      "RETURNED": 1
+    },
+    "by_store": {
+      "TCR Distributing": 144,
+      "Aura Link": 135,
+      "Saka Beauty": 108,
+      "TCR Holdings": 7,
+      "RooCare": 5,
+      "ASTRID": 1
+    },
+    "completion_rate_pct": 44.5,
+    "in_transit_pct": 37.0,
+    "cancel_rate_pct": 12.0
+  },
+  "customers": {
+    "total_estimated": 4700,
+    "pulled_sample": 400,
+    "types": {
+      "ecom": "Khách hàng Ecom (mã ECOM + SĐT)",
+      "b2b": "Doanh nghiệp/HKD (mã TTC/KH + tên công ty)",
+      "individual": "Cá nhân"
+    },
+    "sample_notable": [
+      "CÔNG TY CỔ PHẦN DƯỢC PHẨM FPT LONG CHÂU",
+      "CÔNG TY TNHH ZALO PLATFORMS",
+      "Shopee",
+      "Hasaki",
+      "Guardian"
+    ]
+  },
+  "suppliers": {
+    "total_estimated": 2500,
+    "pulled_sample": 200,
+    "types": {
+      "banks": ["Ngân hàng Vietcombank (NCC0531/NCC1331)"],
+      "logistics": ["CÔNG TY CỔ PHẦN GIAO HÀNG VIỆT TÍN", "TỔNG CÔNG TY HÀNG KHÔNG VIỆT NAM", "CÔNG TY TNHH ALISPED VIỆT NAM"],
+      "packaging": ["CÔNG TY TNHH DỊCH VỤ IN ẤN SƠN ANH", "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI BAO BÌ THÀNH TIẾN"],
+      "retail_partners": ["CÔNG TY CỔ PHẦN DƯỢC PHẨM FPT LONG CHÂU", "CÔNG TY TNHH NỆM THẮNG LỢI"],
+      "tech_services": ["CÔNG TY CỔ PHẦN SALEWORK", "CÔNG TY TNHH ZALO PLATFORMS", "CÔNG TY TNHH GIẢI PHÁP CÔNG NGHỆ TÂY NAM NHT"],
+      "insurance": ["CÔNG TY BẢO HIỂM PJICO HÀ NỘI"],
+      "trade_partners": ["Shopee", "CÔNG TY TNHH ĐẦU TƯ VÀ PHÁT TRIỂN NGỌC ĐẠI DƯƠNG", "CÔNG TY TNHH DỊCH VỤ THƯƠNG MẠI VÀ XNK ANH VIỆT"]
+    },
+    "amis_branches": ["Công ty TNHH XNK và Dịch vụ TTC-FRA", "CÔNG TY CỔ PHẦN TCR DISTRIBUTING", "CÔNG TY TNHH PHÂN PHỐI ROOCARE"]
+  },
+  "purchase_orders": {
+    "total": 29,
+    "by_status": {
+      "invoiced": 13,
+      "confirmed": 9,
+      "cancelled": 6,
+      "draft": 1
+    },
+    "currencies": ["USD", "EUR", "VND"],
+    "recent": [
+      {"code": "PO-2026-000025", "status": "confirmed", "total": 60928.59, "currency": "USD", "date": "2026-11-30"},
+      {"code": "PO-2026-000024", "status": "confirmed", "total": 18355.56, "currency": "EUR", "date": "2026-11-30"}
+    ]
+  },
+  "inventory": {
+    "total_records": 8351,
+    "total_units": 5578933,
+    "total_available": 5574880,
+    "low_stock_skus": 2373,
+    "warehouses": {
+      "KHO TỔNG HCM": {"skus": 526, "units": 1581812},
+      "KHO TỔNG HN": {"skus": 390, "units": 920286},
+      "Kho nguyên vật liệu": {"skus": 14, "units": 608575},
+      "Kho hàng hóa": {"skus": 543, "units": 361409},
+      "Kho Hồ Chí Minh": {"skus": 182, "units": 286810},
+      "KHO SỈ ONLINE HN": {"skus": 553, "units": 256589},
+      "Kho ecom HCM": {"skus": 341, "units": 238950},
+      "Kho ecom HN": {"skus": 428, "units": 232257},
+      "KHO SỈ ONLINE HCM": {"skus": 567, "units": 149905},
+      "Kho Hà Nội": {"skus": 245, "units": 132037}
+    },
+    "warehouse_types": {
+      "tong_kho": ["KHO TỔNG HCM", "KHO TỔNG HN"],
+      "ecom": ["Kho ecom HCM", "Kho ecom HN"],
+      "si_online": ["KHO SỈ ONLINE HN", "KHO SỈ ONLINE HCM"],
+      "regional": ["Kho Hồ Chí Minh", "Kho Hà Nội"],
+      "material": ["Kho nguyên vật liệu", "Kho hàng hóa"]
+    }
+  },
+  "api_endpoints": {
+    "working": ["products", "brands", "categories", "orders", "customers", "suppliers", "purchase-orders", "inventory", "inventory/movements", "promotions", "shipping", "stores"],
+    "not_found": ["stock-transfers", "stock-adjustments", "receipts", "payments", "warehouses", "channels", "ecom/shops", "crm/contacts"],
+    "auth": {
+      "identify": "POST /auth/identify",
+      "login": "POST /auth/login (identifier + password + tenant_id)",
+      "token_ttl": "900s (15 min)",
+      "me": "GET /auth/me (requires x-tenant-id header)"
+    },
+    "pagination": "page=N (20 items/page default, no limit/page_size param)"
+  }
+}
