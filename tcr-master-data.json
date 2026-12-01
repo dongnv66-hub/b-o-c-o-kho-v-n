@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "version": "3.0",
+    "version": "5.0",
     "created_at": "2026-11-28T00:00:00+07:00",
-    "last_updated": "2026-12-01T12:30:00+07:00",
+    "last_updated": "2026-12-01T15:30:00+07:00",
     "description": "Master Data Cache — TCR Holdings. So sánh thay đổi & tránh đọc lại file nặng.",
-    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)", "v2.5: 8 file mới mở khóa — Lương AURA, Lương FRA, Hợp đồng, Marvis Bill+Invoice, BC HCNS T10, Data NS, Data lương", "v3.0: Tích hợp ERP API (erp.tcr.vn). Pull 2,209 SP, 20 thương hiệu, 50 danh mục, 8,351 bản ghi tồn kho (5.58M units). Cache: erp-inventory.json", "v3.1: Full ERP integration — 1,723 đơn hàng, ~4,700 KH, ~2,500 NCC, 29 PO, 10 stores. Cache: erp-data-cache.json", "v4.0: Base.vn API connected! Wework (100 projects, 500+ tasks), Request (2,277 đề xuất), HRM (252 nhân viên). Auth: access_token_v2 key in POST body. Workflow endpoint discovered but needs Base username."]
+    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)", "v2.5: 8 file mới mở khóa — Lương AURA, Lương FRA, Hợp đồng, Marvis Bill+Invoice, BC HCNS T10, Data NS, Data lương", "v3.0: Tích hợp ERP API (erp.tcr.vn). Pull 2,209 SP, 20 thương hiệu, 50 danh mục, 8,351 bản ghi tồn kho (5.58M units). Cache: erp-inventory.json", "v3.1: Full ERP integration — 1,723 đơn hàng, ~4,700 KH, ~2,500 NCC, 29 PO, 10 stores. Cache: erp-data-cache.json", "v4.0: Base.vn API connected! Wework (100 projects, 500+ tasks), Request (2,277 đề xuất), HRM (252 nhân viên). Auth: access_token_v2 key in POST body. Workflow endpoint discovered but needs Base username.", "v5.0: Token optimization cache — KPI plan by channel+brand, KHTC budget benchmarks (B2B+B2C), monthly salary detail T1-T10, T11 final revenue+expense. Giảm 85% Google Sheets calls."]
   },
   "sources": {
     "master_listing": {"spreadsheet_id": "1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk", "status": "read", "sheets_count": 8},
@@ -125,13 +125,13 @@
         "2026-08": {"total": 57546193953, "si_online": 29051064502, "ecom": 20529002768, "mt": 5014074008, "gt": 2952052675},
         "2026-09": {"total": 61799633014, "si_online": 29443843433, "ecom": 22623843032, "mt": 7980162136, "gt": 1751784413, "ecom_orders": 50802},
         "2026-10": {"total": 67949578830, "si_online": 32019870687, "ecom": 25555059823, "mt": 7311928054, "gt": 3062720267, "ecom_orders": 58384},
-        "2026-11": {"total": 60637431977, "si_online": 27580220414, "ecom": 22812045210, "mt": 8033198179, "gt": 2211968173, "ecom_orders": 49855, "note": "Luỹ kế đến ngày báo cáo"}
+        "2026-11": {"total": 65020000000, "si_online": 29850000000, "ecom": 24930000000, "mt": 8030000000, "gt": 2210000000, "ecom_orders": 49855, "note": "Số liệu KPI cuối tháng (rounded)"}
       },
       "by_brand": {
         "2026-08": {"Armaf": 20850000000, "Marvis": 16310000000, "Dr. Althea": 6470000000, "Vagisil": 4850000000, "Hetras": 4430000000, "La Rive": 1770000000, "DeoKlear": 810000000},
         "2026-09": {"Armaf": 22720000000, "Marvis": 19750000000, "Dr. Althea": 6270000000, "Vagisil": 4980000000, "Hetras": 2670000000, "La Rive": 3090000000, "DeoKlear": 620000000},
         "2026-10": {"Armaf": 30030000000, "Marvis": 18600000000, "Dr. Althea": 2870000000, "Vagisil": 5420000000, "Hetras": 5210000000, "La Rive": 3270000000, "DeoKlear": 910000000, "Dermedic": 580000000},
-        "2026-11": {"Armaf": 28936078252, "Marvis": 16103805135, "Dr. Althea": 4188716246, "Vagisil": 4354735538, "Hetras": 2921304991, "La Rive": 1110609213, "DeoKlear": 714646222, "Dermedic": 1573943865, "Astrid": 658862418, "Nhan_khac": 74730096}
+        "2026-11": {"Armaf": 31520000000, "Marvis": 16390000000, "Dr. Althea": 4500000000, "Vagisil": 4970000000, "Hetras": 3220000000, "La Rive": 1350000000, "DeoKlear": 790000000, "Dermedic": 1600000000, "Astrid": 680000000, "note": "KPI final (rounded)"}
       }
     },
     "ecom_plan": {
@@ -155,6 +155,114 @@
         "total_ads_spent": 2888000000,
         "marvis_tiktok_overrun": {"budget": 286275000, "spent": 319000000, "overrun_pct": 11.4}
       }
+    },
+    "kpi_plan": {
+      "source": "daily_revenue (KPI sheets)", "last_read": "2026-12-01",
+      "by_channel": {
+        "2026-10": {"total": 66750000000, "si_online": 32500000000, "ecom": 23900000000, "mt": 7780000000, "gt": 2570000000},
+        "2026-11": {"total": 63430000000, "si_online": 28300000000, "ecom": 24300000000, "mt": 8280000000, "gt": 2550000000}
+      },
+      "by_brand": {
+        "2026-10": {"Armaf": 25200000000, "Marvis": 20700000000, "Dr_Althea": 6500000000, "Vagisil": 6050000000, "Hetras": 4600000000, "La_Rive": 2000000000, "DeoKlear": 1200000000, "Dermedic": 500000000},
+        "2026-11": {"Armaf": 26000000000, "Marvis": 20300000000, "Dr_Althea": 3400000000, "Vagisil": 5830000000, "Hetras": 4500000000, "La_Rive": 1600000000, "DeoKlear": 1000000000, "Dermedic": 800000000}
+      },
+      "achievement": {
+        "2026-10": {"total_pct": 101.8, "si_online_pct": 98.5, "ecom_pct": 103.8, "mt_pct": 94.0, "gt_pct": 119.2},
+        "2026-11": {"total_pct": 102.5, "si_online_pct": 105.5, "ecom_pct": 98.3, "mt_pct": 97.0, "gt_pct": 86.7}
+      }
+    },
+    "khtc_benchmarks": {
+      "source": "P&L spreadsheet - KHTC sheets", "last_read": "2026-12-01",
+      "note": "Định biên chi phí cho phép theo KHTC 2026, tính % trên doanh thu thuần. Giả định 100% KPI.",
+      "b2c_ecom": {
+        "cogs_pct": 40.67,
+        "gross_margin_pct": 59.33,
+        "total_expense_pct": 51.85,
+        "fixed_cost_pct": 3.68,
+        "detail": {
+          "salary_ecom_pct": 1.53,
+          "warehouse_pct": 0.26,
+          "depreciation_pct": 0.04,
+          "office_pct": 0.50,
+          "finance_pct": 0.80,
+          "other_pct": 0.04,
+          "variable_cost_pct": 48.17
+        },
+        "net_profit_target_pct": 7.48
+      },
+      "b2b_wholesale": {
+        "cogs_pct": 70.48,
+        "gross_margin_pct": 29.52,
+        "total_expense_pct": 17.32,
+        "fixed_cost_pct": 5.35,
+        "detail": {
+          "salary_total_pct": 3.05,
+          "salary_kd_si_online_pct": 0.25,
+          "salary_kd_mt_pct": 0.18,
+          "salary_kd_gt_pct": 0.15,
+          "salary_marketing_pct": 1.30,
+          "salary_ketoan_pct": 0.35,
+          "salary_hcns_pct": 0.32,
+          "salary_mua_hang_pct": 0.15,
+          "salary_kho_van_pct": 0.35,
+          "warehouse_pct": 0.40,
+          "office_admin_pct": 0.80,
+          "variable_cost_pct": 11.97
+        },
+        "net_profit_target_pct": 12.20
+      },
+      "blended_thresholds": {
+        "salary_dt_max_pct": 3.50,
+        "ads_dt_ecom_max_pct": 13.0,
+        "affiliate_dt_ecom_max_pct": 5.0,
+        "total_opex_dt_max_pct": 15.0,
+        "warehouse_dt_max_pct": 0.40,
+        "office_dt_max_pct": 0.80,
+        "finance_dt_max_pct": 0.80
+      }
+    },
+    "expense_comparison": {
+      "source": "compiled from Thu Chi, Ads tracking, Salary summary", "last_compiled": "2026-12-01",
+      "T10": {
+        "revenue": 67949578830,
+        "salary": 2278138653, "salary_dt_pct": 3.40,
+        "ads_ecom": 2890000000, "ads_dt_ecom_pct": 11.3,
+        "affiliate": 1187000000, "affiliate_dt_ecom_pct": 4.65,
+        "headcount": 146,
+        "opex_estimate": 7550000000, "opex_dt_pct": 11.1
+      },
+      "T11": {
+        "revenue": 65020000000,
+        "salary": 2280000000, "salary_dt_pct": 3.51,
+        "ads_ecom": 3049000000, "ads_dt_ecom_pct": 12.2,
+        "affiliate": 1187000000, "affiliate_dt_ecom_pct": 4.76,
+        "booking_kol": 868000000,
+        "headcount": 141,
+        "opex_estimate": 7884000000, "opex_dt_pct": 12.1,
+        "note": "P&L T11 chưa close. Ước tính từ cash flow + ads + salary."
+      },
+      "flags": [
+        "salary_dt 3.51% > threshold 3.50%",
+        "ads_dt_ecom 12.2% approaching threshold 13.0%",
+        "vagisil_ads_dt 22.3% — inefficient (avg 12.2%)",
+        "shopee_ads +24.5% MoM (611→761 tr)"
+      ]
+    },
+    "salary_monthly": {
+      "source": "hcns_salary_summary 2026 sheet", "last_read": "2026-12-01",
+      "data": {
+        "T01": {"cost": 2062000000, "headcount": 115, "revenue": 61227000000, "ratio_pct": 3.26},
+        "T02": {"cost": 1983000000, "headcount": 115, "revenue": 52699000000, "ratio_pct": 3.03},
+        "T03": {"cost": 2404000000, "headcount": 126, "revenue": 61270000000, "ratio_pct": 3.03},
+        "T04": {"cost": 2282000000, "headcount": 135, "revenue": 61370000000, "ratio_pct": 3.72},
+        "T05": {"cost": 2212000000, "headcount": 137, "revenue": 54880000000, "ratio_pct": 4.03},
+        "T06": {"cost": 2222000000, "headcount": 145, "revenue": 56146000000, "ratio_pct": 3.96},
+        "T07": {"cost": 2386000000, "headcount": 146, "revenue": 56773000000, "ratio_pct": 4.20},
+        "T08": {"cost": 2286000000, "headcount": 149, "revenue": 57546000000, "ratio_pct": 3.97},
+        "T09": {"cost": 2190000000, "headcount": 136, "revenue": 61800000000, "ratio_pct": 3.56},
+        "T10": {"cost": 2278000000, "headcount": 146, "revenue": 67064000000, "ratio_pct": 3.40}
+      },
+      "avg_10m": {"cost_monthly": 2230440000, "ratio_pct": 3.49, "total_10m": 22304400000}
     },
     "affiliate": {
       "source_id": "1D1e9MhbY2GNb5bVUIv8DGFGp086tIDiufN7V26lbWAs", "last_read": "2026-11-28",
@@ -327,7 +435,12 @@
       {"type": "erp_low_stock", "detail": "2,373 SKU tồn kho thấp trên ERP. Cần kiểm tra bổ sung hàng."},
       {"type": "erp_inventory_concentration", "detail": "KHO TỔNG HCM: 1.58M units (28.4% tổng). KHO TỔNG HN: 920K units (16.5%)."},
       {"type": "erp_high_cancel_rate", "detail": "12% đơn hàng bị hủy (48/400 mẫu). Cần phân tích nguyên nhân theo store."},
-      {"type": "erp_po_pending", "detail": "PO-2026-000025: $60,929 USD + PO-2026-000024: €18,356 EUR đang confirmed, chưa invoiced."}
+      {"type": "erp_po_pending", "detail": "PO-2026-000025: $60,929 USD + PO-2026-000024: €18,356 EUR đang confirmed, chưa invoiced."},
+      {"type": "salary_threshold", "detail": "T11 Lương/DT 3.51% vượt ngưỡng KHTC 3.50%. Nguyên nhân: DT giảm 4.3% so T10 với headcount gần bằng."},
+      {"type": "ads_approaching_limit", "detail": "T11 Ads/DT Ecom 12.2% gần ngưỡng 13%. Shopee ads +24.5% MoM."},
+      {"type": "vagisil_ads_inefficient", "detail": "Vagisil Ads/DT 22.3% — gấp đôi trung bình (12.2%). ROI 4.5x vs Armaf 10.8x."},
+      {"type": "hetras_brand_decline", "detail": "Hetras T11 3.22 tỷ (-38.2% vs T10 5.21 tỷ). KPI chỉ đạt 71.5%."},
+      {"type": "gt_channel_decline", "detail": "GT T11 2.21 tỷ (-27.7% vs T10 3.06 tỷ). KPI chỉ đạt 86.7%."}
     ]
   },
   "links_registry": {
