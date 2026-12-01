@@ -1,0 +1,2226 @@
+{
+  "_meta": {
+    "source": "erp.tcr.vn API",
+    "pulled_at": "2026-12-01T10:40:00+07:00",
+    "api_base": "https://tcr-be-prod.fansipanlabs.com/v1",
+    "tenant": "CÔNG TY CỔ PHẦN TCR DISTRIBUTING",
+    "tenant_id": "6a33ce12a4270d463a26bf89"
+  },
+  "products": {
+    "total": 2209,
+    "by_brand": {
+      "Không thương hiệu": 856,
+      "Armaf": 588,
+      "Unknown": 203,
+      "Hetras 12.8": 143,
+      "Khác": 120,
+      "Larive": 68,
+      "Vagisil": 44,
+      "Dernedic": 33,
+      "Dr.Althea": 31,
+      "Proraso": 27,
+      "Astrid": 25,
+      "Deoklear": 18,
+      "Olysee": 14,
+      "Arganicare": 10,
+      "DMD": 9,
+      "Once": 9,
+      "Etiaxil": 4,
+      "Manhae": 3,
+      "Glatika": 2,
+      "Tigi": 1,
+      "EL Ganso": 1
+    },
+    "by_category": {
+      "Unknown": 1344,
+      "Nguyên vật liệu": 502,
+      "Marvis": 127,
+      "JENNY GLOW": 43,
+      "RISALA": 42,
+      "EL": 33,
+      "Lăn khử mùi": 19,
+      "QT (Quà tặng)": 16,
+      "Kem dưỡng": 12,
+      "ON": 10,
+      "REFRESHING": 10,
+      "Sữa tắm": 9,
+      "HAMIDI": 7,
+      "ASTRID": 5,
+      "KHAC (CÁC LOẠI HÀNG KHÁC)": 4,
+      "Nước hoa nữ": 3,
+      "TP (Thành phẩm)": 3,
+      "SRM": 3,
+      "PROTECTIVE": 3,
+      "Nước tẩy trang": 2
+    },
+    "sample": [
+      {
+        "sku": "HW1030SETLT1272",
+        "name": "Dung dịch nước rửa tay dạng gel HETRAS.PERFUMED BUBBLE HAND WASH - LATULIP SHOWER 515ML - Set 2 Lọ",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "QT0017",
+        "name": "Túi chườm",
+        "brand": "",
+        "categories": [
+          "QT (Quà tặng)",
+          "Marvis",
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM0103",
+        "name": "Tem phụ Nước tẩy trang DERMEDIC HYDRAIN Micellar water H2O 200ml",
+        "brand": "Dernedic",
+        "categories": [
+          "Nước tẩy trang",
+          "Nguyên vật liệu"
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "LRP90SH7122",
+        "name": "NƯỚC HOA LA RIVE SWEET HOPE EDP 90 ML",
+        "brand": "Larive",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEMTD50009",
+        "name": "Tem Tinh dầu thơm phòng Hetras. Premium Diffuser 2EA - Baby Cotton - Set 2 lọ x 500ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEMKT013",
+        "name": "Tem phụ Kem tay hetras. Perfumed Mango Seed Butter - NAMSAN 50ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEMKT010",
+        "name": "Tem phụ Kem tay hetras. Perfumed Mango Seed Butter - Unscented 50ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEMKT008",
+        "name": "Tem phụ Kem tay hetras. Perfumed Mango Seed Butter - Santal Fresh 50ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEMKT007",
+        "name": "Tem phụ Kem tay hetras. Perfumed Mango Seed Butter - Soosunhwa 50ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEMKT005",
+        "name": "Tem phụ Kem tay hetras. Perfumed Mango Seed Butter - Muhwagwa 50ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEMKT003",
+        "name": "Tem phụ Kem tay hetras. Perfumed Mango Seed Butter - Flower shop 50ml (Flower Park 50ml)",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEMKT001",
+        "name": "Tem phụ Kem tay hetras. Perfumed Mango Seed Butter - Hotel Wood 50ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM0101",
+        "name": "TEM Dầu xả Hetras. The Vidangyeol Treatment Daisy 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM0099",
+        "name": "TEM Dầu gội Hetras. The Simkong Shampoo - Daisy 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM0090",
+        "name": "Tem phụ dưỡng môi hetras. Mango Seed Butter Lip Essence - Set 2 x 13g",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM0061",
+        "name": "TEM phụ Sữa dưỡng thể Hetras. Hotel Therapy Body Lotion - Santal Fresh 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM0060",
+        "name": "TEM phụ Sữa dưỡng thể Hetras. Hotel Therapy Body Lotion - Cactus 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM266",
+        "name": "Tem Tinh dầu thơm phòng Hetras. Premium Diffuser 2EA - La Tulip Shower - Set 2 lọ x 500ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM264",
+        "name": "TEM Nước rửa tay Hetras. Perfumed Bubble Hand Wash - Jeju Saryeoni Forest - Set 2 chai x 515ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM263",
+        "name": "TEM Nước rửa tay Hetras. Perfumed Bubble Hand Wash - Hotel Wood - Set 2 chai x 515ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM227",
+        "name": "TEM TÁCH SET TINH DẦU THƠM PHÒNG HETRAS. PREMIUM DIFFUSER - ROMANTIC LAVENDER",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM188",
+        "name": "TEM TÁCH SET TINH DẦU THƠM PHÒNG HETRAS. PREMIUM DIFFUSER - DAISY",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM187",
+        "name": "TEM Dầu xả Hetras. The Vidangyeol Treatment Spa 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM185",
+        "name": "TEM Dầu xả Hetras. The Vidangyeol Treatment Flower shop 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM183",
+        "name": "TEM Dầu gội Hetras. The Simkong Shampoo - Hotel Wood 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM182",
+        "name": "TEM Dầu gội Hetras. The Simkong Shampoo - Flower Shop 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM179",
+        "name": "TEM Sữa dưỡng thể Hetras. Hotel Therapy Body Lotion - Flower Shop 1013ml (hộp)",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM178",
+        "name": "TEM Sữa tắm Hetras. Hotel Therapy Body Wash - Flower Shop 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM175",
+        "name": "TEM Sữa tắm Hetras. Hotel Therapy Body Wash - Muhwagwa 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM174",
+        "name": "TEM phụ Sữa tắm Hetras. Hotel Therapy Body Wash - Soosunhwa 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM173",
+        "name": "TEM phụ Sữa tắm Hetras. Hotel Therapy Body Wash - London Musk 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM172",
+        "name": "TEM phụ Sữa dưỡng thể Hetras. Hotel Therapy Body Lotion - Hotel Wood 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM167",
+        "name": "Tem phụ Sữa tắm Hetras. Hotel Therapy Body Wash - Hotel Wood 1013ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM177",
+        "name": "TEM phụ Nước hoa ô tô Hetras. Premium Car Diffuser 2EA - Hotel Wood- Set 2 lọ x 77ml",
+        "brand": "Không thương hiệu",
+        "categories": [
+          "Nguyên vật liệu"
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "TEM00589",
+        "name": "Tem tinh dầu thơm phòng Hetras. Premium Diffuser 2EA - White Shirt - Set 2 lọ x 500ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "HTCD154SETHW5331",
+        "name": "Hương khử mùi xe ô tô Hetras. Premium Car Diffuser 2EA - Hotel Wood- Set 2 lọ x 77ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "HTCD154SETBS5379",
+        "name": "Hương khử mùi xe ô tô Hetras. Premium Car Diffuser 2EA - Book Store - Set 2 lọ x 77ml",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "PMS50HS3580",
+        "name": "Kem dưỡng da tay hetras. Handcream Mango Seed Butter Hug Soap - 50ML",
+        "brand": "Hetras 12.8",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "AMP250CDN7143",
+        "name": "NƯỚC HOA ARMAF CLUB DE NUIT INTENSE MAN EAU DE PARFUM 250ML",
+        "brand": "Armaf",
+        "categories": [
+          "Nước hoa nam"
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "AMP100CDN6467",
+        "name": "NƯỚC HOA ARMAF CLUB DE NUIT LION HEART WOMAN EAU DE PARFUM 100ML",
+        "brand": "Armaf",
+        "categories": [
+          "Nước hoa nữ"
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "QT0102",
+        "name": "Set 5 vial 1ml",
+        "brand": "Armaf",
+        "categories": [
+          "TP (Thành phẩm)",
+          "QT (Quà tặng)",
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": 1
+      },
+      {
+        "sku": "Xange5",
+        "name": "Xăng E5 RON 92II",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      },
+      {
+        "sku": "Xang 95",
+        "name": "Xăng RON95III",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      },
+      {
+        "sku": "TSCĐ01",
+        "name": "Giá trị quyết toán Hợp đồng số 14112024/HDTC/TCR-AMI về thi công văn phòng tại địa chỉ: The Manor Central Park, Đường Nguyễn Xiển, Phường Đại Kim, Hoàng Mai, Hà Nội, Việt Nam Theo Bảng quyết toán khối lượng và giá trị hoàn thành ngày 31/12/2025",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      },
+      {
+        "sku": "TMS",
+        "name": "Trade Marketing Support",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      },
+      {
+        "sku": "TEM02",
+        "name": "TEM ARMAF",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      },
+      {
+        "sku": "NM",
+        "name": "Chi phí nghỉ mát CBCNV",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      },
+      {
+        "sku": "LPXD",
+        "name": "Lệ phí xăng dầu",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      },
+      {
+        "sku": "DVSC",
+        "name": "Giá trị nghiệm thu của hạng mục thi công sửa chữa nhà theo hợp đồng số  01/2026/HĐTC/TN-TTCFRA",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      },
+      {
+        "sku": "DV",
+        "name": "Dịch vụ",
+        "brand": "Không thương hiệu",
+        "categories": [
+          ""
+        ],
+        "tracking_mode": "quantity",
+        "state": -1
+      }
+    ]
+  },
+  "brands": [
+    {
+      "id": "6ae032c079539b296cbd024f",
+      "name": "DMD"
+    },
+    {
+      "id": "6aa0c5aba515d17291b21e88",
+      "name": "Không thương hiệu"
+    },
+    {
+      "id": "6a7e04ef881df50ec97141e6",
+      "name": "Glatika"
+    },
+    {
+      "id": "6a7e04ef881df50ec97141e5",
+      "name": "Tigi"
+    },
+    {
+      "id": "6a7e04ee881df50ec97141e4",
+      "name": "Manhae"
+    },
+    {
+      "id": "6a7e04ee881df50ec97141e3",
+      "name": "Etiaxil"
+    },
+    {
+      "id": "6a7e04ee881df50ec97141e2",
+      "name": "EL Ganso"
+    },
+    {
+      "id": "6a7e04ee881df50ec97141e1",
+      "name": "Arganicare"
+    },
+    {
+      "id": "6a7daf15881df50ec9713488",
+      "name": "Olysee"
+    },
+    {
+      "id": "6a7daf15881df50ec9713487",
+      "name": "Once"
+    },
+    {
+      "id": "6a7daf15881df50ec9713486",
+      "name": "Astrid"
+    },
+    {
+      "id": "6a7daf15881df50ec9713485",
+      "name": "Khác"
+    },
+    {
+      "id": "6a7d40c2881df50ec9713383",
+      "name": "Larive"
+    },
+    {
+      "id": "6a7d40aa881df50ec9713382",
+      "name": "Hetras 12.8"
+    },
+    {
+      "id": "6a7d408b881df50ec9713381",
+      "name": "Proraso"
+    },
+    {
+      "id": "6a7d4074881df50ec9713380",
+      "name": "Dernedic"
+    },
+    {
+      "id": "6a7a9d9b4f3ef4d0e1e42a29",
+      "name": "Vagisil"
+    },
+    {
+      "id": "6a7a9d914f3ef4d0e1e42a28",
+      "name": "Deoklear"
+    },
+    {
+      "id": "6a7a9d834f3ef4d0e1e42a27",
+      "name": "Dr.Althea"
+    },
+    {
+      "id": "6a7a9d5a4f3ef4d0e1e42a26",
+      "name": "Armaf"
+    }
+  ],
+  "categories": [
+    {
+      "id": "6aed987a6ff2bd0aeba7db32",
+      "name": "TP (Thành phẩm)"
+    },
+    {
+      "id": "6aed9868a9d35c1e673ec4d4",
+      "name": "FLAVIA"
+    },
+    {
+      "id": "6aed985ca12430b252bf2dbb",
+      "name": "CCDC (Công cụ dụng cụ)"
+    },
+    {
+      "id": "6aed984ea12430b252bf2dba",
+      "name": "ONCE"
+    },
+    {
+      "id": "6aed983ec9d46ea04d922189",
+      "name": "TTC (HÀNG HÓA TTC)"
+    },
+    {
+      "id": "6aed982e9bb4848c04c99ed1",
+      "name": "QT (Quà tặng)"
+    },
+    {
+      "id": "6aed98146ff2bd0aeba7db27",
+      "name": "KHAC (CÁC LOẠI HÀNG KHÁC)"
+    },
+    {
+      "id": "6aed97eac9d46ea04d922187",
+      "name": "HH (HÀNG HÓA)"
+    },
+    {
+      "id": "6aea2c0e2af512317403cd60",
+      "name": "ASTRID"
+    },
+    {
+      "id": "6ae8e62d774b279896cfffd6",
+      "name": "HAMIDI"
+    },
+    {
+      "id": "6ae8e5fe774b279896cfffd5",
+      "name": "JENNY GLOW"
+    },
+    {
+      "id": "6ae8e5ba774b279896cfffd4",
+      "name": "RISALA"
+    },
+    {
+      "id": "6ae8db01774b279896cff1c9",
+      "name": "Nguyên vật liệu"
+    },
+    {
+      "id": "6a7d45fa881df50ec9713398",
+      "name": "Set lăn khử mùi"
+    },
+    {
+      "id": "6a7d45ee881df50ec9713397",
+      "name": "Tẩy TBC da đầu"
+    },
+    {
+      "id": "6a7d45e2881df50ec9713396",
+      "name": "Serum dưỡng tóc"
+    },
+    {
+      "id": "6a7d45d8881df50ec9713395",
+      "name": "Dầu gội"
+    },
+    {
+      "id": "6a7d45c9881df50ec9713394",
+      "name": "Kem chống nắng"
+    },
+    {
+      "id": "6a7d45b9881df50ec9713393",
+      "name": "Chấm mụn"
+    },
+    {
+      "id": "6a7d45aa881df50ec9713392",
+      "name": "Toner"
+    },
+    {
+      "id": "6a7d459e881df50ec9713391",
+      "name": "Kem dưỡng"
+    },
+    {
+      "id": "6a7d458f881df50ec9713390",
+      "name": "SRM"
+    },
+    {
+      "id": "6a7d4586881df50ec971338f",
+      "name": "Serum"
+    },
+    {
+      "id": "6a7d4578881df50ec971338e",
+      "name": "Nước tẩy trang"
+    },
+    {
+      "id": "6a7d454f881df50ec971338c",
+      "name": "ACCESSORIES"
+    },
+    {
+      "id": "6a7d4544881df50ec971338b",
+      "name": "PROTECTIVE"
+    },
+    {
+      "id": "6a7d4535881df50ec971338a",
+      "name": "NOURISH/COARSE BEARDS"
+    },
+    {
+      "id": "6a7d4529881df50ec9713389",
+      "name": "SENSITIVE"
+    },
+    {
+      "id": "6a7d4519881df50ec9713388",
+      "name": "REFRESHING"
+    },
+    {
+      "id": "6a7a9f8f4f3ef4d0e1e42a40",
+      "name": "Kem dưỡng"
+    },
+    {
+      "id": "6a7a9f7b4f3ef4d0e1e42a3f",
+      "name": "Khăn ướt"
+    },
+    {
+      "id": "6a7a9f6d4f3ef4d0e1e42a3e",
+      "name": "Gel vệ sinh"
+    },
+    {
+      "id": "6a7a9f4d4f3ef4d0e1e42a3c",
+      "name": "Xịt khử mùi"
+    },
+    {
+      "id": "6a7a9f3f4f3ef4d0e1e42a3b",
+      "name": "Lăn khử mùi"
+    },
+    {
+      "id": "6a7a9ef94f3ef4d0e1e42a39",
+      "name": "Serum"
+    },
+    {
+      "id": "6a7a9eeb4f3ef4d0e1e42a38",
+      "name": "Sữa rửa mặt"
+    },
+    {
+      "id": "6a7a9ecf4f3ef4d0e1e42a37",
+      "name": "Tẩy trang"
+    },
+    {
+      "id": "6a7a9ec34f3ef4d0e1e42a36",
+      "name": "Toner"
+    },
+    {
+      "id": "6a7a9ea94f3ef4d0e1e42a35",
+      "name": "Kem dưỡng"
+    },
+    {
+      "id": "6a7a9e894f3ef4d0e1e42a33",
+      "name": "Sữa tắm"
+    },
+    {
+      "id": "6a7a9e7b4f3ef4d0e1e42a32",
+      "name": "Lăn khử mùi"
+    },
+    {
+      "id": "6a7a9e684f3ef4d0e1e42a31",
+      "name": "Xịt thơm"
+    },
+    {
+      "id": "6a7a9e4f4f3ef4d0e1e42a30",
+      "name": "Nước hoa Unisex"
+    },
+    {
+      "id": "6a7a9e364f3ef4d0e1e42a2f",
+      "name": "Nước hoa nữ"
+    },
+    {
+      "id": "6a7a9e1e4f3ef4d0e1e42a2e",
+      "name": "Nước hoa nam"
+    },
+    {
+      "id": "6a7a9df34f3ef4d0e1e42a2c",
+      "name": "Nước xúc miệng"
+    },
+    {
+      "id": "6a7a9dd94f3ef4d0e1e42a2b",
+      "name": "Kem đánh răng"
+    },
+    {
+      "id": "6a7a9db94f3ef4d0e1e42a2a",
+      "name": "Marvis"
+    },
+    {
+      "id": "6ae8d6af5e3bdb9886f95714",
+      "name": "EL"
+    },
+    {
+      "id": "6ae8d7335e3bdb9886f95796",
+      "name": "ON"
+    }
+  ],
+  "inventory": {
+    "total_records": 8351,
+    "total_units_in_stock": 5578933,
+    "total_available": 5574880,
+    "by_warehouse": {
+      "KHO TỔNG HCM": {
+        "count": 526,
+        "total_stock": 1581812,
+        "total_available": 1581812
+      },
+      "KHO TỔNG HN": {
+        "count": 390,
+        "total_stock": 920286,
+        "total_available": 920286
+      },
+      "Kho nguyên vật liệu": {
+        "count": 14,
+        "total_stock": 608575,
+        "total_available": 608575
+      },
+      "Kho hàng hóa": {
+        "count": 543,
+        "total_stock": 361409,
+        "total_available": 361409
+      },
+      "Kho Hồ Chí Minh": {
+        "count": 182,
+        "total_stock": 286810,
+        "total_available": 286810
+      },
+      "KHO SỈ ONLINE HN": {
+        "count": 553,
+        "total_stock": 256589,
+        "total_available": 253832
+      },
+      "Kho ecom HCM": {
+        "count": 341,
+        "total_stock": 238950,
+        "total_available": 238936
+      },
+      "Kho ecom HN": {
+        "count": 428,
+        "total_stock": 232257,
+        "total_available": 232183
+      },
+      "KHO SỈ ONLINE HCM": {
+        "count": 567,
+        "total_stock": 149905,
+        "total_available": 149013
+      },
+      "Kho Hà Nội": {
+        "count": 245,
+        "total_stock": 132037,
+        "total_available": 132037
+      },
+      "KHO ECOM HN": {
+        "count": 226,
+        "total_stock": 96979,
+        "total_available": 96978
+      },
+      "KHO giữ hàng 20% - HN": {
+        "count": 125,
+        "total_stock": 87319,
+        "total_available": 87319
+      },
+      "Kho Tổng Hà Nội -20%": {
+        "count": 99,
+        "total_stock": 85843,
+        "total_available": 85843
+      },
+      "Kho dev": {
+        "count": 112,
+        "total_stock": 82655,
+        "total_available": 82654
+      },
+      "Kho Tổng Hồ Chí Minh-20%": {
+        "count": 136,
+        "total_stock": 58517,
+        "total_available": 58517
+      },
+      "Kho MT HCM": {
+        "count": 89,
+        "total_stock": 51410,
+        "total_available": 51350
+      },
+      "KHO giữ hàng 20% - HCM": {
+        "count": 156,
+        "total_stock": 41143,
+        "total_available": 41143
+      },
+      "Kho Roocare Ecom _HN": {
+        "count": 7,
+        "total_stock": 41100,
+        "total_available": 41100
+      },
+      "Kho Nguyên vật liệu": {
+        "count": 10,
+        "total_stock": 32278,
+        "total_available": 32278
+      },
+      "Kho Roocare": {
+        "count": 15,
+        "total_stock": 28335,
+        "total_available": 28095
+      },
+      "Kho quà tặng": {
+        "count": 34,
+        "total_stock": 26155,
+        "total_available": 26155
+      },
+      "Kho hàng gửi bán": {
+        "count": 509,
+        "total_stock": 23258,
+        "total_available": 23258
+      },
+      "KHO GT HN": {
+        "count": 134,
+        "total_stock": 20078,
+        "total_available": 20078
+      },
+      "Kho đi đường Aura": {
+        "count": 102,
+        "total_stock": 19123,
+        "total_available": 19123
+      },
+      "KHO ECOM HCM": {
+        "count": 151,
+        "total_stock": 17851,
+        "total_available": 17851
+      },
+      "KHO MKT HN": {
+        "count": 123,
+        "total_stock": 17537,
+        "total_available": 17537
+      },
+      "KHO GT HCM": {
+        "count": 173,
+        "total_stock": 16804,
+        "total_available": 16804
+      },
+      "Kho MT HN": {
+        "count": 59,
+        "total_stock": 14469,
+        "total_available": 14457
+      },
+      "Kho đi đường Saka": {
+        "count": 84,
+        "total_stock": 8372,
+        "total_available": 8372
+      },
+      "Kho MKT HN": {
+        "count": 76,
+        "total_stock": 6074,
+        "total_available": 6074
+      },
+      "Kho chờ hàng về HN": {
+        "count": 61,
+        "total_stock": 5360,
+        "total_available": 5360
+      },
+      "KHO ĐI ĐƯỜNG": {
+        "count": 92,
+        "total_stock": 5176,
+        "total_available": 5176
+      },
+      "KHO MKT HCM": {
+        "count": 128,
+        "total_stock": 5078,
+        "total_available": 5076
+      },
+      "KHO VĂN PHÒNG HCM - MKT": {
+        "count": 275,
+        "total_stock": 2659,
+        "total_available": 2659
+      },
+      "Kho chờ hàng về HCM": {
+        "count": 63,
+        "total_stock": 2640,
+        "total_available": 2640
+      },
+      "Kho MKT HCM": {
+        "count": 62,
+        "total_stock": 2290,
+        "total_available": 2290
+      },
+      "Kho đi đường TCR": {
+        "count": 87,
+        "total_stock": 1762,
+        "total_available": 1762
+      },
+      "KHO THANH LÝ HCM": {
+        "count": 111,
+        "total_stock": 1266,
+        "total_available": 1266
+      },
+      "KHO Ecom gửi bán": {
+        "count": 10,
+        "total_stock": 1236,
+        "total_available": 1236
+      },
+      "KHO THANH LÝ HN": {
+        "count": 101,
+        "total_stock": 1177,
+        "total_available": 1177
+      },
+      "Kho Ecom Văn Phòng HCM": {
+        "count": 152,
+        "total_stock": 987,
+        "total_available": 987
+      },
+      "KHO XL HN": {
+        "count": 26,
+        "total_stock": 949,
+        "total_available": 949
+      },
+      "KHO VĂN PHÒNG HCM - ECOM": {
+        "count": 135,
+        "total_stock": 908,
+        "total_available": 908
+      },
+      "Kho Roocare TTC- HN": {
+        "count": 16,
+        "total_stock": 869,
+        "total_available": 869
+      },
+      "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)": {
+        "count": 268,
+        "total_stock": 660,
+        "total_available": 660
+      },
+      "Kho Ecom Văn Phòng HN": {
+        "count": 213,
+        "total_stock": 615,
+        "total_available": 615
+      },
+      "Kho MKT văn phòng HCM": {
+        "count": 59,
+        "total_stock": 499,
+        "total_available": 499
+      },
+      "KHO XL HCM": {
+        "count": 25,
+        "total_stock": 424,
+        "total_available": 424
+      },
+      "KHO MT HCM": {
+        "count": 2,
+        "total_stock": 175,
+        "total_available": 175
+      },
+      "KHO VĂN PHÒNG HN MKT (STUDIO)": {
+        "count": 100,
+        "total_stock": 170,
+        "total_available": 170
+      },
+      "KHO MKT STUDIO HN": {
+        "count": 27,
+        "total_stock": 54,
+        "total_available": 54
+      },
+      "Kho MKT văn phòng HN": {
+        "count": 36,
+        "total_stock": 36,
+        "total_available": 36
+      },
+      "Kho TTC HN": {
+        "count": 5,
+        "total_stock": 9,
+        "total_available": 9
+      },
+      "Chờ huỷ HN": {
+        "count": 4,
+        "total_stock": 4,
+        "total_available": 4
+      },
+      "Kho TTC HCM": {
+        "count": 27,
+        "total_stock": 0,
+        "total_available": 0
+      },
+      "KHO TỔNG": {
+        "count": 22,
+        "total_stock": 0,
+        "total_available": 0
+      },
+      "KHO MT HN": {
+        "count": 4,
+        "total_stock": 0,
+        "total_available": 0
+      },
+      "KHO XL": {
+        "count": 2,
+        "total_stock": 0,
+        "total_available": 0
+      },
+      "Văn phòng HN (phòng S Trang)": {
+        "count": 28,
+        "total_stock": 0,
+        "total_available": 0
+      },
+      "Kho Roocare - Sỉ HN": {
+        "count": 1,
+        "total_stock": 0,
+        "total_available": 0
+      }
+    },
+    "by_store": {
+      "Công ty Cổ phần Tập đoàn TCR Holdings": {
+        "count": 3394,
+        "total_stock": 2863321
+      },
+      "CÔNG TY TNHH XNK VÀ DỊCH VỤ TTC - FRA": {
+        "count": 677,
+        "total_stock": 1173282
+      },
+      "CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ AURA LINK": {
+        "count": 2097,
+        "total_stock": 806676
+      },
+      "CÔNG TY CỔ PHẦN TCR DISTRIBUTING": {
+        "count": 1160,
+        "total_stock": 400796
+      },
+      "CÔNG TY TNHH PHÂN PHỐI SAKA BEAUTY": {
+        "count": 848,
+        "total_stock": 112096
+      },
+      "Cửa hàng Demo": {
+        "count": 112,
+        "total_stock": 82655
+      },
+      "ASTRID - Công ty RooCare": {
+        "count": 30,
+        "total_stock": 70304
+      },
+      "CÔNG TY TNHH PHÂN PHỐI ROOCARE": {
+        "count": 33,
+        "total_stock": 69803
+      }
+    },
+    "by_category": {
+      "Nguyên vật liệu": {
+        "count": 447,
+        "total_stock": 3091643
+      },
+      "Fullsize": {
+        "count": 1708,
+        "total_stock": 424906
+      },
+      "Marvis": {
+        "count": 333,
+        "total_stock": 402738
+      },
+      "Hàng nhập từ MISA (chưa phân loại)": {
+        "count": 214,
+        "total_stock": 213022
+      },
+      "Bodyspray": {
+        "count": 493,
+        "total_stock": 187964
+      },
+      "Armaf": {
+        "count": 1077,
+        "total_stock": 185709
+      },
+      "Deoklear": {
+        "count": 149,
+        "total_stock": 133024
+      },
+      "": {
+        "count": 236,
+        "total_stock": 126667
+      },
+      "Set": {
+        "count": 27,
+        "total_stock": 111764
+      },
+      "Gift": {
+        "count": 539,
+        "total_stock": 88070
+      },
+      "Hetras": {
+        "count": 471,
+        "total_stock": 66140
+      },
+      "DrAlthea": {
+        "count": 275,
+        "total_stock": 65990
+      },
+      "DDVS": {
+        "count": 305,
+        "total_stock": 65651
+      },
+      "Dernedic": {
+        "count": 279,
+        "total_stock": 64447
+      },
+      "Vagisil": {
+        "count": 35,
+        "total_stock": 47431
+      },
+      "Sữa tắm": {
+        "count": 148,
+        "total_stock": 41812
+      },
+      "Kem dưỡng": {
+        "count": 64,
+        "total_stock": 36275
+      },
+      "La rive": {
+        "count": 524,
+        "total_stock": 32978
+      },
+      "Lăn khử mùi": {
+        "count": 225,
+        "total_stock": 31715
+      },
+      "KHAC (CÁC LOẠI HÀNG KHÁC)": {
+        "count": 9,
+        "total_stock": 30135
+      }
+    },
+    "low_stock_count": 2373,
+    "low_stock": [
+      {
+        "sku": "MAUNH111",
+        "product": "SAMPLE ARMAF FOREVER ROSE BLUE MIRAGE 130ML EDP (ARMAF SERIE",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "MAUNH113",
+        "product": "SAMPLE ARMAF FOREVER ROSE MIDNIGHT SULTAN 130ML EDP (ARMAF S",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "MAUNH112",
+        "product": "SAMPLE ARMAF FOREVER ROSE VELVET BLOOM 130ML EDP (ARMAF SERI",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMS70CDN4858",
+        "product": "Armaf travel set CDN W Extrait 70ml + B/S 50ml + Hand cream ",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "MAUXIT1",
+        "product": "Blue homme for men",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100CDN8145",
+        "product": "BODY LOTION ARMAF CDN IMPERIAL 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100CDN8145",
+        "product": "BODY LOTION ARMAF CDN IMPERIAL 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100CDN0637",
+        "product": "BODY LOTION ARMAF CDN MALEKA 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100CDN8138",
+        "product": "BODY LOTION ARMAF CDN UNTOLD 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100CDN8121",
+        "product": "BODY LOTION ARMAF CDN WOMAN 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100YY8190",
+        "product": "BODY LOTION ARMAF DELIGHTS YUMYUM 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100LP8176",
+        "product": "BODY LOTION ARMAF LE PARFAIT AZURE 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100LP8183",
+        "product": "BODY LOTION ARMAF LE PARFAIT MON AMOUR 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100LP8169",
+        "product": "BODY LOTION ARMAF LE PARFAIT PANACHE 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBL100LP8152",
+        "product": "BODY LOTION ARMAF LE PARFAIT POUR FEMME 100ML",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250BH2598",
+        "product": "Body mist Armaf Blue Homme 250ml",
+        "warehouse": "KHO ECOM HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "QTBVS0302",
+        "product": "BVS Doctor Care ban đêm",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "QTBVS0296",
+        "product": "BVS Doctor Care ban ngày",
+        "warehouse": "KHO TỔNG HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250BH2598",
+        "product": "Body mist Armaf Blue Homme 250ml",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250BH2598",
+        "product": "Body mist Armaf Blue Homme 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250BH2598",
+        "product": "Body mist Armaf Blue Homme 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBH30BH2598",
+        "product": "Body mist Armaf Blue homme 30ml",
+        "warehouse": "KHO ECOM HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250CDN4521",
+        "product": "Body mist Armaf Club De Nuit Women 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250CDN4521",
+        "product": "Body mist Armaf Club De Nuit Women 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM30CDN4521",
+        "product": "Body mist Armaf Club De Nuit Women 30ml",
+        "warehouse": "KHO ECOM HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250IU1117",
+        "product": "Body mist Armaf Italiano Uomo 250ml",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250IU1117",
+        "product": "Body mist Armaf Italiano Uomo 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250IU1117",
+        "product": "Body mist Armaf Italiano Uomo 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM30IU1117",
+        "product": "Body mist Armaf Italiano Uomo 30ml",
+        "warehouse": "KHO ECOM HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250LF1327",
+        "product": "Body mist Armaf Le Femme 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250LF1327",
+        "product": "Body mist Armaf Le Femme 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM30LF1327",
+        "product": "Body mist Armaf Le Femme 30ml",
+        "warehouse": "KHO ECOM HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250MF2956",
+        "product": "Body mist Armaf Momento Fleur 250ml",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250MF2956",
+        "product": "Body mist Armaf Momento Fleur 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250MF2956",
+        "product": "Body mist Armaf Momento Fleur 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM30MF2956",
+        "product": "Body mist Armaf Momento Fleur 30ml",
+        "warehouse": "KHO ECOM HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250TH4569",
+        "product": "Body mist Armaf Tag Him 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250TH4569",
+        "product": "Body mist Armaf Tag Him 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM30TH4569",
+        "product": "Body mist Armaf Tag Him 30ml",
+        "warehouse": "KHO ECOM HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250TJ1372",
+        "product": "Body mist Armaf Tres Jour 250ml",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250TJ1372",
+        "product": "Body mist Armaf Tres Jour 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250TJ1372",
+        "product": "Body mist Armaf Tres Jour 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250TN0180",
+        "product": "Body mist Armaf Tres Nuit 250ml",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250TN0180",
+        "product": "Body mist Armaf Tres Nuit 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "MVTB0742",
+        "product": "Bàn chải đánh răng Marvis Toothbrush Soft",
+        "warehouse": "KHO MKT HCM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "QT123",
+        "product": "Bàn chải tre",
+        "warehouse": "KHO MKT HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "AMBM250TN0180",
+        "product": "Body mist Armaf Tres Nuit 250ml",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "QT166",
+        "product": "Bông Tẩy Trang Cotton Cleanic 133 Miếng",
+        "warehouse": "KHO TỔNG HN",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "QT0041",
+        "product": "Bông tẩy trang từ mềm xơ bông, chưa ngâm tẩm mỹ phẩm,đã đóng",
+        "warehouse": "Kho Ecom Văn Phòng HN",
+        "store": "CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ AURA LINK",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      },
+      {
+        "sku": "LTP100100EW5140",
+        "product": "BỘ SẢN PHẨM NƯỚC HOA 100ML & SỮA TẮM 100ML LA RIVE ELEGANT W",
+        "warehouse": "KHO VĂN PHÒNG HCM - ECOM",
+        "store": "Công ty Cổ phần Tập đoàn TCR Holdings",
+        "in_stock": 1,
+        "available": 1,
+        "threshold": 0
+      }
+    ],
+    "sample": [
+      {
+        "sku": "PD1000SETDS4860",
+        "product": "Hương khử mùi phòng HETRAS.PREMIUM DIFFUSER 2EA- DAISY-Set 2 lọ x 500ml",
+        "category": "Hetras",
+        "warehouse": "KHO SỈ ONLINE HN",
+        "store": "SAKA",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "MAUNH111",
+        "product": "SAMPLE ARMAF FOREVER ROSE BLUE MIRAGE 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO TỔNG HN",
+        "store": "HOLDINGS",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "MAUNH111",
+        "product": "SAMPLE ARMAF FOREVER ROSE BLUE MIRAGE 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO ĐI ĐƯỜNG",
+        "store": "HOLDINGS",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "MAUNH111",
+        "product": "SAMPLE ARMAF FOREVER ROSE BLUE MIRAGE 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "MAUNH113",
+        "product": "SAMPLE ARMAF FOREVER ROSE MIDNIGHT SULTAN 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO TỔNG HN",
+        "store": "HOLDINGS",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "MAUNH113",
+        "product": "SAMPLE ARMAF FOREVER ROSE MIDNIGHT SULTAN 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO ĐI ĐƯỜNG",
+        "store": "HOLDINGS",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "MAUNH113",
+        "product": "SAMPLE ARMAF FOREVER ROSE MIDNIGHT SULTAN 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "MAUNH112",
+        "product": "SAMPLE ARMAF FOREVER ROSE VELVET BLOOM 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO TỔNG HN",
+        "store": "HOLDINGS",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "MAUNH112",
+        "product": "SAMPLE ARMAF FOREVER ROSE VELVET BLOOM 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO ĐI ĐƯỜNG",
+        "store": "HOLDINGS",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "MAUNH112",
+        "product": "SAMPLE ARMAF FOREVER ROSE VELVET BLOOM 130ML EDP (ARMAF SERIES)",
+        "category": "Armaf",
+        "warehouse": "KHO VĂN PHÒNG HCM - MKT",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "VT123",
+        "product": "\"Backdrop Vagisil nhỏ KT: 110x240\"",
+        "category": "Nguyên vật liệu",
+        "warehouse": "KHO MKT HN",
+        "store": "HOLDINGS",
+        "in_stock": 2,
+        "available": 2,
+        "sellable": 2
+      },
+      {
+        "sku": "AMS70CDN4858",
+        "product": "Armaf travel set CDN W Extrait 70ml + B/S 50ml + Hand cream 50ml",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 4,
+        "available": 4,
+        "sellable": 4
+      },
+      {
+        "sku": "AMS70CDN4858",
+        "product": "Armaf travel set CDN W Extrait 70ml + B/S 50ml + Hand cream 50ml",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HCM",
+        "store": "HOLDINGS",
+        "in_stock": 27,
+        "available": 27,
+        "sellable": 27
+      },
+      {
+        "sku": "AMS70CDN4858",
+        "product": "Armaf travel set CDN W Extrait 70ml + B/S 50ml + Hand cream 50ml",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "VT029",
+        "product": "Armaf_bục cột xanh lá Limoni",
+        "category": "Nguyên vật liệu",
+        "warehouse": "KHO MKT HCM",
+        "store": "HOLDINGS",
+        "in_stock": 2,
+        "available": 2,
+        "sellable": 2
+      },
+      {
+        "sku": "MAUXIT1",
+        "product": "Blue homme for men",
+        "category": "Armaf",
+        "warehouse": "KHO THANH LÝ HN",
+        "store": "HOLDINGS",
+        "in_stock": 4,
+        "available": 4,
+        "sellable": 4
+      },
+      {
+        "sku": "MAUXIT1",
+        "product": "Blue homme for men",
+        "category": "Armaf",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100CDN8145",
+        "product": "BODY LOTION ARMAF CDN IMPERIAL 100ML",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 8,
+        "available": 8,
+        "sellable": 8
+      },
+      {
+        "sku": "AMBL100CDN8145",
+        "product": "BODY LOTION ARMAF CDN IMPERIAL 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100CDN8145",
+        "product": "BODY LOTION ARMAF CDN IMPERIAL 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100CDN0637",
+        "product": "BODY LOTION ARMAF CDN MALEKA 100ML",
+        "category": "Gift",
+        "warehouse": "Kho dev",
+        "store": "CS01",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "AMBL100CDN0637",
+        "product": "BODY LOTION ARMAF CDN MALEKA 100ML",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 78,
+        "available": 78,
+        "sellable": 78
+      },
+      {
+        "sku": "AMBL100CDN0637",
+        "product": "BODY LOTION ARMAF CDN MALEKA 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100CDN8138",
+        "product": "BODY LOTION ARMAF CDN UNTOLD 100ML",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 9,
+        "available": 9,
+        "sellable": 9
+      },
+      {
+        "sku": "AMBL100CDN8138",
+        "product": "BODY LOTION ARMAF CDN UNTOLD 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100CDN8121",
+        "product": "BODY LOTION ARMAF CDN WOMAN 100ML",
+        "category": "Bodylotion",
+        "warehouse": "Kho dev",
+        "store": "CS01",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "AMBL100CDN8121",
+        "product": "BODY LOTION ARMAF CDN WOMAN 100ML",
+        "category": "Bodylotion",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100YY8190",
+        "product": "BODY LOTION ARMAF DELIGHTS YUMYUM 100ML",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 9,
+        "available": 9,
+        "sellable": 9
+      },
+      {
+        "sku": "AMBL100YY8190",
+        "product": "BODY LOTION ARMAF DELIGHTS YUMYUM 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100LP8176",
+        "product": "BODY LOTION ARMAF LE PARFAIT AZURE 100ML",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 9,
+        "available": 9,
+        "sellable": 9
+      },
+      {
+        "sku": "AMBL100LP8176",
+        "product": "BODY LOTION ARMAF LE PARFAIT AZURE 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100LP8183",
+        "product": "BODY LOTION ARMAF LE PARFAIT MON AMOUR 100ML",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 9,
+        "available": 9,
+        "sellable": 9
+      },
+      {
+        "sku": "AMBL100LP8183",
+        "product": "BODY LOTION ARMAF LE PARFAIT MON AMOUR 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100LP8169",
+        "product": "BODY LOTION ARMAF LE PARFAIT PANACHE 100ML",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 9,
+        "available": 9,
+        "sellable": 9
+      },
+      {
+        "sku": "AMBL100LP8169",
+        "product": "BODY LOTION ARMAF LE PARFAIT PANACHE 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBL100LP8152",
+        "product": "BODY LOTION ARMAF LE PARFAIT POUR FEMME 100ML",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 9,
+        "available": 9,
+        "sellable": 9
+      },
+      {
+        "sku": "AMBL100LP8152",
+        "product": "BODY LOTION ARMAF LE PARFAIT POUR FEMME 100ML",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN MKT (STUDIO)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "AMBM250BH2598",
+        "product": "Body mist Armaf Blue Homme 250ml",
+        "category": "Gift",
+        "warehouse": "Kho dev",
+        "store": "CS01",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "AMBM250BH2598",
+        "product": "Body mist Armaf Blue Homme 250ml",
+        "category": "Gift",
+        "warehouse": "KHO SỈ ONLINE HN",
+        "store": "HOLDINGS",
+        "in_stock": 0,
+        "available": 0,
+        "sellable": 0
+      },
+      {
+        "sku": "AMBM250BH2598",
+        "product": "Body mist Armaf Blue Homme 250ml",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "QTBVS0302",
+        "product": "BVS Doctor Care ban đêm",
+        "category": "Gift",
+        "warehouse": "KHO SỈ ONLINE HN",
+        "store": "HOLDINGS",
+        "in_stock": 42,
+        "available": 42,
+        "sellable": 42
+      },
+      {
+        "sku": "QTBVS0302",
+        "product": "BVS Doctor Care ban đêm",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 59,
+        "available": 59,
+        "sellable": 59
+      },
+      {
+        "sku": "QTBVS0302",
+        "product": "BVS Doctor Care ban đêm",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HCM",
+        "store": "HOLDINGS",
+        "in_stock": 43,
+        "available": 43,
+        "sellable": 43
+      },
+      {
+        "sku": "QTBVS0302",
+        "product": "BVS Doctor Care ban đêm",
+        "category": "Gift",
+        "warehouse": "KHO MKT HN",
+        "store": "HOLDINGS",
+        "in_stock": 200,
+        "available": 200,
+        "sellable": 200
+      },
+      {
+        "sku": "QTBVS0302",
+        "product": "BVS Doctor Care ban đêm",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "QTBVS0296",
+        "product": "BVS Doctor Care ban ngày",
+        "category": "Gift",
+        "warehouse": "KHO TỔNG HN",
+        "store": "HOLDINGS",
+        "in_stock": 1,
+        "available": 1,
+        "sellable": 1
+      },
+      {
+        "sku": "QTBVS0296",
+        "product": "BVS Doctor Care ban ngày",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HN",
+        "store": "HOLDINGS",
+        "in_stock": 187,
+        "available": 187,
+        "sellable": 187
+      },
+      {
+        "sku": "QTBVS0296",
+        "product": "BVS Doctor Care ban ngày",
+        "category": "Gift",
+        "warehouse": "KHO ECOM HCM",
+        "store": "HOLDINGS",
+        "in_stock": 138,
+        "available": 138,
+        "sellable": 138
+      },
+      {
+        "sku": "QTBVS0296",
+        "product": "BVS Doctor Care ban ngày",
+        "category": "Gift",
+        "warehouse": "KHO MKT HN",
+        "store": "HOLDINGS",
+        "in_stock": 2,
+        "available": 2,
+        "sellable": 2
+      },
+      {
+        "sku": "QTBVS0296",
+        "product": "BVS Doctor Care ban ngày",
+        "category": "Gift",
+        "warehouse": "KHO VĂN PHÒNG HN ECOM (LIVESTREAM)",
+        "store": "HOLDINGS",
+        "in_stock": 2,
+        "available": 2,
+        "sellable": 2
+      }
+    ]
+  }
+}

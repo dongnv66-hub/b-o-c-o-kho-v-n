@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "version": "2.5",
+    "version": "3.0",
     "created_at": "2026-11-28T00:00:00+07:00",
-    "last_updated": "2026-11-30T10:30:00+07:00",
+    "last_updated": "2026-12-01T11:00:00+07:00",
     "description": "Master Data Cache — TCR Holdings. So sánh thay đổi & tránh đọc lại file nặng.",
-    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)", "v2.5: 8 file mới mở khóa — Lương AURA (1.22 tỷ CP DN T5-T10), Lương FRA (4.53 tỷ CP DN T1-T10), Hợp đồng (MT 28 KH, GT 28 NPP, Sỉ 29 KH), Marvis Bill+Invoice (56K EUR T10-T11), BC HCNS T10 (140 HC, 10.22% nghỉ), Data NS (141 HC T11, 117 nghỉ YTD), Data lương. Cache file: tcr-department-data-cache.json"]
+    "changelog": ["v1.0: 39 IDs, revenue/ads/salary", "v1.5: HCNS+MuaHang+Si scan", "v2.0: Ecom 28 links mới, Plan targets, Affiliate, 8/8 PB hoàn tất", "v2.1: BC Công nợ unlocked, AR data cached (48 tỷ T11, top 10 KH)", "v2.2: Re-check 25 locked files → 2 unlocked (Tuyển host, QT NV Live), 9 not found (Mua Hàng 6 + HCNS 3), 14 still denied", "v2.3: Re-check 23 files → 4 Mua Hàng unlocked (Công nợ NCC, Hàng về, Forecast, Khung order). 5 'not found' resolved to 'denied'. Total: 51 readable, 19 denied, 0 not found", "v2.4: Nạp Debit Note folder (12 notes, 334tr VND T9-T10). Thêm Kho Vận agent + broker info (Oscar HCM, Mercury HN)", "v2.5: 8 file mới mở khóa — Lương AURA, Lương FRA, Hợp đồng, Marvis Bill+Invoice, BC HCNS T10, Data NS, Data lương", "v3.0: Tích hợp ERP API (erp.tcr.vn). Pull 2,209 SP, 20 thương hiệu, 50 danh mục, 8,351 bản ghi tồn kho (5.58M units). Cache: erp-inventory.json"]
   },
   "sources": {
     "master_listing": {"spreadsheet_id": "1_x5cWEZ9QVOmWqvXW_1DrjxSMZyUc1CQQTH8u6OvTXk", "status": "read", "sheets_count": 8},
@@ -17,6 +17,31 @@
       "gt": {"spreadsheet_id": "1gd5KMNcvFLTfAUh_W1Yb7Wf5oZAICu3UxMHxPnII6JY", "status": "read_partial", "links_scan": "complete", "links_found": 0},
       "mt": {"spreadsheet_id": "16M1BllrYED6zFe91HRsDXDuf49NYGHOKhSEofwWZ1bM", "status": "read", "links_scan": "complete", "links_found": 6, "links_all_known": true},
       "si": {"spreadsheet_id": "1QfGYtYSPOt7PgglhDk9ieDUvCVwKLq9KB8qMXmFVkqo", "status": "read", "links_scan": "complete", "links_found": 23, "links_new_readable": 15}
+    },
+    "erp": {
+      "api_base": "https://tcr-be-prod.fansipanlabs.com/v1",
+      "frontend": "https://erp.tcr.vn",
+      "tenant": "CÔNG TY CỔ PHẦN TCR DISTRIBUTING",
+      "tenant_id": "6a33ce12a4270d463a26bf89",
+      "user_role": "owner",
+      "auth_flow": "POST /auth/identify → POST /auth/login (identifier+password+tenant_id) → Bearer token (900s TTL)",
+      "status": "connected",
+      "last_pull": "2026-12-01",
+      "cache_file": "erp-inventory.json",
+      "endpoints": {
+        "products": {"total": 2209, "pulled": true},
+        "brands": {"total": 20, "pulled": true},
+        "categories": {"total": 50, "pulled": true},
+        "inventory": {"total": 8351, "pulled": true},
+        "orders": {"total": 1722, "pulled": false},
+        "customers": {"available": true, "pulled": false},
+        "suppliers": {"available": true, "pulled": false},
+        "purchase_orders": {"available": true, "pulled": false},
+        "stores": {"total": 10, "names": ["ASTRID", "TCR-DIST", "TTC", "ROOCARE", "SAKA", "AURA", "TTC-FRA", "HOLDINGS", "CS01", "CS02"]},
+        "promotions": {"available": true, "pulled": false},
+        "shipping": {"available": true, "pulled": false}
+      },
+      "pagination": "page_size param (NOT limit), max 50/page"
     },
     "data_spreadsheets": {
       "daily_revenue": {"id": "1n_0q_c4Sx_ODA8rmiPEhkQ-fPzi2CxE51Wld8VIedvc", "status": "read", "extracted": true, "last_read": "2026-11-28"},
@@ -130,6 +155,34 @@
     },
     "mt_customers": {"total": 48, "major": ["Guardian", "Hasaki", "AEON", "Lotte", "Watsons", "Sociolla", "Pharmacity", "Big C", "Tsuruha", "K-Market"]},
     "ecom_teams": {"teams": 7, "seller_accounts": 29, "platforms": ["TikTok", "Shopee", "Lazada"], "affiliate_brands": 7},
+    "erp_inventory": {
+      "source": "erp.tcr.vn API", "last_pull": "2026-12-01", "cache_file": "erp-inventory.json",
+      "products": {"total": 2209, "top_brands": {"Không thương hiệu": 856, "Armaf": 588, "Hetras 12.8": 143, "Khác": 120, "Larive": 68, "Vagisil": 44, "Dernedic": 33, "Dr.Althea": 31, "Proraso": 27}},
+      "brands": 20,
+      "categories": 50,
+      "inventory": {
+        "total_records": 8351,
+        "total_units_in_stock": 5578933,
+        "total_available": 5574880,
+        "low_stock_items": 2373,
+        "top_warehouses": {
+          "KHO TỔNG HCM": {"skus": 526, "units": 1581812},
+          "KHO TỔNG HN": {"skus": 390, "units": 920286},
+          "Kho nguyên vật liệu": {"skus": 14, "units": 608575},
+          "Kho hàng hóa": {"skus": 543, "units": 361409},
+          "Kho Hồ Chí Minh": {"skus": 182, "units": 286810},
+          "KHO SỈ ONLINE HN": {"skus": 553, "units": 256589},
+          "Kho ecom HCM": {"skus": 341, "units": 238950},
+          "Kho ecom HN": {"skus": 428, "units": 232257},
+          "KHO SỈ ONLINE HCM": {"skus": 567, "units": 149905},
+          "Kho Hà Nội": {"skus": 245, "units": 132037}
+        }
+      },
+      "alerts": [
+        {"type": "low_stock", "detail": "2,373 mặt hàng tồn kho thấp (<=10 đơn vị hoặc dưới ngưỡng cảnh báo)"},
+        {"type": "inventory_concentration", "detail": "KHO TỔNG HCM chiếm 28.4% tổng tồn kho (1.58M/5.58M units)"}
+      ]
+    },
     "warehouse": {"source_id": "1MpGfwse-XPEBlhkIZ9aKafD3liut9elbTGdRU9H88Nc", "total_orders": 3628},
     "accounts_receivable": {
       "source_id": "1GKYFnfqhQYNT-DLcXOgNN75isdkBEk9lQE94_Z53DvA",
@@ -205,7 +258,9 @@
       {"type": "high_turnover", "detail": "T08: 15.49% (22 nghỉ), T06: 11.81% (16 nghỉ). TB năm 7.34%. 50% nghỉ dưới 3 tháng thâm niên."},
       {"type": "ecom_overstaffed", "detail": "TMĐT 47 người vs định biên 28 (+19). Cần review headcount."},
       {"type": "urgent_hire", "detail": "TP Ecom tuyển từ 11/8, Brand Mgr từ 18/9 — vẫn trống."},
-      {"type": "mt_high_fees", "detail": "K-Market 34% phí thường xuyên. Big C ~18%. Guardian trưng bày 2→3%."}
+      {"type": "mt_high_fees", "detail": "K-Market 34% phí thường xuyên. Big C ~18%. Guardian trưng bày 2→3%."},
+      {"type": "erp_low_stock", "detail": "2,373 SKU tồn kho thấp trên ERP. Cần kiểm tra bổ sung hàng."},
+      {"type": "erp_inventory_concentration", "detail": "KHO TỔNG HCM: 1.58M units (28.4% tổng). KHO TỔNG HN: 920K units (16.5%)."}
     ]
   },
   "links_registry": {
