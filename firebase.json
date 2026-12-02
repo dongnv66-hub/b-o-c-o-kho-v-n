@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/*.py",
+      "**/*.sh",
+      "**/*.json",
+      "**/*.xlsx",
+      "**/node_modules/**"
+    ]
+  }
+}

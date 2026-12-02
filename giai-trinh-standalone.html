@@ -155,8 +155,9 @@ body{background:var(--bg);color:var(--fg);
   <div id="tab-create" class="scr"><div class="card"><h3>Tao don giai trinh</h3>
     <div class="fg"><label>Loai don</label><select id="req-type"><option value="">-- Chon --</option>
       <option value="late">Den muon</option><option value="early">Ve som</option>
+      <option value="forgot_clock">Quen cham cong</option>
       <option value="absent">Nghi phep</option><option value="unpaid">Nghi khong luong</option>
-      <option value="ot">Tang ca</option><option value="shift">Doi ca</option>
+      <option value="shift">Doi ca</option>
       <option value="other">Khac</option></select></div>
     <div class="dr"><div class="fg"><label>Tu ngay</label><input type="date" id="req-from"></div>
       <div class="fg"><label>Den ngay</label><input type="date" id="req-to"></div></div>
@@ -206,6 +207,35 @@ body{background:var(--bg);color:var(--fg);
       <option value="clarify">Can giai trinh</option><option value="cancelled">Da huy</option></select></div>
     <button class="btn btn-s" onclick="exportExcel()">Tai xuong Excel</button>
   </div></div>
+  <div id="tab-ot" class="scr">
+    <div class="card"><h3>Nhap tang ca</h3>
+      <div class="fg"><label>Ngay lam them</label><input type="date" id="ot-date"></div>
+      <div class="fg" id="ot-emp-wrap"><label>Nhan vien</label><select id="ot-emp"></select></div>
+      <div class="fg"><label>Nhom cong viec</label><select id="ot-workgroup">
+        <option value="thuong">Thong thuong (BM.KV.TC-01)</option>
+        <option value="nang">Nang nhoc (BM.KV.TC-02)</option></select></div>
+      <div class="dr"><div class="fg"><label>Gio bat dau</label><input type="time" id="ot-start" value="17:00"></div>
+        <div class="fg"><label>Gio KT du kien</label><input type="time" id="ot-end-plan" value="20:00"></div></div>
+      <div class="dr"><div class="fg"><label>Gio KT thuc te</label><input type="time" id="ot-end-real" value="20:00"></div>
+        <div class="fg"><label>Nghi giua ca (gio)</label><input type="number" id="ot-break" value="0" min="0" max="4" step="0.5"></div></div>
+      <div class="fg"><label>Noi dung cong viec</label><textarea id="ot-content" placeholder="VD: Nhan hang container, xep hang..."></textarea></div>
+      <div class="fg"><label>Ket qua cong viec</label><input type="text" id="ot-result" placeholder="VD: 500 thung, 3 pallet..."></div>
+      <div class="dr"><div class="fg"><label>So pallet</label><input type="number" id="ot-pallet" value="0" min="0"></div>
+        <div class="fg"><label>So container</label><input type="number" id="ot-container" value="0" min="0"></div></div>
+      <div class="fg"><label>Ghi chu</label><input type="text" id="ot-note" placeholder="Ghi chu them (neu co)"></div>
+      <button class="btn btn-p" id="btn-ot-submit" onclick="submitOT()">Luu tang ca</button>
+    </div>
+    <div class="card"><h3>Danh sach OT</h3>
+      <div class="fr">
+        <input type="month" id="ot-filter-month" onchange="renderOTList()">
+        <select id="ot-filter-emp" onchange="renderOTList()"><option value="all">Tat ca NV</option></select>
+      </div>
+      <div id="ot-list"></div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn btn-s" onclick="exportOTExcel()" style="flex:1">Xuat Phieu TT</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="screen-profile" class="scr">
@@ -293,12 +323,12 @@ window.seedEmployees = async function(){
 
 // ============ APP LOGIC (giong het phien ban Claude) ============
 
-const TL={late:'Đến muộn',early:'Về sớm',absent:'Nghỉ phép',unpaid:'Nghỉ không lương',ot:'Tăng ca',shift:'Đổi ca',other:'Khác'};
+const TL={late:'Đến muộn',early:'Về sớm',forgot_clock:'Quên chấm công',absent:'Nghỉ phép',unpaid:'Nghỉ không lương',shift:'Đổi ca',other:'Khác'};
 const SL={pending:'Chờ QL duyệt',manager_approved:'Chờ HR duyệt',approved:'Đã duyệt',rejected:'Từ chối',cancelled:'Đã huỷ',clarify:'Cần giải trình'};
 const SHL={sang:'Ca sáng',chieu:'Ca chiều',dem:'Ca đêm','hanh-chinh':'Hành chính',all:'Cả ngày'};
 const DEPTS=['Kho TCR HN','Kho HCM','Kho TTC HN'];
 
-let curUser=null,emps=[],reqs=[],unsubs=[],adminPw='123456';
+let curUser=null,emps=[],reqs=[],otRecs=[],unsubs=[],adminPw='123456';
 
 function isAdmin(){return curUser?.type==='admin'}
 function isMgr(){return curUser?.type==='employee'&&curUser.data.role==='manager'}
@@ -373,32 +403,35 @@ function startWatch(){
   unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];
   unsubs.push(db.collection('requests').orderBy('created_at','desc').onSnapshot(
     s=>{reqs=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>console.error(e)));
+  unsubs.push(db.collection('ot_records').orderBy('date','desc').onSnapshot(
+    s=>{otRecs=s.docs.map(d=>({id:d.id,...d.data()}));renderOTList()},e=>console.error(e)));
 }
 
 function setupTabs(){
   const c=document.getElementById('main-tabs');let tabs=[];
   if(!isAdmin()){tabs.push({id:'create',l:'Tao don'},{id:'history',l:'Lich su'})}
   if(canApprove())tabs.push({id:'admin',l:'Duyet don'});
+  if(canApprove())tabs.push({id:'ot',l:'Tang ca'});
   if(isAdmin())tabs.push({id:'emps',l:'Nhan vien'},{id:'export',l:'Xuat Excel'});
   c.innerHTML=tabs.map((t,i)=>`<button class="tab${i===0?' active':''}" onclick="switchTab('${t.id}',this)">${t.l}</button>`).join('');
-  const all=['create','history','admin','emps','export'];
+  const all=['create','history','admin','emps','export','ot'];
   all.forEach(t=>document.getElementById('tab-'+t).classList.remove('active'));
   if(tabs.length){document.getElementById('tab-'+tabs[0].id).classList.add('active');
     if(isAdmin()){const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0');
       document.getElementById('ex-from').value=y+'-'+m+'-01';document.getElementById('ex-to').value=d.toISOString().split('T')[0]}}
-  renderAll();
+  initOTTab();renderAll();
 }
 
 function switchTab(n,btn){
   document.querySelectorAll('#main-tabs .tab').forEach(t=>t.classList.remove('active'));
   btn.classList.add('active');
-  ['create','history','admin','emps','export'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('active',t===n));
+  ['create','history','admin','emps','export','ot'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('active',t===n));
   renderAll();
 }
 
 function renderAll(){
   if(!isAdmin())renderHistory();
-  if(canApprove()){renderAdmin();renderStats()}
+  if(canApprove()){renderAdmin();renderStats();renderOTList()}
   if(isAdmin())renderEmpList();
 }
 
@@ -676,6 +709,243 @@ async function changePw(){
     document.getElementById('old-pw').value='';document.getElementById('new-pw').value='';document.getElementById('cfm-pw').value='';
     toast('Doi mat khau thanh cong','s');
   }catch(e){toast('Loi: '+(e.message||''),'e')}
+}
+
+// ============ OT (Tang Ca) Functions ============
+
+const PHAP_NHAN=[
+  {short:'TCR Distributing',code:'DIS',full:'CONG TY CO PHAN TCR DISTRIBUTING'},
+  {short:'TTC-FRA',code:'FRA',full:'CONG TY TNHH XNK VA DICH VU TTC-FRA'},
+  {short:'HKD Tung',code:'HKDT',full:'HO KINH DOANH TRAN XUAN TUNG 1991'},
+  {short:'TCR Holdings',code:'TCRH',full:'CONG TY CO PHAN TAP DOAN TCR HOLDINGS'},
+  {short:'TTC',code:'TTC',full:'CONG TY TNHH PHAT TRIEN THUONG MAI VA DICH VU TTC'}
+];
+
+const NGAY_LE_2026=['2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-02-19','2026-02-20',
+  '2026-04-26','2026-04-30','2026-05-01','2026-09-01','2026-09-02','2026-11-24'];
+
+function getDayType(dateStr){
+  if(NGAY_LE_2026.includes(dateStr))return 'le';
+  const d=new Date(dateStr);
+  if(d.getDay()===0)return 'nghi';
+  return 'thuong';
+}
+
+function getDayName(dateStr){
+  const days=['Chu nhat','Thu 2','Thu 3','Thu 4','Thu 5','Thu 6','Thu 7'];
+  return days[new Date(dateStr).getDay()];
+}
+
+function getDayTypeLabel(t){return t==='le'?'Ngay le, tet':t==='nghi'?'Ngay nghi tuan':'Ngay thuong'}
+
+function calcOTHours(start,endReal,breakH){
+  if(!start||!endReal)return{total:0,day:0,night:0};
+  const [sh,sm]=start.split(':').map(Number),[eh,em]=endReal.split(':').map(Number);
+  let startMin=sh*60+sm,endMin=eh*60+em;
+  if(endMin<=startMin)endMin+=24*60;
+  const totalMin=endMin-startMin-(breakH||0)*60;
+  if(totalMin<=0)return{total:0,day:0,night:0};
+  let nightMin=0;
+  for(let m=startMin;m<endMin;m++){
+    const h=(m%1440)/60;
+    if(h>=22||h<6)nightMin++;
+  }
+  nightMin=Math.max(0,nightMin-(breakH||0)*30);
+  const dayMin=totalMin-nightMin;
+  return{total:Math.round(totalMin/60*100)/100,day:Math.round(Math.max(0,dayMin)/60*100)/100,night:Math.round(Math.max(0,nightMin)/60*100)/100};
+}
+
+function getMultiplier(dayType,isNight){
+  if(dayType==='thuong')return isNight?195:150;
+  if(dayType==='nghi')return isNight?270:200;
+  return isNight?390:300;
+}
+
+function initOTTab(){
+  if(!canApprove())return;
+  const today=new Date().toISOString().split('T')[0];
+  const otDate=document.getElementById('ot-date');
+  if(otDate)otDate.value=today;
+  const otMonth=document.getElementById('ot-filter-month');
+  if(otMonth)otMonth.value=today.substring(0,7);
+  populateOTEmpSelect();
+}
+
+function populateOTEmpSelect(){
+  const sel=document.getElementById('ot-emp');
+  const fsel=document.getElementById('ot-filter-emp');
+  if(!sel)return;
+  const active=emps.filter(e=>e.active!==false);
+  if(isMgr()&&!isAdmin()){
+    const myRegion=region(curUser.data.dept);
+    const regionEmps=active.filter(e=>region(e.dept)===myRegion);
+    sel.innerHTML=regionEmps.map(e=>`<option value="${e.id}">${esc(e.code)} - ${esc(e.name)}</option>`).join('');
+    if(fsel)fsel.innerHTML='<option value="all">Tat ca NV</option>'+regionEmps.map(e=>`<option value="${e.id}">${esc(e.code)}</option>`).join('');
+  } else {
+    sel.innerHTML=active.map(e=>`<option value="${e.id}">${esc(e.code)} - ${esc(e.name)}</option>`).join('');
+    if(fsel)fsel.innerHTML='<option value="all">Tat ca NV</option>'+active.map(e=>`<option value="${e.id}">${esc(e.code)}</option>`).join('');
+  }
+}
+
+async function submitOT(){
+  const date=document.getElementById('ot-date').value;
+  const empId=document.getElementById('ot-emp').value;
+  const workgroup=document.getElementById('ot-workgroup').value;
+  const start=document.getElementById('ot-start').value;
+  const endPlan=document.getElementById('ot-end-plan').value;
+  const endReal=document.getElementById('ot-end-real').value;
+  const breakH=parseFloat(document.getElementById('ot-break').value)||0;
+  const content=document.getElementById('ot-content').value.trim();
+  const result=document.getElementById('ot-result').value.trim();
+  const pallet=parseInt(document.getElementById('ot-pallet').value)||0;
+  const container=parseInt(document.getElementById('ot-container').value)||0;
+  const note=document.getElementById('ot-note').value.trim();
+
+  if(!date){toast('Chon ngay lam them','e');return}
+  if(!empId){toast('Chon nhan vien','e');return}
+  if(!start||!endReal){toast('Nhap gio bat dau va ket thuc','e');return}
+  if(!content){toast('Nhap noi dung cong viec','e');return}
+
+  const emp=emps.find(e=>e.id===empId);if(!emp)return;
+  const dayType=getDayType(date);
+  const hours=calcOTHours(start,endReal,breakH);
+
+  const btn=document.getElementById('btn-ot-submit');btn.disabled=true;btn.textContent='Dang luu...';
+  try{
+    await db.collection('ot_records').add({
+      date,employee_id:empId,employee_name:emp.name,employee_code:emp.code||'',
+      department:emp.dept,position:emp.position||'',
+      workgroup,day_type:dayType,day_name:getDayName(date),
+      start_time:start,end_plan:endPlan,end_real:endReal,break_hours:breakH,
+      content,result,pallet,container,note,
+      ot_hours:hours.total,day_hours:hours.day,night_hours:hours.night,
+      created_by:isAdmin()?'HR Admin':curUser.data.name,
+      created_at:new Date().toISOString()
+    });
+    document.getElementById('ot-content').value='';
+    document.getElementById('ot-result').value='';
+    document.getElementById('ot-pallet').value='0';
+    document.getElementById('ot-container').value='0';
+    document.getElementById('ot-note').value='';
+    toast('Luu tang ca thanh cong!','s');
+  }catch(e){toast('Loi: '+(e.message||''),'e')}
+  btn.disabled=false;btn.textContent='Luu tang ca';
+}
+
+function renderOTList(){
+  const el=document.getElementById('ot-list');if(!el)return;
+  const monthF=document.getElementById('ot-filter-month')?.value||'';
+  const empF=document.getElementById('ot-filter-emp')?.value||'all';
+  let list=[...otRecs];
+  if(monthF)list=list.filter(r=>r.date&&r.date.startsWith(monthF));
+  if(empF!=='all')list=list.filter(r=>r.employee_id===empF);
+  if(!isMgr()&&!isAdmin())list=[];
+  if(isMgr()&&!isAdmin()){const mr=region(curUser.data.dept);list=list.filter(r=>region(r.department)===mr)}
+
+  if(!list.length){el.innerHTML='<div class="empty">Chua co du lieu tang ca</div>';return}
+
+  const totalH=list.reduce((s,r)=>s+(r.ot_hours||0),0);
+  el.innerHTML=`<div style="padding:8px;background:var(--accent, var(--pl));border-radius:6px;font-size:13px;margin-bottom:8px;text-align:center;font-weight:700">Tong: ${list.length} dong | ${totalH.toFixed(1)} gio OT</div>`
+    +list.map(r=>`<div class="ri"><div class="top">
+    <span class="tp">${esc(r.employee_name)} <span style="font-size:11px;color:var(--muted)">(${esc(r.employee_code)})</span></span>
+    <span style="font-weight:700;color:var(--warning)">${(r.ot_hours||0).toFixed(1)}h</span></div>
+    <div class="meta">${esc(r.date)} ${esc(r.day_name||'')} | ${esc(getDayTypeLabel(r.day_type))} | ${esc(r.start_time)}-${esc(r.end_real)}</div>
+    <div class="reason">${esc(r.content||'')}${r.result?' | KQ: '+esc(r.result):''}</div>
+    ${r.pallet||r.container?'<div class="meta">Pallet: '+(r.pallet||0)+' | Container: '+(r.container||0)+'</div>':''}
+    ${isAdmin()||isMgr()?'<div class="aa"><button class="br" style="flex:0" onclick="deleteOT(\''+r.id+'\')">Xoa</button></div>':''}
+  </div>`).join('');
+}
+
+function deleteOT(id){
+  showActionModal('Xoa dong tang ca','Xac nhan xoa dong tang ca nay?',async()=>{
+    try{await db.collection('ot_records').doc(id).delete();toast('Da xoa','s')}catch(e){toast('Loi: '+(e.message||''),'e')}
+  },false);
+}
+
+function exportOTExcel(){
+  const monthF=document.getElementById('ot-filter-month')?.value||'';
+  const empF=document.getElementById('ot-filter-emp')?.value||'all';
+  let list=[...otRecs];
+  if(monthF)list=list.filter(r=>r.date&&r.date.startsWith(monthF));
+  if(empF!=='all')list=list.filter(r=>r.employee_id===empF);
+  if(isMgr()&&!isAdmin()){const mr=region(curUser.data.dept);list=list.filter(r=>region(r.department)===mr)}
+  if(!list.length){toast('Khong co du lieu de xuat','e');return}
+
+  list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+
+  const grouped={};
+  for(const r of list){
+    const key=r.date||'unknown';
+    if(!grouped[key])grouped[key]=[];
+    grouped[key].push(r);
+  }
+
+  const wb=XLSX.utils.book_new();
+
+  // Sheet 1: Chi tiet nhap lieu (NhapLamThem format)
+  const detailHeader=[
+    ['CHI TIET DON LAM THEM GIO - TCR Holdings'],
+    ['Thang: '+(monthF||'Tat ca')],
+    [],
+    ['STT','Ngay lam them','Thu','Loai ngay','Ma NV','Ho va ten','Vi tri noi bo',
+     'Nhom cong viec','Gio bat dau','Gio KT du kien','Gio KT thuc te','Nghi giua ca (gio)',
+     'Noi dung cong viec','Ket qua cong viec','So pallet','So container','Ghi chu',
+     'So gio OT','Gio ban ngay','Gio ban dem','HS ban ngay','HS ban dem']
+  ];
+  const detailRows=list.map((r,i)=>{
+    const dtLabel=getDayTypeLabel(r.day_type);
+    const mDay=getMultiplier(r.day_type,false);
+    const mNight=getMultiplier(r.day_type,true);
+    return [i+1,r.date||'',r.day_name||'',dtLabel,r.employee_code||'',r.employee_name||'',
+      r.position||'',r.workgroup==='nang'?'Nang nhoc':'Thong thuong',
+      r.start_time||'',r.end_plan||'',r.end_real||'',r.break_hours||0,
+      r.content||'',r.result||'',r.pallet||0,r.container||0,r.note||'',
+      r.ot_hours||0,r.day_hours||0,r.night_hours||0,mDay+'%',mNight+'%'];
+  });
+  const totalRow=['','','','','','','','','','','','','','','','','TONG',
+    list.reduce((s,r)=>s+(r.ot_hours||0),0).toFixed(1),
+    list.reduce((s,r)=>s+(r.day_hours||0),0).toFixed(1),
+    list.reduce((s,r)=>s+(r.night_hours||0),0).toFixed(1),'',''];
+  const detailData=[...detailHeader,...detailRows,totalRow];
+  const ws1=XLSX.utils.aoa_to_sheet(detailData);
+  ws1['!cols']=[{wch:5},{wch:12},{wch:10},{wch:14},{wch:10},{wch:22},{wch:22},{wch:16},
+    {wch:10},{wch:10},{wch:10},{wch:10},{wch:30},{wch:20},{wch:8},{wch:10},{wch:16},
+    {wch:8},{wch:8},{wch:8},{wch:8},{wch:8}];
+  ws1['!merges']=[{s:{r:0,c:0},e:{r:0,c:21}},{s:{r:1,c:0},e:{r:1,c:21}}];
+  XLSX.utils.book_append_sheet(wb,ws1,'NhapLamThem');
+
+  // Sheet 2: Phieu TT (by date)
+  for(const[date,recs] of Object.entries(grouped)){
+    const sheetName='Phieu_'+date.replace(/-/g,'').substring(4);
+    const ph=[
+      ['','','PHIEU DE XUAT LAM THEM GIO'],
+      ['','','Khoi Kho van - Nhom cong viec thong thuong'],
+      [],
+      ['Ngay lam them gio: '+date],
+      [],
+      ['STT','Danh sach tang ca','Gio bat dau','Gio KT du kien','Gio KT thuc te',
+       'So gio tinh tang ca','Ket qua cong viec','NV xac nhan','Ghi chu']
+    ];
+    const pRows=recs.map((r,i)=>[i+1,r.employee_name||'',r.start_time||'',
+      r.end_plan||'',r.end_real||'',(r.ot_hours||0).toFixed(1),
+      r.result||'',r.employee_name||'',r.note||'']);
+    const pTotal=['Tong so gio tang ca','','','','',
+      recs.reduce((s,r)=>s+(r.ot_hours||0),0).toFixed(1),'','',''];
+    ph.push(...pRows,[],pTotal,[],[],
+      ['','Nguoi de xuat','','Quan ly truc tiep','','','Ban HCNS','','Ban Lanh dao']);
+    const ws2=XLSX.utils.aoa_to_sheet(ph);
+    ws2['!cols']=[{wch:5},{wch:22},{wch:10},{wch:12},{wch:12},{wch:12},{wch:20},{wch:16},{wch:14}];
+    ws2['!merges']=[{s:{r:0,c:2},e:{r:0,c:8}},{s:{r:1,c:2},e:{r:1,c:8}}];
+    XLSX.utils.book_append_sheet(wb,ws2,sheetName.substring(0,31));
+  }
+
+  const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const fn='tang-ca-kho-van_'+(monthF||'all')+'.xlsx';
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast('Xuat Phieu TT thanh cong','s');
 }
 
 function doLogout(){
