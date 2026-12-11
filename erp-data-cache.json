@@ -1,32 +1,36 @@
 {
   "_meta": {
-    "version": "1.0",
-    "pulled_at": "2026-12-01",
+    "version": "2.0",
+    "pulled_at": "2026-12-11",
+    "previous_pull": "2026-12-01",
     "source": "ERP API tcr-be-prod.fansipanlabs.com/v1",
-    "tenant": "6a33ce12a4270d463a26bf89",
-    "user": "dong@tcr.vn (owner)"
+    "sync_method": "Playwright request.newContext() API",
+    "tenant": "[see memory]",
+    "user": "[see memory]",
+    "note": "Sync via Playwright request API"
   },
   "stores": {
     "total": 10,
     "active": 8,
     "demo": 2,
     "list": [
-      {"code": "TCR-DIST", "name": "CÔNG TY CỔ PHẦN TCR DISTRIBUTING", "type": "legal_entity"},
-      {"code": "TTC-FRA", "name": "CÔNG TY TNHH XNK VÀ DỊCH VỤ TTC - FRA", "type": "legal_entity"},
-      {"code": "TTC", "name": "CÔNG TY TNHH PHÁT TRIỂN THƯƠNG MẠI VÀ DỊCH VỤ TTC", "type": "legal_entity"},
-      {"code": "ROOCARE", "name": "CÔNG TY TNHH PHÂN PHỐI ROOCARE", "type": "legal_entity"},
-      {"code": "SAKA", "name": "CÔNG TY TNHH PHÂN PHỐI SAKA BEAUTY", "type": "legal_entity"},
-      {"code": "AURA", "name": "CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ AURA LINK", "type": "legal_entity"},
-      {"code": "HOLDINGS", "name": "Công ty Cổ phần Tập đoàn TCR Holdings", "type": "holding"},
-      {"code": "ASTRID", "name": "ASTRID - Công ty RooCare", "type": "brand_entity"},
+      {"code": "TCR-DIST", "name": "CÔNG TY CỔ PHẦN TCR DISTRIBUTING", "id": "6a8da8f04a649cb447d3f8bd", "type": "legal_entity"},
+      {"code": "TTC-FRA", "name": "CÔNG TY TNHH XNK VÀ DỊCH VỤ TTC - FRA", "id": "6a8e38f84a649cb447d3f8de", "type": "legal_entity"},
+      {"code": "TTC", "name": "CÔNG TY TNHH PHÁT TRIỂN THƯƠNG MẠI VÀ DỊCH VỤ TTC", "id": "6a8da9cc4a649cb447d3f8c1", "type": "legal_entity"},
+      {"code": "ROOCARE", "name": "CÔNG TY TNHH PHÂN PHỐI ROOCARE", "id": "6a8da9794a649cb447d3f8bf", "type": "legal_entity"},
+      {"code": "SAKA", "name": "CÔNG TY TNHH PHÂN PHỐI SAKA BEAUTY", "id": "6a44e559dca21ec28aba1ce7", "type": "legal_entity"},
+      {"code": "AURA", "name": "CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ AURA LINK", "id": "6a4e1d969a6d49bfcadbb825", "type": "legal_entity"},
+      {"code": "HOLDINGS", "name": "Công ty Cổ phần Tập đoàn TCR Holdings", "id": "6a919a07c4c5df25f8b06432", "type": "holding"},
+      {"code": "ASTRID", "name": "ASTRID - Công ty RooCare", "id": "6ae9f1a74c3e7c79fa8658c5", "type": "brand_entity"},
       {"code": "CS01", "name": "Cửa hàng Demo", "type": "demo"},
       {"code": "CS02", "name": "Cửa hàng Mỹ phẩm Demo Sỉ", "type": "demo"}
     ]
   },
   "products": {
-    "total": 2209,
+    "total": 2229,
     "brands": 20,
     "categories": 50,
+    "fields": ["_id", "name", "sku", "category_id", "brand_id", "state", "sold_count", "tracking_mode", "variants"],
     "by_brand": {
       "Không thương hiệu": 856,
       "Armaf": 588,
@@ -48,120 +52,167 @@
       "Once": 5,
       "Tigi": 4,
       "Glatika": 3
-    },
-    "top_categories": {
-      "Nguyên vật liệu": 209,
-      "QT (Quà tặng)": 12,
-      "Marvis": 11,
-      "ASTRID": 5,
-      "TP (Thành phẩm)": 2,
-      "Nước tẩy trang": 2,
-      "Kem dưỡng": 2,
-      "SRM": 2
     }
   },
   "orders": {
-    "total": 1723,
-    "pulled_sample": 400,
-    "by_state": {
-      "COMPLETED": 178,
-      "DELIVERING": 148,
-      "CANCELED": 48,
-      "PENDING": 13,
-      "DRAFT": 9,
-      "CONFIRMED": 3,
-      "RETURNED": 1
+    "total": 2307,
+    "date_range": "2026-08-27 → 2026-12-11",
+    "channel": "POS",
+    "by_month": {
+      "2026-08": {"count": 7, "revenue": 0},
+      "2026-09": {"count": 9, "revenue": 10000000},
+      "2026-10": {"count": 44, "revenue": 1270000000},
+      "2026-11": {"count": 1642, "revenue": 50730000000},
+      "2026-12": {"count": 605, "revenue": 11450000000}
     },
-    "by_store": {
-      "TCR Distributing": 144,
-      "Aura Link": 135,
-      "Saka Beauty": 108,
-      "TCR Holdings": 7,
-      "RooCare": 5,
-      "ASTRID": 1
+    "dec_2026": {
+      "total_orders": 605,
+      "total_revenue": 11446751122,
+      "avg_per_day": 1040613738,
+      "by_store": {
+        "TCR DISTRIBUTING": {"count": 275, "revenue": 7752368643},
+        "SAKA BEAUTY": {"count": 196, "revenue": 3587148079},
+        "ROOCARE": {"count": 4, "revenue": 91334400},
+        "ASTRID": {"count": 1, "revenue": 12960000},
+        "TCR Holdings": {"count": 8, "revenue": 2940000},
+        "AURA LINK": {"count": 121, "revenue": 0}
+      },
+      "by_day": {
+        "2026-12-01": {"count": 52, "revenue": 1074225692},
+        "2026-12-02": {"count": 84, "revenue": 1042120796},
+        "2026-12-03": {"count": 68, "revenue": 1175205143},
+        "2026-12-04": {"count": 50, "revenue": 644068860},
+        "2026-12-05": {"count": 28, "revenue": 985322758},
+        "2026-12-06": {"count": 2, "revenue": 0},
+        "2026-12-07": {"count": 72, "revenue": 2698899730},
+        "2026-12-08": {"count": 70, "revenue": 824370372},
+        "2026-12-09": {"count": 101, "revenue": 1323487696},
+        "2026-12-10": {"count": 63, "revenue": 1373690254},
+        "2026-12-11": {"count": 15, "revenue": 305359821}
+      },
+      "top_customers": [
+        {"name": "BB PERFUME", "orders": 18, "revenue": 1682966036},
+        {"name": "BEAUTY MALL VIỆT NAM", "orders": 3, "revenue": 972957834},
+        {"name": "LIÊN Á CHÂU", "orders": 6, "revenue": 793668318},
+        {"name": "WATSONS VIỆT NAM", "orders": 4, "revenue": 718384060},
+        {"name": "HT COP", "orders": 2, "revenue": 293932219},
+        {"name": "KOJI PHAN THIẾT", "orders": 5, "revenue": 249667864},
+        {"name": "Thiều Huyền My", "orders": 4, "revenue": 247096164},
+        {"name": "Nguyễn Thị Kim Thanh", "orders": 11, "revenue": 228537183},
+        {"name": "DDHG GLOBAL", "orders": 2, "revenue": 213982962},
+        {"name": "DỊCH VỤ EB", "orders": 5, "revenue": 206111400}
+      ]
     },
-    "completion_rate_pct": 44.5,
-    "in_transit_pct": 37.0,
-    "cancel_rate_pct": 12.0
-  },
-  "customers": {
-    "total_estimated": 4700,
-    "pulled_sample": 400,
-    "types": {
-      "ecom": "Khách hàng Ecom (mã ECOM + SĐT)",
-      "b2b": "Doanh nghiệp/HKD (mã TTC/KH + tên công ty)",
-      "individual": "Cá nhân"
-    },
-    "sample_notable": [
-      "CÔNG TY CỔ PHẦN DƯỢC PHẨM FPT LONG CHÂU",
-      "CÔNG TY TNHH ZALO PLATFORMS",
-      "Shopee",
-      "Hasaki",
-      "Guardian"
-    ]
-  },
-  "suppliers": {
-    "total_estimated": 2500,
-    "pulled_sample": 200,
-    "types": {
-      "banks": ["Ngân hàng Vietcombank (NCC0531/NCC1331)"],
-      "logistics": ["CÔNG TY CỔ PHẦN GIAO HÀNG VIỆT TÍN", "TỔNG CÔNG TY HÀNG KHÔNG VIỆT NAM", "CÔNG TY TNHH ALISPED VIỆT NAM"],
-      "packaging": ["CÔNG TY TNHH DỊCH VỤ IN ẤN SƠN ANH", "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI BAO BÌ THÀNH TIẾN"],
-      "retail_partners": ["CÔNG TY CỔ PHẦN DƯỢC PHẨM FPT LONG CHÂU", "CÔNG TY TNHH NỆM THẮNG LỢI"],
-      "tech_services": ["CÔNG TY CỔ PHẦN SALEWORK", "CÔNG TY TNHH ZALO PLATFORMS", "CÔNG TY TNHH GIẢI PHÁP CÔNG NGHỆ TÂY NAM NHT"],
-      "insurance": ["CÔNG TY BẢO HIỂM PJICO HÀ NỘI"],
-      "trade_partners": ["Shopee", "CÔNG TY TNHH ĐẦU TƯ VÀ PHÁT TRIỂN NGỌC ĐẠI DƯƠNG", "CÔNG TY TNHH DỊCH VỤ THƯƠNG MẠI VÀ XNK ANH VIỆT"]
-    },
-    "amis_branches": ["Công ty TNHH XNK và Dịch vụ TTC-FRA", "CÔNG TY CỔ PHẦN TCR DISTRIBUTING", "CÔNG TY TNHH PHÂN PHỐI ROOCARE"]
-  },
-  "purchase_orders": {
-    "total": 29,
-    "by_status": {
-      "invoiced": 13,
-      "confirmed": 9,
-      "cancelled": 6,
-      "draft": 1
-    },
-    "currencies": ["USD", "EUR", "VND"],
-    "recent": [
-      {"code": "PO-2026-000025", "status": "confirmed", "total": 60928.59, "currency": "USD", "date": "2026-11-30"},
-      {"code": "PO-2026-000024", "status": "confirmed", "total": 18355.56, "currency": "EUR", "date": "2026-11-30"}
-    ]
-  },
-  "inventory": {
-    "total_records": 8351,
-    "total_units": 5578933,
-    "total_available": 5574880,
-    "low_stock_skus": 2373,
-    "warehouses": {
-      "KHO TỔNG HCM": {"skus": 526, "units": 1581812},
-      "KHO TỔNG HN": {"skus": 390, "units": 920286},
-      "Kho nguyên vật liệu": {"skus": 14, "units": 608575},
-      "Kho hàng hóa": {"skus": 543, "units": 361409},
-      "Kho Hồ Chí Minh": {"skus": 182, "units": 286810},
-      "KHO SỈ ONLINE HN": {"skus": 553, "units": 256589},
-      "Kho ecom HCM": {"skus": 341, "units": 238950},
-      "Kho ecom HN": {"skus": 428, "units": 232257},
-      "KHO SỈ ONLINE HCM": {"skus": 567, "units": 149905},
-      "Kho Hà Nội": {"skus": 245, "units": 132037}
-    },
-    "warehouse_types": {
-      "tong_kho": ["KHO TỔNG HCM", "KHO TỔNG HN"],
-      "ecom": ["Kho ecom HCM", "Kho ecom HN"],
-      "si_online": ["KHO SỈ ONLINE HN", "KHO SỈ ONLINE HCM"],
-      "regional": ["Kho Hồ Chí Minh", "Kho Hà Nội"],
-      "material": ["Kho nguyên vật liệu", "Kho hàng hóa"]
+    "nov_2026": {
+      "total_orders": 1642,
+      "total_revenue": 50729737718,
+      "by_store": {
+        "TCR DISTRIBUTING": {"count": 740, "revenue": 38595348419},
+        "SAKA BEAUTY": {"count": 511, "revenue": 10324310954},
+        "TCR Holdings": {"count": 60, "revenue": 990113096},
+        "ROOCARE": {"count": 27, "revenue": 579202406},
+        "ASTRID": {"count": 11, "revenue": 228754843},
+        "Demo": {"count": 7, "revenue": 7008000},
+        "AURA LINK": {"count": 286, "revenue": 5000000}
+      }
     }
   },
-  "api_endpoints": {
-    "working": ["products", "brands", "categories", "orders", "customers", "suppliers", "purchase-orders", "inventory", "inventory/movements", "promotions", "shipping", "stores"],
-    "not_found": ["stock-transfers", "stock-adjustments", "receipts", "payments", "warehouses", "channels", "ecom/shops", "crm/contacts"],
-    "auth": {
-      "identify": "POST /auth/identify",
-      "login": "POST /auth/login (identifier + password + tenant_id)",
-      "token_ttl": "900s (15 min)",
-      "me": "GET /auth/me (requires x-tenant-id header)"
+  "customers": {
+    "total": 5000,
+    "note": "5000+ (hit pagination limit page 50, page 51 còn 72 records)"
+  },
+  "suppliers": {
+    "total": 1000,
+    "note": "1000+ (hit pagination limit page 50, còn tiếp)"
+  },
+  "purchase_orders": {
+    "total": 32,
+    "fields": ["code", "supplier_id", "store_id", "purchase_type", "currency", "items", "total", "status"]
+  },
+  "inventory": {
+    "total_records": 8717,
+    "data_date": "2026-12-09",
+    "fetched_records": 8674,
+    "total_units_all": 5632930,
+    "excluded_warehouses": ["Kho hàng hóa", "Kho hàng gửi bán"],
+    "total_units_excluded": 414652,
+    "total_units_active": 5218278,
+    "rule": "LUÔN loại trừ Kho hàng hóa và Kho hàng gửi bán khỏi mọi tính toán giá trị tồn kho",
+    "by_warehouse_top15": {
+      "KHO TỔNG HCM": {"skus": 569, "units": 1671314},
+      "KHO TỔNG HN": {"skus": 401, "units": 970134},
+      "Kho nguyên vật liệu": {"skus": 14, "units": 608575},
+      "Kho Hồ Chí Minh": {"skus": 182, "units": 286810},
+      "KHO SỈ ONLINE HN": {"skus": 559, "units": 237602},
+      "Kho ecom HCM": {"skus": 368, "units": 234973},
+      "Kho ecom HN": {"skus": 436, "units": 187921},
+      "KHO SỈ ONLINE HCM": {"skus": 600, "units": 148198},
+      "Kho Hà Nội": {"skus": 245, "units": 132037},
+      "Kho Tổng Hà Nội -20%": {"skus": 99, "units": 85408},
+      "KHO giữ hàng 20% - HN": {"skus": 128, "units": 83976},
+      "Kho dev": {"skus": 112, "units": 82655},
+      "KHO ECOM HN": {"skus": 227, "units": 67624},
+      "Kho Tổng HCM -20%": {"skus": 136, "units": 57197},
+      "Kho MT HCM": {"skus": 91, "units": 41984}
     },
-    "pagination": "page=N (20 items/page default, no limit/page_size param)"
+    "by_store": {
+      "TCR Holdings": {"skus": 3359, "units": 2872850},
+      "TTC-FRA": {"skus": 677, "units": 1171527},
+      "AURA LINK": {"skus": 1548, "units": 573306},
+      "TCR DISTRIBUTING": {"skus": 1029, "units": 286915},
+      "SAKA BEAUTY": {"skus": 803, "units": 94470},
+      "Demo": {"skus": 113, "units": 82655},
+      "ASTRID": {"skus": 30, "units": 69872},
+      "ROOCARE": {"skus": 33, "units": 66683}
+    },
+    "by_category_top10": {
+      "Nguyên vật liệu": 3052809,
+      "Marvis": 359384,
+      "Fullsize": 333840,
+      "MISA (chưa PL)": 205742,
+      "Bodyspray": 180109,
+      "Armaf": 167898,
+      "Deoklear": 128116,
+      "Set": 111708,
+      "Gift": 86036,
+      "Hetras": 70776
+    },
+    "fields": ["product_id", "variant_id", "sku", "product_name", "category", "warehouse_name", "store_name", "unit_in_stock", "available_quantity", "sellable_quantity"]
+  },
+  "users": {
+    "total": 155
+  },
+  "api_endpoints": {
+    "working": ["products", "categories", "orders", "customers", "suppliers", "purchase-orders", "inventory", "stores", "users", "roles", "promotions"],
+    "not_found": ["stock-transfers", "stock-adjustments", "receipts", "payments", "warehouses", "reports/revenue", "reports/sales", "dashboard", "analytics", "debts", "accounting", "invoices"],
+    "auth": {
+      "login": "POST /v1/auth/login",
+      "token_path": "data.tokens.access_token",
+      "token_ttl": "900s",
+      "token_type": "Bearer"
+    },
+    "pagination": {
+      "products": "page + page_size (NOT limit)",
+      "orders": "page + page_size",
+      "customers": "page + limit",
+      "suppliers": "page (20/page)",
+      "inventory": "page + page_size",
+      "default": "20 items/page"
+    }
+  },
+  "raw_data_files": {
+    "location": "scratchpad/",
+    "files": {
+      "erp_cache_20261211.json": "48.7 MB - Full cache tất cả dữ liệu",
+      "erp_orders_all.json": "29.3 MB - 2307 đơn hàng đầy đủ",
+      "erp_customers_all.json": "17.0 MB - 5000 khách hàng",
+      "erp_inventory_full.json": "11.2 MB - 8674 tồn kho (Dec 9)",
+      "erp_products_all.json": "2.2 MB - 2229 sản phẩm",
+      "erp_suppliers_all.json": "2.2 MB - 1000 NCC",
+      "erp_purchase_orders_all.json": "0.6 MB - 32 PO",
+      "erp_stores_latest.json": "11.5 KB - 10 cửa hàng",
+      "erp_categories.json": "35.4 KB - 50 danh mục",
+      "erp_users.json": "48.0 KB - 155 users"
+    }
   }
 }
