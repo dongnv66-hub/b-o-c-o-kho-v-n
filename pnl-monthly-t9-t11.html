@@ -1,0 +1,290 @@
+<title>P&L T9-T10-T11/2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root {
+    --bg:#f8f9fa;--bg2:#fff;--bg3:#f0f2f5;
+    --fg:#1a1a2e;--fg2:#4a4a6a;--fg3:#8888a0;
+    --accent:#2563eb;--green:#059669;--green-bg:#ecfdf5;
+    --red:#dc2626;--red-bg:#fef2f2;--orange:#d97706;--orange-bg:#fffbeb;
+    --blue:#2563eb;--blue-bg:#eff6ff;--purple:#7c3aed;--purple-bg:#f5f3ff;
+    --border:#e2e8f0;--shadow:rgba(0,0,0,.06);
+  }
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;
+    --fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;
+    --accent:#60a5fa;--green:#34d399;--green-bg:#064e3b;
+    --red:#f87171;--red-bg:#450a0a;--orange:#fbbf24;--orange-bg:#451a03;
+    --blue:#60a5fa;--blue-bg:#172554;--purple:#a78bfa;--purple-bg:#2e1065;
+    --border:#334155;--shadow:rgba(0,0,0,.3);color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;
+    --fg:#f1f5f9;--fg2:#94a3b8;--fg3:#64748b;
+    --accent:#60a5fa;--green:#34d399;--green-bg:#064e3b;
+    --red:#f87171;--red-bg:#450a0a;--orange:#fbbf24;--orange-bg:#451a03;
+    --blue:#60a5fa;--blue-bg:#172554;--purple:#a78bfa;--purple-bg:#2e1065;
+    --border:#334155;--shadow:rgba(0,0,0,.3);color-scheme:dark;
+  }
+  body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+    max-width:1200px;margin:0 auto;padding-block:24px 48px;}
+  h1{font-size:1.4rem;font-weight:700;margin:0 0 4px}
+  .sub{color:var(--fg2);font-size:.85rem;margin-bottom:20px}
+  .tabs{display:flex;gap:8px;margin-bottom:20px}
+  .tab{padding:6px 16px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;border:2px solid var(--border);background:var(--bg2);color:var(--fg2);transition:.15s}
+  .tab.active{border-color:var(--accent);color:var(--accent);background:var(--blue-bg)}
+  .panel{display:none}.panel.active{display:block}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px var(--shadow);margin-bottom:16px}
+  .section-title{font-size:1rem;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .badge{display:inline-block;font-size:.65rem;font-weight:600;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+  .badge-b2b{background:var(--blue-bg);color:var(--blue)}
+  .badge-b2c{background:var(--purple-bg);color:var(--purple)}
+  table{width:100%;border-collapse:collapse;font-size:.82rem}
+  th{text-align:left;font-weight:600;color:var(--fg3);padding:7px 8px;border-bottom:2px solid var(--border);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+  td{padding:7px 8px;border-bottom:1px solid var(--border)}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .row-total{font-weight:700;background:var(--bg3)}
+  .row-total td{border-top:2px solid var(--border)}
+  .up{color:var(--green)}.down{color:var(--red)}
+  .chip{display:inline-block;font-size:.7rem;font-weight:600;padding:1px 6px;border-radius:4px}
+  .chip-up{background:var(--green-bg);color:var(--green)}
+  .chip-down{background:var(--red-bg);color:var(--red)}
+  .chart-wrap{position:relative;height:300px}
+  @media(max-width:700px){.chart-wrap{height:220px}}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.two-col{grid-template-columns:1fr}}
+  .insight{border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:10px 14px;font-size:.82rem;margin-bottom:10px;background:var(--orange-bg)}
+  .insight-good{background:var(--green-bg);border-left-color:var(--green)}
+  .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+  .kpi{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+  .kpi-label{font-size:.7rem;color:var(--fg3);text-transform:uppercase;letter-spacing:.04em}
+  .kpi-val{font-size:1.3rem;font-weight:700;line-height:1.3}
+  .kpi-delta{font-size:.72rem;margin-top:2px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<h1>P&L T9 &ndash; T10 &ndash; T11/2026</h1>
+<p class="sub">So sánh theo tháng &mdash; B2B (Sỉ+MT+GT) &amp; B2C (Ecom)</p>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('b2b')">B2B Sỉ+MT+GT</div>
+  <div class="tab" onclick="switchTab('b2c')">B2C Ecom</div>
+  <div class="tab" onclick="switchTab('total')">Tổng hợp</div>
+</div>
+
+<!-- ===== B2B PANEL ===== -->
+<div class="panel active" id="p-b2b">
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-label">DT T11</div><div class="kpi-val" style="color:var(--blue)">43.05 tỷ</div><div class="kpi-delta up">+3.1% vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">LN gộp T11</div><div class="kpi-val" style="color:var(--green)">12.30 tỷ</div><div class="kpi-delta up">+7.8% vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">Biên gộp T11</div><div class="kpi-val">28.56%</div><div class="kpi-delta up">+1.24pp vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">Hàng tặng T11</div><div class="kpi-val" style="color:var(--orange)">0.41 tỷ</div><div class="kpi-delta up">-33% vs T10</div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="badge badge-b2b">B2B</span> P&L 3 tháng</div>
+    <table>
+      <thead><tr><th>Chỉ tiêu</th><th class="num">T9</th><th class="num">T10</th><th class="num">T11</th><th class="num">T11 vs T10</th><th class="num">T11 vs T9</th></tr></thead>
+      <tbody>
+        <tr><td>Doanh thu</td><td class="num">37.77</td><td class="num">41.74</td><td class="num"><strong>43.05</strong></td><td class="num"><span class="chip chip-up">+3.1%</span></td><td class="num"><span class="chip chip-up">+14.0%</span></td></tr>
+        <tr><td>Giá vốn hàng bán</td><td class="num">26.33</td><td class="num">29.72</td><td class="num">30.34</td><td class="num">+2.1%</td><td class="num">+15.2%</td></tr>
+        <tr><td style="padding-left:20px;color:var(--fg2)">GV hàng tặng</td><td class="num">0.13</td><td class="num">0.61</td><td class="num">0.41</td><td class="num"><span class="chip chip-up">&minus;33%</span></td><td class="num"><span class="chip chip-down">+216%</span></td></tr>
+        <tr><td>Tổng giá vốn</td><td class="num">26.46</td><td class="num">30.34</td><td class="num">30.75</td><td class="num">+1.4%</td><td class="num">+16.2%</td></tr>
+        <tr class="row-total"><td><strong>Lợi nhuận gộp</strong></td><td class="num"><strong>11.31</strong></td><td class="num"><strong>11.40</strong></td><td class="num"><strong>12.30</strong></td><td class="num"><span class="chip chip-up">+7.8%</span></td><td class="num"><span class="chip chip-up">+8.7%</span></td></tr>
+        <tr class="row-total"><td><strong>Biên gộp</strong></td><td class="num"><strong>29.94%</strong></td><td class="num"><strong>27.32%</strong></td><td class="num"><strong>28.56%</strong></td><td class="num up">+1.24pp</td><td class="num down">&minus;1.38pp</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Doanh thu B2B theo nhãn (tỷ đồng)</div>
+    <table>
+      <thead><tr><th>Nhãn</th><th class="num">T9</th><th class="num">T10</th><th class="num">T11</th><th class="num">T11 vs T10</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Armaf</strong></td><td class="num">12.08</td><td class="num">17.85</td><td class="num"><strong>20.70</strong></td><td class="num"><span class="chip chip-up">+16.0%</span></td></tr>
+        <tr><td><strong>Marvis</strong></td><td class="num">13.97</td><td class="num">12.69</td><td class="num"><strong>12.30</strong></td><td class="num"><span class="chip chip-down">&minus;3.1%</span></td></tr>
+        <tr><td>Dr.Althea</td><td class="num">5.70</td><td class="num">2.23</td><td class="num">3.55</td><td class="num"><span class="chip chip-up">+59.3%</span></td></tr>
+        <tr><td>Hetras</td><td class="num">1.81</td><td class="num">4.03</td><td class="num">2.17</td><td class="num"><span class="chip chip-down">&minus;46.1%</span></td></tr>
+        <tr><td>La rive</td><td class="num">2.86</td><td class="num">3.03</td><td class="num">1.24</td><td class="num"><span class="chip chip-down">&minus;59.0%</span></td></tr>
+        <tr><td>DeoKlear</td><td class="num">0.42</td><td class="num">0.61</td><td class="num">0.54</td><td class="num"><span class="chip chip-down">&minus;11.9%</span></td></tr>
+        <tr><td>Vagisil</td><td class="num">0.67</td><td class="num">0.78</td><td class="num">0.56</td><td class="num"><span class="chip chip-down">&minus;28.1%</span></td></tr>
+        <tr><td>Dermedic</td><td class="num">0.27</td><td class="num">0.42</td><td class="num">1.30</td><td class="num"><span class="chip chip-up">+214%</span></td></tr>
+        <tr class="row-total"><td><strong>Tổng B2B</strong></td><td class="num"><strong>37.77</strong></td><td class="num"><strong>41.74</strong></td><td class="num"><strong>43.05</strong></td><td class="num"><span class="chip chip-up">+3.1%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card"><div class="chart-wrap"><canvas id="ch-b2b"></canvas></div></div>
+
+  <div class="insight-good">
+    <strong>DT B2B tăng 3 tháng liên tiếp</strong>: T9 37.8 → T10 41.7 → T11 43.0 tỷ. Armaf là động lực chính (+71% từ T9).
+  </div>
+  <div class="insight">
+    <strong>Biên gộp T10 sụt mạnh (27.3%)</strong> do hàng tặng tăng vọt 0.61 tỷ (5x T9). T11 phục hồi 28.6% nhưng vẫn thấp hơn T9 (29.9%).
+  </div>
+  <div class="insight">
+    <strong>Marvis giảm dần</strong>: T9 14.0 → T10 12.7 → T11 12.3 tỷ (&minus;12% trong 2 tháng). Cần kiểm tra nguyên nhân.
+  </div>
+  <div class="insight">
+    <strong>Hetras &amp; La rive biến động lớn</strong>: Hetras T10 tăng vọt 4.0 tỷ rồi giảm 2.2. La rive T11 giảm 59%. Có thể do đơn hàng lớn không đều.
+  </div>
+</div>
+
+<!-- ===== B2C PANEL ===== -->
+<div class="panel" id="p-b2c">
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-label">DT T11</div><div class="kpi-val" style="color:var(--purple)">24.12 tỷ</div><div class="kpi-delta down">&minus;2.2% vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">LN gộp T11</div><div class="kpi-val" style="color:var(--green)">15.24 tỷ</div><div class="kpi-delta down">&minus;2.8% vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">Biên gộp T11</div><div class="kpi-val">63.18%</div><div class="kpi-delta down">&minus;0.39pp vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">Chi phí T11</div><div class="kpi-val" style="color:var(--orange)">13.26 tỷ</div><div class="kpi-delta">54.96% DT</div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="badge badge-b2c">B2C</span> P&L 3 tháng</div>
+    <table>
+      <thead><tr><th>Chỉ tiêu</th><th class="num">T9</th><th class="num">T10</th><th class="num">T11</th><th class="num">T11 vs T10</th><th class="num">T11 vs T9</th></tr></thead>
+      <tbody>
+        <tr><td>Doanh thu</td><td class="num">22.38</td><td class="num">24.67</td><td class="num"><strong>24.12</strong></td><td class="num"><span class="chip chip-down">&minus;2.2%</span></td><td class="num"><span class="chip chip-up">+7.8%</span></td></tr>
+        <tr><td>Giá vốn hàng bán</td><td class="num">7.94</td><td class="num">8.53</td><td class="num">8.58</td><td class="num">+0.6%</td><td class="num">+8.0%</td></tr>
+        <tr><td style="padding-left:20px;color:var(--fg2)">GV hàng tặng</td><td class="num">0.49</td><td class="num">0.46</td><td class="num">0.30</td><td class="num"><span class="chip chip-up">&minus;35%</span></td><td class="num"><span class="chip chip-up">&minus;39%</span></td></tr>
+        <tr><td>Tổng giá vốn</td><td class="num">8.43</td><td class="num">8.99</td><td class="num">8.88</td><td class="num">&minus;1.2%</td><td class="num">+5.3%</td></tr>
+        <tr class="row-total"><td><strong>Lợi nhuận gộp</strong></td><td class="num"><strong>13.94</strong></td><td class="num"><strong>15.68</strong></td><td class="num"><strong>15.24</strong></td><td class="num"><span class="chip chip-down">&minus;2.8%</span></td><td class="num"><span class="chip chip-up">+9.3%</span></td></tr>
+        <tr class="row-total"><td><strong>Biên gộp</strong></td><td class="num"><strong>62.31%</strong></td><td class="num"><strong>63.57%</strong></td><td class="num"><strong>63.18%</strong></td><td class="num down">&minus;0.39pp</td><td class="num up">+0.87pp</td></tr>
+        <tr><td>Chi phí (ước tính)</td><td class="num" style="color:var(--fg3)">&mdash;</td><td class="num">~13.59</td><td class="num">13.26</td><td class="num">&minus;2.4%</td><td class="num">&mdash;</td></tr>
+        <tr class="row-total"><td><strong>LN trước thu nhập khác</strong></td><td class="num" style="color:var(--fg3)">&mdash;</td><td class="num"><strong>~2.10</strong></td><td class="num"><strong>1.98</strong></td><td class="num"><span class="chip chip-down">&minus;5.4%</span></td><td class="num">&mdash;</td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:.72rem;color:var(--fg3);margin-top:8px">* Chi phí T10 ước tính từ % thay đổi biên trong P&L_B2C. T9 chưa có dữ liệu chi phí tách riêng.</div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Doanh thu B2C theo nhãn (tỷ đồng)</div>
+    <table>
+      <thead><tr><th>Nhãn</th><th class="num">T9</th><th class="num">T10</th><th class="num">T11</th><th class="num">T11 vs T10</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Armaf</strong></td><td class="num">10.74</td><td class="num">11.52</td><td class="num"><strong>11.10</strong></td><td class="num"><span class="chip chip-down">&minus;3.6%</span></td></tr>
+        <tr><td><strong>Marvis</strong></td><td class="num">5.25</td><td class="num">6.26</td><td class="num"><strong>5.91</strong></td><td class="num"><span class="chip chip-down">&minus;5.7%</span></td></tr>
+        <tr><td><strong>Vagisil</strong></td><td class="num">4.43</td><td class="num">4.76</td><td class="num"><strong>4.10</strong></td><td class="num"><span class="chip chip-down">&minus;13.9%</span></td></tr>
+        <tr><td>Hetras</td><td class="num">0.91</td><td class="num">0.86</td><td class="num">1.23</td><td class="num"><span class="chip chip-up">+43.2%</span></td></tr>
+        <tr><td>Althea</td><td class="num">0.58</td><td class="num">0.61</td><td class="num">1.08</td><td class="num"><span class="chip chip-up">+77.1%</span></td></tr>
+        <tr><td>La rive</td><td class="num">0.23</td><td class="num">0.25</td><td class="num">0.11</td><td class="num"><span class="chip chip-down">&minus;55.7%</span></td></tr>
+        <tr><td>Khác</td><td class="num">0.23</td><td class="num">0.40</td><td class="num">0.59</td><td class="num"><span class="chip chip-up">+49.0%</span></td></tr>
+        <tr class="row-total"><td><strong>Tổng B2C</strong></td><td class="num"><strong>22.38</strong></td><td class="num"><strong>24.67</strong></td><td class="num"><strong>24.12</strong></td><td class="num"><span class="chip chip-down">&minus;2.2%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Chi phí B2C tháng 11 (% doanh thu)</div>
+    <table>
+      <thead><tr><th>Khoản mục</th><th class="num">T11 (tỷ)</th><th class="num">T11 %DT</th><th class="num">Δ vs T10 (pp)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Phí sàn TMĐT</strong></td><td class="num"><strong>6.99</strong></td><td class="num">28.97%</td><td class="num"><span class="chip chip-up">&minus;0.47</span></td></tr>
+        <tr><td style="padding-left:20px">Phí thanh toán</td><td class="num">1.16</td><td class="num">4.83%</td><td class="num">&minus;0.29</td></tr>
+        <tr><td style="padding-left:20px">Hoa hồng sàn</td><td class="num">4.45</td><td class="num">18.46%</td><td class="num">&minus;0.20</td></tr>
+        <tr><td style="padding-left:20px">Voucher extra</td><td class="num">1.37</td><td class="num">5.69%</td><td class="num">+0.02</td></tr>
+        <tr><td><strong>Affiliate / KOC / KOL</strong></td><td class="num"><strong>3.24</strong></td><td class="num">13.43%</td><td class="num"><span class="chip chip-down">+0.10</span></td></tr>
+        <tr><td><strong>Ads inhouse</strong></td><td class="num"><strong>1.27</strong></td><td class="num">5.27%</td><td class="num"><span class="chip chip-down">+0.25</span></td></tr>
+        <tr><td>Seeding/MKT/Sample</td><td class="num">1.80</td><td class="num">7.47%</td><td class="num">&minus;0.22</td></tr>
+        <tr><td>Lương thưởng Ecom</td><td class="num">0.33</td><td class="num">1.35%</td><td class="num">&minus;0.06</td></tr>
+        <tr class="row-total"><td><strong>Tổng chi phí</strong></td><td class="num"><strong>13.26</strong></td><td class="num"><strong>54.96%</strong></td><td class="num">&minus;0.12</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card"><div class="chart-wrap"><canvas id="ch-b2c"></canvas></div></div>
+
+  <div class="insight">
+    <strong>DT B2C T11 giảm 2.2% vs T10</strong>: T10 có sale 10/10 nên DT cao hơn tự nhiên. Vagisil giảm mạnh nhất (&minus;13.9%).
+  </div>
+  <div class="insight-good">
+    <strong>Phí sàn giảm 0.47pp</strong> (29.44% → 28.97%) &mdash; cải thiện đáng kể, tiết kiệm ~0.12 tỷ.
+  </div>
+  <div class="insight">
+    <strong>Ads inhouse tăng 0.25pp</strong> (5.02% → 5.27%) &mdash; chi phí ads tăng thêm ~0.06 tỷ, cần theo dõi ROAS.
+  </div>
+  <div class="insight">
+    <strong>Affiliate tăng nhẹ 0.10pp</strong> (13.33% → 13.43%) &mdash; giữ ổn định nhưng vẫn là khoản chi lớn thứ 2.
+  </div>
+  <div class="insight-good">
+    <strong>Hetras &amp; Althea tăng mạnh B2C</strong>: Hetras +43%, Althea +77%. Dù base nhỏ (1.2 &amp; 1.1 tỷ) nhưng tín hiệu tốt cho đa dạng hóa.
+  </div>
+</div>
+
+<!-- ===== TOTAL PANEL ===== -->
+<div class="panel" id="p-total">
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-label">Tổng DT T11</div><div class="kpi-val" style="color:var(--blue)">67.17 tỷ</div><div class="kpi-delta up">+1.1% vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">Tổng LN gộp T11</div><div class="kpi-val" style="color:var(--green)">27.54 tỷ</div><div class="kpi-delta up">+1.8% vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">Biên gộp T11</div><div class="kpi-val">41.0%</div><div class="kpi-delta up">+0.3pp vs T10</div></div>
+    <div class="kpi"><div class="kpi-label">Tỷ trọng B2B</div><div class="kpi-val">64.1%</div><div class="kpi-delta">DT</div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Tổng hợp 2 kênh (tỷ đồng)</div>
+    <table>
+      <thead><tr><th>Chỉ tiêu</th><th class="num">T9</th><th class="num">T10</th><th class="num">T11</th><th class="num">T11 vs T10</th></tr></thead>
+      <tbody>
+        <tr><td colspan="5" style="font-weight:600;color:var(--blue);padding-top:10px">B2B</td></tr>
+        <tr><td style="padding-left:16px">Doanh thu</td><td class="num">37.77</td><td class="num">41.74</td><td class="num">43.05</td><td class="num"><span class="chip chip-up">+3.1%</span></td></tr>
+        <tr><td style="padding-left:16px">LN gộp</td><td class="num">11.31</td><td class="num">11.40</td><td class="num">12.30</td><td class="num"><span class="chip chip-up">+7.8%</span></td></tr>
+        <tr><td style="padding-left:16px">Biên gộp</td><td class="num">29.94%</td><td class="num">27.32%</td><td class="num">28.56%</td><td class="num up">+1.24pp</td></tr>
+        <tr><td colspan="5" style="font-weight:600;color:var(--purple);padding-top:10px">B2C</td></tr>
+        <tr><td style="padding-left:16px">Doanh thu</td><td class="num">22.38</td><td class="num">24.67</td><td class="num">24.12</td><td class="num"><span class="chip chip-down">&minus;2.2%</span></td></tr>
+        <tr><td style="padding-left:16px">LN gộp</td><td class="num">13.94</td><td class="num">15.68</td><td class="num">15.24</td><td class="num"><span class="chip chip-down">&minus;2.8%</span></td></tr>
+        <tr><td style="padding-left:16px">Biên gộp</td><td class="num">62.31%</td><td class="num">63.57%</td><td class="num">63.18%</td><td class="num down">&minus;0.39pp</td></tr>
+        <tr class="row-total"><td><strong>Tổng DT</strong></td><td class="num"><strong>60.15</strong></td><td class="num"><strong>66.41</strong></td><td class="num"><strong>67.17</strong></td><td class="num"><span class="chip chip-up">+1.1%</span></td></tr>
+        <tr class="row-total"><td><strong>Tổng LN gộp</strong></td><td class="num"><strong>25.25</strong></td><td class="num"><strong>27.08</strong></td><td class="num"><strong>27.54</strong></td><td class="num"><span class="chip chip-up">+1.7%</span></td></tr>
+        <tr class="row-total"><td><strong>Biên gộp bình quân</strong></td><td class="num"><strong>41.98%</strong></td><td class="num"><strong>40.78%</strong></td><td class="num"><strong>41.01%</strong></td><td class="num up">+0.23pp</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card"><div class="chart-wrap"><canvas id="ch-total"></canvas></div></div>
+</div>
+
+<script>
+const fg2=getComputedStyle(document.documentElement).getPropertyValue('--fg2').trim()||'#6b7280';
+Chart.defaults.color=fg2;
+Chart.defaults.borderColor=getComputedStyle(document.documentElement).getPropertyValue('--border').trim()||'#e5e7eb';
+Chart.defaults.font.family='system-ui,-apple-system,sans-serif';
+
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['b2b','b2c','total'][i]===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+id));
+}
+
+const months=['T9','T10','T11'];
+
+new Chart(document.getElementById('ch-b2b'),{type:'bar',data:{
+  labels:['Armaf','Marvis','Dr.Althea','Hetras','La rive','DeoKlear','Vagisil','Dermedic'],
+  datasets:[
+    {label:'T9',data:[12.08,13.97,5.70,1.81,2.86,0.42,0.67,0.27],backgroundColor:'#93c5fd',borderRadius:3},
+    {label:'T10',data:[17.85,12.69,2.23,4.03,3.03,0.61,0.78,0.42],backgroundColor:'#3b82f6',borderRadius:3},
+    {label:'T11',data:[20.70,12.30,3.55,2.17,1.24,0.54,0.56,1.30],backgroundColor:'#1d4ed8',borderRadius:3}
+  ]},options:{responsive:true,maintainAspectRatio:false,
+  scales:{y:{beginAtZero:true,ticks:{callback:v=>v+' tỷ'}},x:{ticks:{font:{size:10}}}},
+  plugins:{legend:{labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(2)+' tỷ'}}}}});
+
+new Chart(document.getElementById('ch-b2c'),{type:'bar',data:{
+  labels:['Armaf','Marvis','Vagisil','Hetras','Althea','La rive','Khác'],
+  datasets:[
+    {label:'T9',data:[10.74,5.25,4.43,0.91,0.58,0.23,0.23],backgroundColor:'#c4b5fd',borderRadius:3},
+    {label:'T10',data:[11.52,6.26,4.76,0.86,0.61,0.25,0.40],backgroundColor:'#8b5cf6',borderRadius:3},
+    {label:'T11',data:[11.10,5.91,4.10,1.23,1.08,0.11,0.59],backgroundColor:'#5b21b6',borderRadius:3}
+  ]},options:{responsive:true,maintainAspectRatio:false,
+  scales:{y:{beginAtZero:true,ticks:{callback:v=>v+' tỷ'}},x:{ticks:{font:{size:10}}}},
+  plugins:{legend:{labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(2)+' tỷ'}}}}});
+
+new Chart(document.getElementById('ch-total'),{type:'bar',data:{
+  labels:months,
+  datasets:[
+    {label:'DT B2B',data:[37.77,41.74,43.05],backgroundColor:'#3b82f6',borderRadius:3,stack:'dt'},
+    {label:'DT B2C',data:[22.38,24.67,24.12],backgroundColor:'#8b5cf6',borderRadius:3,stack:'dt'},
+    {label:'LN gộp B2B',data:[11.31,11.40,12.30],backgroundColor:'#60a5fa',borderRadius:3,stack:'ln'},
+    {label:'LN gộp B2C',data:[13.94,15.68,15.24],backgroundColor:'#a78bfa',borderRadius:3,stack:'ln'}
+  ]},options:{responsive:true,maintainAspectRatio:false,
+  scales:{y:{beginAtZero:true,stacked:true,ticks:{callback:v=>v+' tỷ'}},x:{stacked:true}},
+  plugins:{legend:{labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(2)+' tỷ'}}}}});
+</script>
