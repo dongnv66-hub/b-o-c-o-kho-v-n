@@ -1,0 +1,361 @@
+<title>P&L TCR 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root {
+    --bg: #f8f9fa; --bg2: #ffffff; --bg3: #f0f2f5;
+    --fg: #1a1a2e; --fg2: #4a4a6a; --fg3: #8888a0;
+    --accent: #2563eb; --accent2: #3b82f6;
+    --green: #059669; --green-bg: #ecfdf5;
+    --red: #dc2626; --red-bg: #fef2f2;
+    --orange: #d97706; --orange-bg: #fffbeb;
+    --blue: #2563eb; --blue-bg: #eff6ff;
+    --purple: #7c3aed; --purple-bg: #f5f3ff;
+    --border: #e2e8f0; --shadow: rgba(0,0,0,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f172a; --bg2: #1e293b; --bg3: #334155;
+      --fg: #f1f5f9; --fg2: #94a3b8; --fg3: #64748b;
+      --accent: #60a5fa; --accent2: #93c5fd;
+      --green: #34d399; --green-bg: #064e3b;
+      --red: #f87171; --red-bg: #450a0a;
+      --orange: #fbbf24; --orange-bg: #451a03;
+      --blue: #60a5fa; --blue-bg: #172554;
+      --purple: #a78bfa; --purple-bg: #2e1065;
+      --border: #334155; --shadow: rgba(0,0,0,0.3);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f172a; --bg2: #1e293b; --bg3: #334155;
+    --fg: #f1f5f9; --fg2: #94a3b8; --fg3: #64748b;
+    --accent: #60a5fa; --accent2: #93c5fd;
+    --green: #34d399; --green-bg: #064e3b;
+    --red: #f87171; --red-bg: #450a0a;
+    --orange: #fbbf24; --orange-bg: #451a03;
+    --blue: #60a5fa; --blue-bg: #172554;
+    --purple: #a78bfa; --purple-bg: #2e1065;
+    --border: #334155; --shadow: rgba(0,0,0,0.3);
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: system-ui, -apple-system, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 24px; padding-bottom: 40px;
+  }
+  h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
+  .subtitle { color: var(--fg2); font-size: 0.875rem; margin-bottom: 24px; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+    box-shadow: 0 1px 3px var(--shadow);
+  }
+  .kpi-label { font-size: 0.75rem; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .kpi-value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+  .kpi-sub { font-size: 0.75rem; color: var(--fg2); margin-top: 4px; }
+  .kpi-value.green { color: var(--green); }
+  .kpi-value.blue { color: var(--accent); }
+  .kpi-value.orange { color: var(--orange); }
+  .kpi-value.purple { color: var(--purple); }
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .badge { display: inline-block; font-size: 0.65rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .badge-b2b { background: var(--blue-bg); color: var(--blue); }
+  .badge-b2c { background: var(--purple-bg); color: var(--purple); }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px var(--shadow); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { text-align: left; font-weight: 600; color: var(--fg2); padding: 8px 10px; border-bottom: 2px solid var(--border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pct { color: var(--fg2); font-size: 0.8em; }
+  .row-total { font-weight: 700; background: var(--bg3); }
+  .row-total td { border-top: 2px solid var(--border); }
+  .indent { padding-left: 24px; color: var(--fg2); }
+  .bar-wrap { display: flex; gap: 0; height: 28px; border-radius: 8px; overflow: hidden; margin: 8px 0; }
+  .bar-seg { display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600; color: #fff; min-width: 30px; transition: width 0.3s; }
+  .chart-wrap { position: relative; height: 300px; }
+  @media (max-width: 700px) { .chart-wrap { height: 240px; } }
+  .insight { background: var(--orange-bg); border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 0.85rem; margin-bottom: 12px; }
+  .insight-good { background: var(--green-bg); border-left-color: var(--green); }
+  .tag { display: inline-block; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; margin-right: 4px; }
+  .tag-warn { background: var(--orange-bg); color: var(--orange); }
+  .tag-ok { background: var(--green-bg); color: var(--green); }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<h1>P&L TCR 2026</h1>
+<p class="subtitle">Lũy kế từ đầu năm &mdash; Dữ liệu tổng hợp B2B + B2C</p>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Doanh thu thuần</div>
+    <div class="kpi-value blue">643.4 tỷ</div>
+    <div class="kpi-sub">B2B 406.7 &bull; B2C 236.7</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Lợi nhuận gộp</div>
+    <div class="kpi-value green">256.4 tỷ</div>
+    <div class="kpi-sub">Biên gộp 39.84%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Tổng chi phí</div>
+    <div class="kpi-value orange">183.4 tỷ</div>
+    <div class="kpi-sub">28.50% doanh thu</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Lợi nhuận ròng</div>
+    <div class="kpi-value green">76.3 tỷ</div>
+    <div class="kpi-sub">Biên ròng 11.86%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Thu nhập khác</div>
+    <div class="kpi-value">3.3 tỷ</div>
+    <div class="kpi-sub">0.52% doanh thu</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Giá vốn</div>
+    <div class="kpi-value">387.0 tỷ</div>
+    <div class="kpi-sub">60.16% doanh thu</div>
+  </div>
+</div>
+
+<!-- P&L Waterfall -->
+<div class="section">
+  <div class="section-title">Cấu trúc P&L</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Khoản mục</th><th class="num">Giá trị (tỷ)</th><th class="num">% DT</th></tr></thead>
+      <tbody>
+        <tr><td>1. Doanh thu thuần</td><td class="num"><strong>643.40</strong></td><td class="num">100%</td></tr>
+        <tr><td>2. Giá vốn hàng bán</td><td class="num">(387.04)</td><td class="num pct">60.16%</td></tr>
+        <tr class="row-total"><td><strong>3. Lợi nhuận gộp</strong></td><td class="num"><strong>256.36</strong></td><td class="num"><strong>39.84%</strong></td></tr>
+        <tr><td>4. Tổng chi phí</td><td class="num">(183.37)</td><td class="num pct">28.50%</td></tr>
+        <tr><td class="indent">4.1 Lương thưởng</td><td class="num">(18.71)</td><td class="num pct">2.91%</td></tr>
+        <tr><td class="indent">4.2 Bán hàng</td><td class="num">(123.49)</td><td class="num pct">19.19%</td></tr>
+        <tr><td class="indent">4.3 Marketing</td><td class="num">(6.10)</td><td class="num pct">0.95%</td></tr>
+        <tr><td class="indent">4.3 Tài chính</td><td class="num">(3.85)</td><td class="num pct">0.60%</td></tr>
+        <tr><td class="indent">4.4 Quản lý</td><td class="num">(31.22)</td><td class="num pct">4.85%</td></tr>
+        <tr><td>5. Thu nhập khác</td><td class="num">3.34</td><td class="num pct">0.52%</td></tr>
+        <tr class="row-total"><td><strong>6. Lợi nhuận ròng</strong></td><td class="num"><strong>76.33</strong></td><td class="num"><strong>11.86%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Cost structure bar -->
+<div class="section">
+  <div class="section-title">Cơ cấu chi phí</div>
+  <div class="card">
+    <div class="bar-wrap">
+      <div class="bar-seg" style="width:67.3%;background:#3b82f6" title="Bán hàng 67.3%">Bán hàng 67.3%</div>
+      <div class="bar-seg" style="width:17.0%;background:#8b5cf6" title="Quản lý 17.0%">QL 17.0%</div>
+      <div class="bar-seg" style="width:10.2%;background:#f59e0b" title="Lương 10.2%">Lương 10.2%</div>
+      <div class="bar-seg" style="width:3.3%;background:#10b981" title="Marketing 3.3%">MKT</div>
+      <div class="bar-seg" style="width:2.1%;background:#ef4444" title="Tài chính 2.1%">TC</div>
+    </div>
+    <div style="font-size:0.75rem;color:var(--fg3);margin-top:4px">Chi phí bán hàng chiếm 67.3% tổng chi phí (123.5/183.4 tỷ) &mdash; chủ yếu từ B2C (phí sàn, affiliate, ads)</div>
+  </div>
+</div>
+
+<!-- B2B vs B2C Comparison -->
+<div class="section">
+  <div class="section-title">B2B vs B2C</div>
+  <div class="two-col">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span class="badge badge-b2b">B2B Sỉ+MT+GT</span>
+        <span style="font-size:0.8rem;color:var(--fg3)">63.2% DT</span>
+      </div>
+      <table>
+        <tr><td>Doanh thu</td><td class="num"><strong>406.71 tỷ</strong></td></tr>
+        <tr><td>Giá vốn</td><td class="num">292.80 tỷ <span class="pct">(72.0%)</span></td></tr>
+        <tr><td>LN gộp</td><td class="num" style="color:var(--green)"><strong>113.91 tỷ</strong> <span class="pct">(28.0%)</span></td></tr>
+        <tr><td>Chi phí</td><td class="num">63.50 tỷ <span class="pct">(15.6%)</span></td></tr>
+        <tr class="row-total"><td>LN trước khác</td><td class="num"><strong>50.42 tỷ</strong></td></tr>
+      </table>
+      <div style="margin-top:8px;font-size:0.75rem;color:var(--fg3)">
+        Biên gộp thấp 28% nhưng chi phí chỉ 15.6% DT &rarr; kiểm soát tốt
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span class="badge badge-b2c">B2C Ecom</span>
+        <span style="font-size:0.8rem;color:var(--fg3)">36.8% DT</span>
+      </div>
+      <table>
+        <tr><td>Doanh thu</td><td class="num"><strong>236.69 tỷ</strong></td></tr>
+        <tr><td>Giá vốn</td><td class="num">94.24 tỷ <span class="pct">(39.8%)</span></td></tr>
+        <tr><td>LN gộp</td><td class="num" style="color:var(--green)"><strong>142.45 tỷ</strong> <span class="pct">(60.2%)</span></td></tr>
+        <tr><td>Chi phí</td><td class="num">122.52 tỷ <span class="pct">(51.8%)</span></td></tr>
+        <tr class="row-total"><td>LN trước khác</td><td class="num"><strong>19.92 tỷ</strong></td></tr>
+      </table>
+      <div style="margin-top:8px;font-size:0.75rem;color:var(--fg3)">
+        Biên gộp cao 60.2% nhưng chi phí sàn+ads ngốn 51.8% DT
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="section">
+  <div class="two-col">
+    <div class="card">
+      <div class="section-title" style="margin-bottom:8px">Doanh thu theo kênh</div>
+      <div class="chart-wrap" style="height:260px"><canvas id="ch-channel"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:8px">Biên lợi nhuận gộp</div>
+      <div class="chart-wrap" style="height:260px"><canvas id="ch-margin"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- Brand revenue -->
+<div class="section">
+  <div class="section-title">Doanh thu theo nhãn hàng</div>
+  <div class="two-col">
+    <div class="card">
+      <div style="margin-bottom:8px"><span class="badge badge-b2b">B2B</span> Tổng 406.71 tỷ</div>
+      <table>
+        <thead><tr><th>Nhãn</th><th class="num">DT (tỷ)</th><th class="num">%</th><th class="num">Biên gộp</th></tr></thead>
+        <tbody>
+          <tr><td>Armaf</td><td class="num">169.80</td><td class="num">41.8%</td><td class="num">20.6%</td></tr>
+          <tr><td>Marvis</td><td class="num">143.05</td><td class="num">35.2%</td><td class="num">36.2%</td></tr>
+          <tr><td>Dr.Althea</td><td class="num">39.74</td><td class="num">9.8%</td><td class="num">18.8%</td></tr>
+          <tr><td>La rive</td><td class="num">15.83</td><td class="num">3.9%</td><td class="num">37.9%</td></tr>
+          <tr><td>Vagisil</td><td class="num">6.80</td><td class="num">1.7%</td><td class="num">41.6%</td></tr>
+          <tr><td style="color:var(--fg3)">Khác</td><td class="num">31.49</td><td class="num">7.7%</td><td class="num">&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:8px"><span class="badge badge-b2c">B2C</span> Tổng 236.69 tỷ</div>
+      <table>
+        <thead><tr><th>Nhãn</th><th class="num">DT (tỷ)</th><th class="num">%</th><th class="num">Biên gộp</th></tr></thead>
+        <tbody>
+          <tr><td>Armaf</td><td class="num">122.48</td><td class="num">51.8%</td><td class="num">57.8%</td></tr>
+          <tr><td>Marvis</td><td class="num">64.06</td><td class="num">27.1%</td><td class="num">60.2%</td></tr>
+          <tr><td>Vagisil</td><td class="num">36.96</td><td class="num">15.6%</td><td class="num">66.9%</td></tr>
+          <tr><td style="color:var(--fg3)">Khác</td><td class="num">13.19</td><td class="num">5.6%</td><td class="num">&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- B2C cost breakdown -->
+<div class="section">
+  <div class="section-title">Chi phí B2C chi tiết <span class="badge badge-b2c">B2C</span></div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Khoản mục</th><th class="num">Giá trị (tỷ)</th><th class="num">% DT B2C</th><th class="num">Ghi chú</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Phí sàn TMĐT</strong></td><td class="num"><strong>63.58</strong></td><td class="num">26.86%</td><td class="num"><span class="tag tag-warn">Lớn nhất</span></td></tr>
+        <tr><td class="indent">Phí thanh toán</td><td class="num">10.59</td><td class="num">4.47%</td><td></td></tr>
+        <tr><td class="indent">Hoa hồng sàn</td><td class="num">39.47</td><td class="num">16.68%</td><td></td></tr>
+        <tr><td class="indent">Voucher extra + phí XL</td><td class="num">13.52</td><td class="num">5.71%</td><td></td></tr>
+        <tr><td><strong>Affiliate / KOC / KOL</strong></td><td class="num"><strong>32.01</strong></td><td class="num">13.52%</td><td></td></tr>
+        <tr><td class="indent">Booking KOL KOC bán hàng</td><td class="num">11.17</td><td class="num">4.72%</td><td></td></tr>
+        <tr><td class="indent">Booking KOL KOC truyền thông</td><td class="num">12.47</td><td class="num">5.27%</td><td></td></tr>
+        <tr><td class="indent">Hoa hồng Affiliate</td><td class="num">5.11</td><td class="num">2.16%</td><td></td></tr>
+        <tr><td class="indent">Ads Affiliate</td><td class="num">2.61</td><td class="num">1.10%</td><td></td></tr>
+        <tr><td class="indent">Sample</td><td class="num">0.65</td><td class="num">0.27%</td><td></td></tr>
+        <tr><td><strong>Ads inhouse</strong></td><td class="num"><strong>9.19</strong></td><td class="num">3.88%</td><td></td></tr>
+        <tr><td>Lương thưởng Ecom</td><td class="num">9.99</td><td class="num">4.22%</td><td></td></tr>
+        <tr><td>Seeding + MKT sàn + quà đối tác</td><td class="num">3.08</td><td class="num">1.30%</td><td></td></tr>
+        <tr><td>Nhân công đóng hàng</td><td class="num">1.79</td><td class="num">0.76%</td><td></td></tr>
+        <tr><td>Vật tư đóng hàng</td><td class="num">1.13</td><td class="num">0.48%</td><td></td></tr>
+        <tr><td>Phúc lợi + ngoại giao</td><td class="num">0.73</td><td class="num">0.31%</td><td></td></tr>
+        <tr><td>Khác</td><td class="num">0.82</td><td class="num">0.35%</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Insights -->
+<div class="section">
+  <div class="section-title">Nhận xét &amp; Cảnh báo</div>
+  <div class="insight-good">
+    <strong>LN ròng 76.3 tỷ (11.86%)</strong> &mdash; Biên lợi nhuận ổn định, kiểm soát chi phí tốt so với quy mô doanh thu.
+  </div>
+  <div class="insight">
+    <strong>Chi phí sàn TMĐT chiếm 26.86% DT B2C (63.6 tỷ)</strong> &mdash; Đây là khoản chi lớn nhất. Hoa hồng sàn 16.68% cần đàm phán lại hoặc tối ưu mix kênh bán.
+  </div>
+  <div class="insight">
+    <strong>B2C: Biên gộp cao 60.2% nhưng LN mỏng 8.4%</strong> &mdash; Chi phí bán hàng 51.8% DT gần bằng biên gộp. Cần tối ưu chi phí affiliate (13.52% DT) và ads.
+  </div>
+  <div class="insight-good">
+    <strong>B2B: Hiệu quả chi phí cao</strong> &mdash; Dù biên gộp chỉ 28%, chi phí chỉ 15.6% DT &rarr; Đóng góp 50.4 tỷ LN (66% tổng LN), gấp 2.5x B2C.
+  </div>
+  <div class="insight">
+    <strong>Armaf phụ thuộc cao</strong> &mdash; Armaf chiếm 45.4% tổng DT (B2B 169.8 + B2C 122.5 = 292.3 tỷ). Cần đa dạng hóa danh mục.
+  </div>
+  <div class="insight">
+    <strong>Dr.Althea biên gộp B2B thấp 18.8%</strong> &mdash; DT 39.7 tỷ nhưng biên gộp thấp nhất. Cần review lại chính sách giá.
+  </div>
+</div>
+
+<script>
+const style = getComputedStyle(document.documentElement);
+const fg2 = style.getPropertyValue('--fg2').trim() || '#6b7280';
+const fg3 = style.getPropertyValue('--fg3').trim() || '#9ca3af';
+
+Chart.defaults.color = fg2;
+Chart.defaults.borderColor = style.getPropertyValue('--border').trim() || '#e5e7eb';
+Chart.defaults.font.family = 'system-ui, -apple-system, sans-serif';
+
+// Channel revenue doughnut
+new Chart(document.getElementById('ch-channel'), {
+  type: 'doughnut',
+  data: {
+    labels: ['B2B Armaf','B2B Marvis','B2B Dr.Althea','B2B La rive','B2B Vagisil','B2B Khác','B2C Armaf','B2C Marvis','B2C Vagisil','B2C Khác'],
+    datasets: [{
+      data: [169.80,143.05,39.74,15.83,6.80,31.49,122.48,64.06,36.96,13.19],
+      backgroundColor: ['#2563eb','#3b82f6','#60a5fa','#93c5fd','#bfdbfe','#dbeafe','#7c3aed','#8b5cf6','#a78bfa','#c4b5fd'],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '55%',
+    plugins: {
+      legend: { display: true, position: 'right', labels: { boxWidth: 10, padding: 6, font: { size: 10 } } },
+      tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed.toFixed(1) + ' tỷ (' + (ctx.parsed/643.4*100).toFixed(1) + '%)' } }
+    }
+  }
+});
+
+// Margin comparison
+new Chart(document.getElementById('ch-margin'), {
+  type: 'bar',
+  data: {
+    labels: ['Tổng','B2B','B2C','Marvis B2B','Armaf B2B','Dr.Althea','Marvis B2C','Armaf B2C','Vagisil B2C'],
+    datasets: [
+      { label: 'Biên gộp %', data: [39.84,28.01,60.18,36.24,20.58,18.78,60.23,57.81,66.94], backgroundColor: '#3b82f6', borderRadius: 4 },
+      { label: 'Biên ròng / Biên trước khác %', data: [11.86,12.4,8.42,null,null,null,null,null,null], backgroundColor: '#10b981', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true, max: 75, ticks: { callback: v => v + '%' } },
+      x: { ticks: { font: { size: 10 }, maxRotation: 45 } }
+    },
+    plugins: {
+      legend: { labels: { boxWidth: 10, font: { size: 11 } } },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + (ctx.parsed.y ?? '-') + '%' } }
+    }
+  }
+});
+</script>
