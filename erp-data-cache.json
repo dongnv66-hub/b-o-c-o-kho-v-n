@@ -1,8 +1,8 @@
 {
   "_meta": {
     "version": "3.0",
-    "pulled_at": "2026-12-14",
-    "previous_pull": "2026-12-11",
+    "pulled_at": "2026-12-16",
+    "previous_pull": "2026-12-14",
     "source": "ERP API tcr-be-prod.fansipanlabs.com/v1",
     "sync_method": "Playwright request.newContext() API",
     "tenant": "[see memory]",
@@ -27,7 +27,7 @@
     ]
   },
   "products": {
-    "total": 2230,
+    "total": 2281,
     "brands": 20,
     "categories": 83,
     "by_brand": {
@@ -50,8 +50,8 @@
     }
   },
   "orders": {
-    "total": 2379,
-    "date_range": "2026-08 → 2026-12-14",
+    "total": 2592,
+    "date_range": "2026-08 → 2026-12-16",
     "channel": "POS",
     "summary": {
       "total_amount": 70252146927,
@@ -89,20 +89,20 @@
     "note": "Revenue by_month from previous sync (2026-12-11). Total from API summary = 70.25 tỷ"
   },
   "customers": {
-    "total": 5087,
+    "total": 5211,
     "note": "Full count from pagination.total"
   },
   "suppliers": {
-    "total": 2582,
+    "total": 2610,
     "note": "Full count from pagination.total"
   },
   "purchase_orders": {
-    "total": 40
+    "total": 41
   },
   "inventory": {
-    "total_records": 8747,
-    "data_date": "2026-12-14",
-    "fetched_records": 3600,
+    "total_records": 8810,
+    "data_date": "2026-12-16",
+    "fetched_records": 8810,
     "excluded_warehouses": ["Kho hàng hóa", "Kho hàng gửi bán"],
     "total_units_excl_kho_hh": 1730986,
     "excluded_units_kho_hh_gui_ban": 299924,
@@ -146,7 +146,7 @@
       "KHO TỔNG HN": 60408,
       "Kho Tổng Hà Nội -20%": 56910
     },
-    "note": "Inventory fetched 3600/8747 records (page_size 500 capped). Units exclude Kho hàng hóa & Kho hàng gửi bán per rule."
+    "note": "Full inventory fetched 8810/8810 records. Units exclude Kho hàng hóa & Kho hàng gửi bán per rule."
   },
   "users": {
     "total": 100,
@@ -156,14 +156,13 @@
     "total": 83
   },
   "base_vn": {
-    "status": "TOKENS_EXPIRED",
-    "last_check": "2026-12-14",
-    "error": "access_token_invalid_2 - all 4 tokens (request, workflow, wework, hrm) expired",
+    "status": "CONNECTED",
+    "last_check": "2026-12-16",
     "mcp_servers": {
-      "base-wework": "CLIENT_HTTP_UNEXPECTED_CONTENT - server trả HTML",
-      "base-workflow": "CLIENT_HTTP_UNEXPECTED_CONTENT - server trả HTML"
+      "base-wework": "OK - 120 ongoing projects",
+      "base-workflow": "available"
     },
-    "action_needed": "Cần refresh tokens từ Base.vn admin panel"
+    "note": "MCP connectors working via claude.ai"
   },
   "api_endpoints": {
     "working": ["products", "categories", "orders", "customers", "suppliers", "purchase-orders", "inventory", "stores", "users", "roles", "promotions"],
@@ -187,6 +186,7 @@
     {"date": "2026-12-01", "note": "First sync - curl + Playwright test"},
     {"date": "2026-12-09", "note": "Full inventory sync - 8674 records"},
     {"date": "2026-12-11", "note": "Full sync - 2307 orders, 2229 products, 5000+ customers, 1000+ suppliers"},
-    {"date": "2026-12-14", "note": "Full sync v3 - 2230 products, 2379 orders, 5087 customers, 2582 suppliers, 8747 inventory (3600 fetched). Base tokens expired."}
+    {"date": "2026-12-14", "note": "Full sync v3 - 2230 products, 2379 orders, 5087 customers, 2582 suppliers, 8747 inventory (3600 fetched). Base tokens expired."},
+    {"date": "2026-12-16", "note": "Full sync v4 - 2281 products, 2592 orders, 5211 customers, 2610 suppliers, 8810 inventory (all fetched). Base MCP connected."}
   ]
 }
