@@ -1,0 +1,91 @@
+{
+  "updated": "2026-12-16",
+  "source": "Danh sách kho hàng.xlsx (ERP erp.tcr.vn)",
+  "total_warehouses": 40,
+
+  "rule": "LUÔN loại trừ 'Kho hàng hóa' (KHOHH) và 'Kho hàng gửi bán' (KHOGUIBAN) khỏi tính toán tồn kho",
+
+  "warehouses": [
+    {"stt":1, "code":"chờ huỷ", "name":"Chờ huỷ", "note":"không dùng", "category":"inactive"},
+    {"stt":2, "code":"dev", "name":"Kho dev", "note":"không dùng", "category":"inactive"},
+    {"stt":3, "code":"HBDDTEST", "name":"Kho hàng bán đi đường test", "note":"không dùng", "category":"inactive"},
+    {"stt":4, "code":"KHO030", "name":"KHO XL HCM", "note":"Kho dùng để chuyển các hàng có tồn trên số nhưng thực tế không có HCM", "category":"adjustment"},
+    {"stt":5, "code":"KHOCCDC", "name":"Kho CCDC", "note":"Chi kế toán dùng", "category":"accounting"},
+    {"stt":6, "code":"KHODDAURA", "name":"Kho đi đường Aura", "note":"Theo dõi hàng đi đường vận chuyển 2 đầu", "category":"transit", "region":"both"},
+    {"stt":7, "code":"KHODDSAKA", "name":"Kho đi đường Saka", "note":"Theo dõi hàng đi đường vận chuyển 2 đầu", "category":"transit", "region":"both"},
+    {"stt":8, "code":"KHODDTCR", "name":"Kho đi đường TCR", "note":"Theo dõi hàng đi đường vận chuyển 2 đầu", "category":"transit", "region":"both"},
+    {"stt":9, "code":"KHOGUIBAN", "name":"KHO Ecom gửi bán", "note":"Không có tồn tại kho, hàng đã gửi cho bên ĐVVC đợi xuất hóa đơn", "category":"exclude_always"},
+    {"stt":10, "code":"KHOHCM002", "name":"KHO TỔNG HCM", "note":"Kho tổng nhập khi hàng về HCM", "category":"operations", "region":"HCM", "team":"tổng"},
+    {"stt":11, "code":"KHOHCM004", "name":"KHO SỈ ONLINE HCM", "note":"KHO SỈ ONLINE HCM", "category":"operations", "region":"HCM", "team":"sỉ online"},
+    {"stt":12, "code":"KHOHCM006", "name":"Kho MT HCM", "note":"Kho MT HCM", "category":"operations", "region":"HCM", "team":"MT"},
+    {"stt":13, "code":"KHOHCM008", "name":"Kho GT HCM", "note":"KHO GT HCM", "category":"operations", "region":"HCM", "team":"GT"},
+    {"stt":14, "code":"KHOHCM010", "name":"Kho ecom HCM", "note":"Kho ecom HCM", "category":"operations", "region":"HCM", "team":"ecom"},
+    {"stt":15, "code":"KHOHCM012", "name":"KHO THANH LÝ HCM", "note":"Kho chứa hàng thanh lý HCM", "category":"operations", "region":"HCM", "team":"thanh lý"},
+    {"stt":16, "code":"KHOHCM014", "name":"Kho MKT văn phòng HCM", "note":"Kho MKT trên VP HCM", "category":"operations", "region":"HCM", "team":"MKT VP"},
+    {"stt":17, "code":"KHOHCM016", "name":"Kho MKT HCM", "note":"Kho hàng của MKT dưới kho HCM", "category":"operations", "region":"HCM", "team":"MKT"},
+    {"stt":18, "code":"KHOHCM023", "name":"Kho Ecom Văn Phòng HCM", "note":"Kho ecom trên VP HCM", "category":"operations", "region":"HCM", "team":"ecom VP"},
+    {"stt":19, "code":"KHOHCM028", "name":"Kho TTC HCM", "note":"Không dùng nữa", "category":"inactive"},
+    {"stt":20, "code":"KHOHH", "name":"Kho hàng hóa", "note":"Chi kế toán dùng", "category":"exclude_always"},
+    {"stt":21, "code":"KHOHN001", "name":"KHO TỔNG HN", "note":"Kho tổng nhập khi hàng về HN", "category":"operations", "region":"HN", "team":"tổng"},
+    {"stt":22, "code":"KHOHN003", "name":"KHO SỈ ONLINE HN", "note":"KHO SỈ ONLINE HN", "category":"operations", "region":"HN", "team":"sỉ online"},
+    {"stt":23, "code":"KHOHN005", "name":"Kho MT HN", "note":"Kho MT HN", "category":"operations", "region":"HN", "team":"MT"},
+    {"stt":24, "code":"KHOHN007", "name":"Kho GT HN", "note":"KHO GT HN", "category":"operations", "region":"HN", "team":"GT"},
+    {"stt":25, "code":"KHOHN009", "name":"Kho ecom HN", "note":"Kho ecom HN", "category":"operations", "region":"HN", "team":"ecom"},
+    {"stt":26, "code":"KHOHN011", "name":"KHO THANH LÝ HN", "note":"Kho chứa hàng thanh lý HN", "category":"operations", "region":"HN", "team":"thanh lý"},
+    {"stt":27, "code":"KHOHN017", "name":"Kho Ecom Văn Phòng HN", "note":"Kho ecom trên VP HN", "category":"operations", "region":"HN", "team":"ecom VP"},
+    {"stt":28, "code":"KHOHN019", "name":"Kho MKT HN", "note":"Kho hàng của MKT dưới kho HN", "category":"operations", "region":"HN", "team":"MKT"},
+    {"stt":29, "code":"KHOHN022", "name":"Kho MKT văn phòng HN", "note":"Kho MKT trên VP HN", "category":"operations", "region":"HN", "team":"MKT VP"},
+    {"stt":30, "code":"KHOHN025", "name":"KHO MKT STUDIO HN", "note":"Kho MKT trên VP HN phòng chụp ảnh", "category":"operations", "region":"HN", "team":"MKT studio"},
+    {"stt":31, "code":"KHOHN027", "name":"Kho TTC HN", "note":"Không dùng nữa", "category":"inactive"},
+    {"stt":32, "code":"KHOHN031", "name":"KHO XL HN", "note":"Kho dùng để chuyển các hàng có tồn trên số nhưng thực tế không có HN", "category":"adjustment"},
+    {"stt":33, "code":"KHONVL", "name":"Kho Nguyên vật liệu", "note":"Chi kế toán dùng", "category":"accounting"},
+    {"stt":34, "code":"KHO.QT", "name":"Kho quà tặng", "note":"Chi kế toán dùng", "category":"accounting"},
+    {"stt":35, "code":"KHOQT", "name":"Kho quà tặng", "note":"Chi kế toán dùng", "category":"accounting"},
+    {"stt":36, "code":"KHOTONG", "name":"KHO TỔNG", "note":"Chi kế toán dùng", "category":"accounting"},
+    {"stt":37, "code":"KHOTONGHCM-20%", "name":"Kho Tổng Hồ Chí Minh-20%", "note":"Kho hàng giữ lại 20% sau khi chia hàng từ kho tổng, để các team xin hàng ngày HCM", "category":"operations", "region":"HCM", "team":"buffer 20%"},
+    {"stt":38, "code":"KHOTONGHN 20%", "name":"Kho Tổng Hà Nội -20%", "note":"Kho hàng giữ lại 20% sau khi chia hàng từ kho tổng, để các team xin hàng ngày HN", "category":"operations", "region":"HN", "team":"buffer 20%"},
+    {"stt":39, "code":"KHOHCM", "name":"Kho Hồ Chí Minh", "note":"Chi kế toán bên FRA", "category":"accounting_fra", "region":"HCM"},
+    {"stt":40, "code":"KHOHN", "name":"Kho Hà Nội", "note":"Chi kế toán bên FRA", "category":"accounting_fra", "region":"HN"}
+  ],
+
+  "category_summary": {
+    "exclude_always": {
+      "description": "LUÔN loại trừ khỏi tính toán tồn kho",
+      "codes": ["KHOHH", "KHOGUIBAN"],
+      "names": ["Kho hàng hóa", "KHO Ecom gửi bán"]
+    },
+    "operations": {
+      "description": "Kho vận hành thực tế - TÍNH vào tồn kho",
+      "count": 20,
+      "HCM": ["KHOHCM002","KHOHCM004","KHOHCM006","KHOHCM008","KHOHCM010","KHOHCM012","KHOHCM014","KHOHCM016","KHOHCM023","KHOTONGHCM-20%"],
+      "HN": ["KHOHN001","KHOHN003","KHOHN005","KHOHN007","KHOHN009","KHOHN011","KHOHN017","KHOHN019","KHOHN022","KHOHN025","KHOTONGHN 20%"]
+    },
+    "transit": {
+      "description": "Kho đi đường (hàng đang vận chuyển giữa 2 đầu)",
+      "codes": ["KHODDAURA", "KHODDSAKA", "KHODDTCR"],
+      "note": "Tùy mục đích có thể tính hoặc không tính vào tồn kho"
+    },
+    "accounting": {
+      "description": "Chi kế toán dùng - KHÔNG tính vào tồn kho thực",
+      "codes": ["KHOCCDC", "KHONVL", "KHO.QT", "KHOQT", "KHOTONG"]
+    },
+    "accounting_fra": {
+      "description": "Chi kế toán bên FRA (TTC-FRA) - KHÔNG tính vào tồn kho thực",
+      "codes": ["KHOHCM", "KHOHN"]
+    },
+    "adjustment": {
+      "description": "Kho xử lý chênh lệch (tồn trên số nhưng thực tế không có)",
+      "codes": ["KHO030", "KHOHN031"]
+    },
+    "inactive": {
+      "description": "Không dùng nữa",
+      "codes": ["chờ huỷ", "dev", "HBDDTEST", "KHOHCM028", "KHOHN027"]
+    }
+  },
+
+  "filter_guide": {
+    "inventory_real": "Lọc category='operations' hoặc 'transit'. Loại trừ exclude_always, accounting, accounting_fra, adjustment, inactive",
+    "warehouse_name_exclude": ["Kho hàng hóa", "KHO Ecom gửi bán", "Kho CCDC", "Kho Nguyên vật liệu", "Kho quà tặng", "KHO TỔNG", "KHO XL HCM", "KHO XL HN", "Kho Hồ Chí Minh", "Kho Hà Nội", "Chờ huỷ", "Kho dev", "Kho hàng bán đi đường test", "Kho TTC HCM", "Kho TTC HN"],
+    "warehouse_code_exclude": ["KHOHH","KHOGUIBAN","KHOCCDC","KHONVL","KHO.QT","KHOQT","KHOTONG","KHO030","KHOHN031","KHOHCM","KHOHN","chờ huỷ","dev","HBDDTEST","KHOHCM028","KHOHN027"]
+  }
+}
