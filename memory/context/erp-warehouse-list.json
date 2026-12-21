@@ -84,8 +84,16 @@
   },
 
   "filter_guide": {
-    "inventory_real": "Lọc category='operations' hoặc 'transit'. Loại trừ exclude_always, accounting, accounting_fra, adjustment, inactive",
-    "warehouse_name_exclude": ["Kho hàng hóa", "KHO Ecom gửi bán", "Kho CCDC", "Kho Nguyên vật liệu", "Kho quà tặng", "KHO TỔNG", "KHO XL HCM", "KHO XL HN", "Kho Hồ Chí Minh", "Kho Hà Nội", "Chờ huỷ", "Kho dev", "Kho hàng bán đi đường test", "Kho TTC HCM", "Kho TTC HN"],
-    "warehouse_code_exclude": ["KHOHH","KHOGUIBAN","KHOCCDC","KHONVL","KHO.QT","KHOQT","KHOTONG","KHO030","KHOHN031","KHOHCM","KHOHN","chờ huỷ","dev","HBDDTEST","KHOHCM028","KHOHN027"]
+    "method": "WHITELIST - chỉ tính tồn kho ở các kho trong danh sách include",
+    "inventory_whitelist": {
+      "si_online": ["KHOHCM004","KHOHN003","KHO003","KHO004"],
+      "ecom": ["KHOHCM010","KHOHN009","KHO009","KHO010","KHOHCM023","KHOHN017","KHO023","KHO017"],
+      "mt": ["KHOHCM006","KHOHN005","KHO005","KHO006"],
+      "gt": ["KHOHCM008","KHOHN007","KHO007","KHO008"],
+      "kho_tong": ["KHOHCM002","KHOHN001","KHO001","KHO002"],
+      "kho_20pct": ["KHOTONGHCM-20%","KHOTONGHN 20%","KHOV20HCM","KHOV20HN"],
+      "di_duong": ["KHODDAURA","KHODDSAKA","KHODDTCR","KHO018"]
+    },
+    "note": "Tất cả kho KHÔNG có trong whitelist đều bị loại trừ: kế toán, thanh lý, MKT, adjustment, inactive, v.v."
   }
 }

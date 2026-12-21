@@ -37,8 +37,16 @@ const H = { Authorization: `Bearer ${token}` };
 reports/revenue, reports/sales, dashboard, analytics, debts, accounting, invoices, receipts, payments, warehouses, stock-transfers
 
 ## Quy tắc quan trọng
-- **LUÔN loại trừ "Kho hàng hóa" và "Kho hàng gửi bán"** khỏi mọi tính toán giá trị tồn kho
+- **WHITELIST**: Chỉ tính tồn kho ở các kho vận hành sau:
+  - 4 team: Sỉ, Ecom, MT, GT (cả HCM và HN)
+  - Kho tổng HCM/HN (holdings)
+  - Kho giữ 20% HCM/HN
+  - 3 kho đi đường: Aura, Saka, TCR
+- **LUÔN loại trừ "Kho hàng hóa" và "Kho hàng gửi bán"** khỏi mọi tính toán
+- Kho thanh lý, MKT, kế toán, adjustment, inactive: KHÔNG tính
 - API inventory chỉ trả số lượng (unit_in_stock), KHÔNG có giá trị tiền
+- Giá trị tính = NXT giá vốn bình quân (scratchpad/nxt_sku_cost.json) × tồn kho ERP
+- Chi tiết whitelist: memory/context/erp-warehouse-list.json → filter_guide.inventory_whitelist
 
 ## Cache Files
 - `erp-data-cache.json` - Summary cache (trong repo)
@@ -52,3 +60,5 @@ reports/revenue, reports/sales, dashboard, analytics, debts, accounting, invoice
 | 2026-12-01 | First sync | curl + Playwright test |
 | 2026-12-09 | 8674 inventory | Full inventory sync |
 | 2026-12-11 | Full sync | 2307 orders, 2229 products, 5000+ customers, 1000+ suppliers |
+| 2026-12-20 | 8861 inventory | Inventory refresh |
+| 2026-12-21 | Recalc | Whitelist kho: 77.38 tỷ (ops) + 1.77 tỷ (transit ERP). Loại thanh lý, MKT, kế toán |
