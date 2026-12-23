@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "version": "3.0",
-    "pulled_at": "2026-12-16",
-    "previous_pull": "2026-12-14",
+    "version": "4.0",
+    "pulled_at": "2026-12-23",
+    "previous_pull": "2026-12-16",
     "source": "ERP API tcr-be-prod.fansipanlabs.com/v1",
     "sync_method": "Playwright request.newContext() API",
     "tenant": "[see memory]",
@@ -27,7 +27,7 @@
     ]
   },
   "products": {
-    "total": 2281,
+    "total": 2339,
     "brands": 20,
     "categories": 83,
     "by_brand": {
@@ -47,36 +47,38 @@
       "Etiaxil": 11,
       "EL Ganso": 9,
       "Khác": 33
-    }
+    },
+    "note": "Brand breakdown from previous sync, total updated"
   },
   "orders": {
-    "total": 2592,
-    "date_range": "2026-08 → 2026-12-16",
+    "total": 2982,
+    "date_range": "2026-08 → 2026-12-23",
     "channel": "POS",
     "summary": {
-      "total_amount": 70252146927,
+      "total_amount": 85772260968,
       "count_by_status": {
-        "COMPLETED": 1798,
-        "CANCELED": 354,
-        "DELIVERING": 194,
-        "RETURNED": 11,
-        "CONFIRMED": 8,
-        "PENDING": 6,
-        "DRAFT": 8
+        "COMPLETED": 2184,
+        "CANCELED": 467,
+        "DELIVERING": 245,
+        "RETURNED": 47,
+        "DELIVER_FAILED": 14,
+        "CONFIRMED": 3,
+        "PENDING": 12,
+        "DRAFT": 10
       },
       "count_by_status_group": {
-        "all": 2379,
-        "completed": 1808,
-        "cancelled": 357,
-        "awaiting_handover": 30,
-        "handover": 85,
-        "returned": 20,
-        "shipping": 36,
-        "packing": 21,
+        "all": 2982,
+        "completed": 2208,
+        "cancelled": 468,
+        "awaiting_handover": 39,
+        "handover": 84,
+        "returned": 61,
+        "shipping": 61,
+        "packing": 36,
+        "awaiting_confirmation": 12,
         "awaiting_packing": 1,
-        "awaiting_confirmation": 6,
-        "new": 7,
-        "draft": 8
+        "draft": 10,
+        "new": 2
       }
     },
     "by_month_prev": {
@@ -86,67 +88,67 @@
       "2026-11": {"count": 1642, "revenue": 50730000000},
       "2026-12_to_11": {"count": 605, "revenue": 11450000000}
     },
-    "note": "Revenue by_month from previous sync (2026-12-11). Total from API summary = 70.25 tỷ"
+    "note": "Total 85.77 tỷ from API summary. by_month_prev from 2026-12-11 sync. API returns max 100 items/page (1500 of 2982 fetched for item-level data)."
   },
   "customers": {
-    "total": 5211,
+    "total": 5406,
     "note": "Full count from pagination.total"
   },
   "suppliers": {
-    "total": 2610,
+    "total": 2654,
     "note": "Full count from pagination.total"
   },
   "purchase_orders": {
-    "total": 41
+    "total": 46
   },
   "inventory": {
-    "total_records": 8810,
-    "data_date": "2026-12-16",
-    "fetched_records": 8810,
+    "total_records": 9027,
+    "data_date": "2026-12-23",
+    "fetched_records": 9027,
     "excluded_warehouses": ["Kho hàng hóa", "Kho hàng gửi bán"],
-    "total_units_excl_kho_hh": 1730986,
-    "excluded_units_kho_hh_gui_ban": 299924,
+    "total_units_excl_kho_hh": 5259555,
+    "excluded_units_kho_hh_gui_ban": 370132,
     "rule": "LUÔN loại trừ Kho hàng hóa và Kho hàng gửi bán khỏi mọi tính toán giá trị tồn kho",
     "by_store": {
-      "TCR Holdings": 744838,
-      "TTC-FRA": 401238,
-      "AURA LINK": 310375,
-      "TCR DISTRIBUTING": 172101,
-      "SAKA BEAUTY": 59153,
-      "Demo": 42840,
-      "ASTRID": 300,
-      "ROOCARE": 141
+      "TCR Holdings": 2894010,
+      "TTC-FRA": 1044483,
+      "AURA LINK": 622179,
+      "TCR DISTRIBUTING": 402688,
+      "Demo": 82654,
+      "SAKA BEAUTY": 79641,
+      "ASTRID": 69464,
+      "ROOCARE": 64436
     },
     "by_category_top15": {
-      "Nguyên vật liệu": 742168,
-      "Fullsize": 306859,
-      "Marvis": 152755,
-      "Gift": 65134,
-      "Deoklear": 62985,
-      "Hetras": 48893,
-      "DDVS": 48038,
-      "MISA (chưa PL)": 45917,
-      "DrAlthea": 45824,
-      "Kem dưỡng": 36578,
-      "Armaf": 32529,
-      "Dầu gội": 27240,
-      "Lăn khử mùi": 26547,
-      "KHAC": 25154,
-      "Dernedic": 22887
+      "Nguyên vật liệu": 3063557,
+      "Fullsize": 421629,
+      "Marvis": 390511,
+      "MISA (chưa PL)": 211341,
+      "Gift": 198597,
+      "Armaf": 184163,
+      "Bodyspray": 145846,
+      "Deoklear": 104305,
+      "Hetras": 78413,
+      "Dernedic": 66908,
+      "DDVS": 46957,
+      "DrAlthea": 46770,
+      "Kem dưỡng": 38054,
+      "SRM": 28198,
+      "La rive": 27893
     },
     "by_warehouse_top10": {
-      "KHO TỔNG HCM": 514511,
-      "Kho ecom HN": 150027,
-      "Kho Hồ Chí Minh": 129008,
-      "Kho ecom HCM": 122341,
-      "Kho nguyên vật liệu": 100359,
-      "Kho Hà Nội": 100080,
-      "KHO SỈ ONLINE HN": 90985,
-      "KHO SỈ ONLINE HCM": 83833,
-      "KHO TỔNG HN": 60408,
-      "Kho Tổng Hà Nội -20%": 56910
+      "KHO TỔNG HCM": 1635645,
+      "KHO TỔNG HN": 974198,
+      "Kho nguyên vật liệu": 604095,
+      "KHO SỈ ONLINE HN": 268146,
+      "Kho ecom HN": 263912,
+      "Kho ecom HCM": 261792,
+      "Kho Hồ Chí Minh": 198299,
+      "KHO SỈ ONLINE HCM": 158469,
+      "Kho Hà Nội": 100132,
+      "Kho Tổng Hà Nội -20%": 89101
     },
-    "note": "Full inventory fetched 8810/8810 records. Units exclude Kho hàng hóa & Kho hàng gửi bán per rule."
+    "note": "Full inventory fetched 9027/9027 records. Units exclude Kho hàng hóa & Kho hàng gửi bán per rule."
   },
   "users": {
     "total": 100,
@@ -175,10 +177,10 @@
     },
     "pagination": {
       "products": "page + page_size, data=array, pagination separate",
-      "orders": "page + page_size, items array + total + summary at root",
+      "orders": "page + page_size (max 100/page), items array + total + summary at root",
       "customers": "page + limit, data=array, pagination separate",
       "suppliers": "page (20/page), data=array, pagination separate",
-      "inventory": "page + page_size, data=array + total at root",
+      "inventory": "page + page_size (200 OK), data=array + total at root",
       "categories": "page + limit, data=array, pagination separate"
     }
   },
@@ -187,6 +189,8 @@
     {"date": "2026-12-09", "note": "Full inventory sync - 8674 records"},
     {"date": "2026-12-11", "note": "Full sync - 2307 orders, 2229 products, 5000+ customers, 1000+ suppliers"},
     {"date": "2026-12-14", "note": "Full sync v3 - 2230 products, 2379 orders, 5087 customers, 2582 suppliers, 8747 inventory (3600 fetched). Base tokens expired."},
-    {"date": "2026-12-16", "note": "Full sync v4 - 2281 products, 2592 orders, 5211 customers, 2610 suppliers, 8810 inventory (all fetched). Base MCP connected."}
+    {"date": "2026-12-16", "note": "Full sync v4 - 2281 products, 2592 orders, 5211 customers, 2610 suppliers, 8810 inventory (all fetched). Base MCP connected."},
+    {"date": "2026-12-20", "note": "Inventory refresh - 8861 records. Recalc whitelist: 77.38 tỷ (ops) + 1.77 tỷ (transit)."},
+    {"date": "2026-12-23", "note": "Full sync v5 - 2339 products, 2982 orders (85.77 tỷ), 5406 customers, 2654 suppliers, 9027 inventory (all fetched), 46 POs."}
   ]
 }

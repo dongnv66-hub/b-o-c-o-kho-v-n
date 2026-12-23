@@ -22,10 +22,10 @@ const H = { Authorization: `Bearer ${token}` };
 | Endpoint | Pagination | Ghi chú |
 |----------|-----------|---------|
 | /v1/products | page + page_size | KHÔNG dùng limit |
-| /v1/orders | page + page_size | Returns `items` array |
+| /v1/orders | page + page_size (max 100/page) | Returns `items` array + `summary` with totals |
 | /v1/customers | page + limit | |
 | /v1/suppliers | page (20/page) | |
-| /v1/inventory | page + page_size | 8717 records |
+| /v1/inventory | page + page_size (200 OK) | 9027 records |
 | /v1/stores | - | 10 stores |
 | /v1/purchase-orders | page (20/page) | |
 | /v1/categories | page + limit | |
@@ -49,10 +49,12 @@ reports/revenue, reports/sales, dashboard, analytics, debts, accounting, invoice
 - Chi tiết whitelist: memory/context/erp-warehouse-list.json → filter_guide.inventory_whitelist
 
 ## Cache Files
-- `erp-data-cache.json` - Summary cache (trong repo)
+- `erp-data-cache.json` - Summary cache (trong repo), updated 2026-12-23
 - `scratchpad/erp_cache_20261211.json` - Full raw data 48.7MB
-- `scratchpad/erp_orders_all.json` - 2307 đơn hàng
-- `scratchpad/erp_inventory_full.json` - 8674 tồn kho
+- `scratchpad/erp_orders_20261223.json` - 2982 đơn hàng (1500 items fetched, API summary complete)
+- `scratchpad/erp_inventory_20261223.json` - 9027 tồn kho (all fetched)
+- `scratchpad/erp_orders_all.json` - 2307 đơn hàng (old, from 12-16)
+- `scratchpad/erp_inventory_full.json` - 8810 tồn kho (old, from 12-16)
 
 ## Lịch sử Sync
 | Ngày | Records | Ghi chú |
@@ -62,3 +64,4 @@ reports/revenue, reports/sales, dashboard, analytics, debts, accounting, invoice
 | 2026-12-11 | Full sync | 2307 orders, 2229 products, 5000+ customers, 1000+ suppliers |
 | 2026-12-20 | 8861 inventory | Inventory refresh |
 | 2026-12-21 | Recalc | Whitelist kho: 77.38 tỷ (ops) + 1.77 tỷ (transit ERP). Loại thanh lý, MKT, kế toán |
+| 2026-12-23 | Full sync v5 | 2339 products, 2982 orders (85.77 tỷ), 5406 customers, 2654 suppliers, 9027 inventory, 46 POs |
