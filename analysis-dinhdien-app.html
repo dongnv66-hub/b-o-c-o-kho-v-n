@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Phân tích App Định biên TCR</title>
+<style>
+:root {
+  --bg: #f8f9fc; --fg: #1a1a2e; --card: #ffffff; --border: #e2e5ef;
+  --accent: #4361ee; --accent2: #7209b7; --accent3: #f72585;
+  --tag-bg: #eef0f8; --tag-fg: #4361ee; --code-bg: #f1f3f9;
+  --ok: #06d6a0; --warn: #ffd166; --bad: #ef476f;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f0f1a; --fg:#e8e8f0; --card:#1a1a2e; --border:#2a2a40;
+  --accent:#6b8aff; --accent2:#a855f7; --accent3:#ff6b9d;
+  --tag-bg:#1e1e36; --tag-fg:#8ba3ff; --code-bg:#14142a;
+  --shadow: 0 1px 3px rgba(0,0,0,.3); color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --bg:#0f0f1a; --fg:#e8e8f0; --card:#1a1a2e; --border:#2a2a40;
+  --accent:#6b8aff; --accent2:#a855f7; --accent3:#ff6b9d;
+  --tag-bg:#1e1e36; --tag-fg:#8ba3ff; --code-bg:#14142a;
+  --shadow: 0 1px 3px rgba(0,0,0,.3); color-scheme:dark
+}
+* { margin:0; box-sizing:border-box }
+body {
+  background: var(--bg); color: var(--fg); line-height:1.65;
+  padding-left: max(16px, env(safe-area-inset-left,0px));
+  padding-right: max(16px, env(safe-area-inset-right,0px));
+  padding-block: 20px;
+  max-width: 900px; margin: 0 auto; font-size: 15px;
+}
+h1 { font-size:1.8em; font-weight:800; margin-bottom:.3em; color:var(--accent) }
+h2 { font-size:1.35em; font-weight:700; margin:2em 0 .6em; padding-bottom:.3em; border-bottom:2px solid var(--accent); color:var(--accent) }
+h3 { font-size:1.1em; font-weight:700; margin:1.4em 0 .4em; color:var(--accent2) }
+h4 { font-size:1em; font-weight:600; margin:1em 0 .3em; color:var(--fg) }
+p { margin:.5em 0 }
+.subtitle { color:var(--accent2); font-size:.95em; margin-bottom:1.5em }
+
+.card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:.8em 0; box-shadow:var(--shadow) }
+.card h3 { margin-top:0 }
+
+.tag { display:inline-block; background:var(--tag-bg); color:var(--tag-fg); padding:2px 10px; border-radius:12px; font-size:.8em; font-weight:600; margin:2px }
+.tag.risk { background:#fce4ec; color:#c62828 }
+.tag.ok { background:#e8f5e9; color:#2e7d32 }
+.tag.info { background:#e3f2fd; color:#1565c0 }
+@media(prefers-color-scheme:dark){
+  .tag.risk{background:#3a1520;color:#ff6b8a} .tag.ok{background:#1a3020;color:#6bda8a} .tag.info{background:#152030;color:#6baeff}
+}
+:root[data-theme="dark"] .tag.risk{background:#3a1520;color:#ff6b8a}
+:root[data-theme="dark"] .tag.ok{background:#1a3020;color:#6bda8a}
+:root[data-theme="dark"] .tag.info{background:#152030;color:#6baeff}
+
+code { background:var(--code-bg); padding:2px 6px; border-radius:4px; font-size:.88em; font-family:'SF Mono',Consolas,monospace }
+pre { background:var(--code-bg); padding:14px; border-radius:8px; overflow-x:auto; font-size:.85em; line-height:1.5; margin:.6em 0; font-family:'SF Mono',Consolas,monospace }
+pre code { background:none; padding:0 }
+
+table { width:100%; border-collapse:collapse; margin:.6em 0; font-size:.9em }
+th,td { padding:8px 10px; text-align:left; border-bottom:1px solid var(--border) }
+th { font-weight:600; background:var(--tag-bg); position:sticky; top:0 }
+.tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch }
+
+ul,ol { padding-left:1.4em; margin:.4em 0 }
+li { margin:.3em 0 }
+li::marker { color:var(--accent) }
+
+.flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:.6em 0 }
+.flow .step { background:var(--tag-bg); padding:6px 12px; border-radius:8px; font-size:.85em; font-weight:500 }
+.flow .arrow { color:var(--accent); font-weight:700 }
+
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px }
+
+.formula { background:linear-gradient(135deg,var(--code-bg),var(--tag-bg)); padding:14px 16px; border-radius:10px; border-left:4px solid var(--accent); margin:.6em 0; font-size:.92em }
+
+.toc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin:1em 0 }
+.toc a { color:var(--accent); text-decoration:none; display:block; padding:4px 0; font-size:.92em }
+.toc a:hover { text-decoration:underline }
+.toc .indent { padding-left:1.2em }
+
+.warn-box { background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:12px 14px; margin:.6em 0; font-size:.9em }
+@media(prefers-color-scheme:dark){.warn-box{background:#2a2510;border-color:#665520}}
+:root[data-theme="dark"] .warn-box{background:#2a2510;border-color:#665520}
+
+hr { border:none; border-top:1px solid var(--border); margin:2em 0 }
+
+@media(max-width:600px){
+  body { font-size:14px }
+  h1 { font-size:1.5em }
+  .grid2 { grid-template-columns:1fr }
+  pre { font-size:.8em; padding:10px }
+}
+</style>
+</head>
+<body>
+
+<h1>Phân tích kỹ thuật App Định biên TCR 2026-2027</h1>
+<p class="subtitle">Artifact: Tổng hợp định biên 2026-2027 &middot; 2,513 dòng &middot; 11 tabs &middot; Phân tích 29/12/2026</p>
+
+<div class="toc">
+<strong>Mục lục</strong>
+<a href="#arch">I. Kiến trúc tổng thể</a>
+<a href="#data" class="indent">1.1 Nguồn dữ liệu & Kết nối</a>
+<a href="#db" class="indent">1.2 Artifact DB (Lưu trữ)</a>
+<a href="#t1">II. Tab 1 — Tổng hợp</a>
+<a href="#t2">III. Tab 2 — Theo tháng 2027</a>
+<a href="#t3">IV. Tab 3 — Nguồn dữ liệu</a>
+<a href="#t4">V. Tab 4 — Cơ cấu tổ chức</a>
+<a href="#t5">VI. Tab 5 — Định biên chi tiết</a>
+<a href="#t6">VII. Tab 6 — MTCV (Mô tả công việc)</a>
+<a href="#t7">VIII. Tab 7 — Chi phí nhân sự 2027</a>
+<a href="#t8">IX. Tab 8 — Chi phí thực tế 2026</a>
+<a href="#t9">X. Tab 9 — Đánh giá chênh lệch 26-27</a>
+<a href="#t10">XI. Tab 10 — Doanh thu</a>
+<a href="#t11">XII. Tab 11 — Đối chiếu Data</a>
+<a href="#cross">XIII. Tính năng Cross-cutting</a>
+<a href="#risk">XIV. Rủi ro & Khuyến nghị</a>
+</div>
+
+<!-- ===== KIẾN TRÚC ===== -->
+<h2 id="arch">I. Kiến trúc tổng thể</h2>
+
+<div class="card">
+<h3>Stack công nghệ</h3>
+<div class="grid2">
+<div>
+<h4>Frontend</h4>
+<ul>
+<li>Vanilla HTML/JS (không framework)</li>
+<li>SheetJS (XLSX) — đọc/ghi Excel</li>
+<li>JSZip — parse file .docx (MTCV)</li>
+<li>Chart rendering bằng CSS thuần (không chart library)</li>
+</ul>
+</div>
+<div>
+<h4>Backend / Data</h4>
+<ul>
+<li>Artifact DB — lưu config, notes, assignments</li>
+<li>MCP Connectors — Google Sheets, Drive</li>
+<li>Room capability — live collaboration</li>
+<li>Downloads capability — export Excel</li>
+</ul>
+</div>
+</div>
+</div>
+
+<h3 id="data">1.1 Nguồn dữ liệu & Kết nối</h3>
+
+<div class="tbl-wrap"><table>
+<tr><th>Nguồn</th><th>ID / URL</th><th>Dùng ở Tab</th><th>Cách đọc</th></tr>
+<tr><td>Data nguồn (định biên)</td><td><code>1kf-7diY9E5P4x4mr6S645FfYOaXxGRb3cdH3S45PmgI</code></td><td>1,2,5,11</td><td>MCP Google Sheets <code>get_values</code></td></tr>
+<tr><td>File đăng ký (per team)</td><td>Google Drive link riêng biệt</td><td>2,3,5,7</td><td>MCP Drive → Sheets hoặc XLSX download</td></tr>
+<tr><td>Bảng lương T11/2026</td><td><code>1g2n_QBy8sQhju9RGNCdKPF1hOcfCBIfQDkFuJnMaPyc</code></td><td>7</td><td>MCP Google Sheets (tab BL_11.2026)</td></tr>
+<tr><td>Chi phí 2026</td><td><code>1_NQZRfahSTmsJE9jk0pJSgYK3w4gdJIunt2vvPPeUxE</code></td><td>8,9,10</td><td>MCP Google Sheets (6 tabs song song)</td></tr>
+<tr><td>MTCV folder (per team)</td><td>Hardcoded Drive folder IDs (20 teams)</td><td>6</td><td>MCP Drive list + download .docx</td></tr>
+</table></div>
+
+<div class="flow">
+<span class="step">Google Sheets</span><span class="arrow">&rarr;</span>
+<span class="step">MCP Connector</span><span class="arrow">&rarr;</span>
+<span class="step">fetchTeam() / loadData()</span><span class="arrow">&rarr;</span>
+<span class="step">parseSheet()</span><span class="arrow">&rarr;</span>
+<span class="step">teams[].res</span><span class="arrow">&rarr;</span>
+<span class="step">render()</span>
+</div>
+
+<h3 id="db">1.2 Artifact DB — 10 paths lưu trữ</h3>
+
+<div class="tbl-wrap"><table>
+<tr><th>Path</th><th>Nội dung</th><th>Ghi bởi Tab</th></tr>
+<tr><td><code>teams/{id}</code></td><td>Config team: link, khoi, name, pb, bp, adj26, adj27, note, res (kết quả fetch)</td><td>3,4,11</td></tr>
+<tr><td><code>settings/cost</code></td><td>payPct — % vị trí trong rank lương</td><td>7</td></tr>
+<tr><td><code>settings/org</code></td><td>Layout sơ đồ tổ chức (hierarchical)</td><td>4</td></tr>
+<tr><td><code>settings/mtyc</code></td><td>Override yêu cầu đầu ra MTCV</td><td>6</td></tr>
+<tr><td><code>settings/mtassign</code></td><td>Gán MTCV file → position</td><td>6</td></tr>
+<tr><td><code>settings/mtfolders</code></td><td>Mapping Drive folder cho MTCV</td><td>6</td></tr>
+<tr><td><code>settings/cp26</code></td><td>Override team assignment cho chi phí 2026</td><td>8</td></tr>
+<tr><td><code>settings/dgcp</code></td><td>Nhận xét phân tích chênh lệch</td><td>9</td></tr>
+<tr><td><code>settings/dt27</code></td><td>Doanh thu mục tiêu 2027 theo brand</td><td>9,10</td></tr>
+<tr><td><code>mtcv/{fileId}</code></td><td>Từng bản MTCV đã parse</td><td>6</td></tr>
+</table></div>
+
+<!-- ===== TAB 1 ===== -->
+<h2 id="t1">II. Tab 1 — Tổng hợp (Summary)</h2>
+
+<div class="card">
+<span class="tag info">Dashboard</span> <span class="tag ok">Read-only</span>
+
+<h4>Hàm chính</h4>
+<ul>
+<li><code>groups()</code> — Nhóm teams theo trường <code>khoi</code>, mỗi group chứa array teams, tổng v26, v27, m[0..11]</li>
+<li><code>totals(G)</code> — Cộng dồn tất cả groups: <code>v26 += g.v26</code>, <code>v27 += g.v27</code>, <code>m[i] += g.m[i]</code></li>
+<li><code>sorted()</code> — Sắp xếp teams theo khối → tên</li>
+</ul>
+
+<h4>Cách tính headcount</h4>
+<div class="formula">
+<strong>val(t)</strong> — Lấy headcount 2027:<br>
+1. Nếu <code>t.res.src === 'file'</code> → tổng <code>c27</code> từ danh sách positions + adj27<br>
+2. Nếu <code>t.res.v26</code> tồn tại → dùng Data nguồn count<br>
+3. Fallback → <code>adj27</code> thủ công<br><br>
+
+<strong>val0(t)</strong> — Lấy headcount 2026 (3 cách):<br>
+1. File đăng ký → tổng <code>c26</code> từ positions<br>
+2. Data nguồn → <code>dataCount(t)</code> đếm nhân sự matching <code>t.pb</code> (phòng ban) và <code>t.bp</code> (bộ phận)<br>
+3. Manual → <code>adj26</code>
+</div>
+
+<h4>Hiển thị</h4>
+<ul>
+<li>4 KPI cards: ĐB 2026, ĐB 2027, Chênh lệch, % thay đổi</li>
+<li>Bar chart CSS: so sánh v26 vs v27 theo từng khối</li>
+<li>Minibar cho từng team trong group</li>
+</ul>
+</div>
+
+<!-- ===== TAB 2 ===== -->
+<h2 id="t2">III. Tab 2 — Theo tháng 2027</h2>
+
+<div class="card">
+<span class="tag info">Monthly breakdown</span>
+
+<h4>Logic tính theo tháng</h4>
+<div class="formula">
+Với mỗi team có file đăng ký:<br>
+<code>t.res.pos</code> chứa array positions, mỗi position có <code>m[0..11]</code> = headcount T1-T12/2027<br><br>
+
+Tổng team tháng i = <code>sum(pos.m[i] for pos in t.res.pos)</code><br>
+Nếu không có file → dùng <code>val(t).v27</code> spread đều 12 tháng
+</div>
+
+<h4>Column chart</h4>
+<p>CSS bars hiển thị progression headcount từ T1 đến T12, grouped theo khối, expandable rows.</p>
+
+<div class="warn-box">
+<strong>Lưu ý:</strong> Nếu team chỉ có Data nguồn (không có file), headcount sẽ bằng nhau cả 12 tháng — không phản ánh được biến động theo tháng thực tế.
+</div>
+</div>
+
+<!-- ===== TAB 3 ===== -->
+<h2 id="t3">IV. Tab 3 — Nguồn dữ liệu</h2>
+
+<div class="card">
+<span class="tag">Data management</span> <span class="tag risk">MCP-dependent</span>
+
+<h4>fetchTeam(t) — Quy trình đọc file</h4>
+<div class="flow">
+<span class="step">1. Check t.link</span><span class="arrow">&rarr;</span>
+<span class="step">2. Drive metadata</span><span class="arrow">&rarr;</span>
+<span class="step">3. Resolve shortcut?</span><span class="arrow">&rarr;</span>
+<span class="step">4. GSheet hoặc Excel?</span><span class="arrow">&rarr;</span>
+<span class="step">5. Parse data</span>
+</div>
+
+<h4>Chi tiết từng bước</h4>
+<ol>
+<li><strong>Drive metadata</strong>: Gọi <code>mcp.Google_Drive.get_file_metadata(fileId)</code> — lấy mimeType, modifiedTime</li>
+<li><strong>Resolve shortcut</strong>: Nếu mimeType = <code>application/vnd.google-apps.shortcut</code> → lấy <code>shortcutDetails.targetId</code> và fetch lại</li>
+<li><strong>Phân loại file</strong>:
+  <ul>
+    <li>Google Sheet (<code>spreadsheet</code>) → <code>readGsheet(id, sheetName)</code> qua MCP <code>get_values</code></li>
+    <li>Excel (<code>.xlsx</code>) → <code>readXlsx(id)</code>: download binary qua MCP Drive → parse bằng SheetJS</li>
+  </ul>
+</li>
+<li><strong>Parse</strong>: Gọi <code>parseSheet(rows)</code> với data từ sheet chính + cost sheet riêng</li>
+</ol>
+
+<h4>readGsheet(id, sheet)</h4>
+<pre><code>// Đọc 2 sheets song song:
+// 1. Sheet chính (tên team hoặc "Đăng ký định biên") → positions, headcount
+// 2. Sheet "Chi phí nhân sự 2027" → cost data (salary ranges, BHXH...)
+// Trả về: { pos: [...positions], costRows: [...], costV: 2 }</code></pre>
+
+<h4>updateAll() — Batch update</h4>
+<pre><code>// 3 parallel workers xử lý đồng thời
+const worker = async () => {
+  while (q.length) {
+    const t = q.shift();
+    await updateOne(t);
+    progDone++; prog(); // progress bar
+  }
+};
+await Promise.all([worker(), worker(), worker()]);</code></pre>
+
+<h4>Trạng thái hiển thị</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Status</th><th>Điều kiện</th><th>Màu</th></tr>
+<tr><td>Đã cập nhật</td><td><code>res.src === 'file'</code> và không có lỗi</td><td style="color:var(--ok)">Xanh</td></tr>
+<tr><td>Lỗi</td><td><code>res.err</code> tồn tại</td><td style="color:var(--bad)">Đỏ</td></tr>
+<tr><td>Chưa tải</td><td>Không có <code>res</code> hoặc <code>res.src !== 'file'</code></td><td style="color:#888">Xám</td></tr>
+<tr><td>Theo Data</td><td>Team không có link, dùng Data nguồn</td><td style="color:var(--accent)">Xanh dương</td></tr>
+</table></div>
+</div>
+
+<!-- ===== TAB 4 ===== -->
+<h2 id="t4">V. Tab 4 — Cơ cấu tổ chức</h2>
+
+<div class="card">
+<span class="tag">Org Chart</span> <span class="tag ok">Drag & Drop</span>
+
+<h4>orgLayout() — Xây dựng layout</h4>
+<div class="formula">
+1. Load từ DB <code>settings/org</code> (nếu có saved layout)<br>
+2. Nếu không → auto-generate từ <code>khoi</code> grouping<br>
+3. Output: Array of <code>{ k: "Khối tên", teams: [tid1, tid2...] }</code>
+</div>
+
+<h4>orgRows(t) — Chi tiết vị trí</h4>
+<pre><code>// Trả về per position:
+// { pos: "Tên vị trí", lv: "Cấp bậc",
+//   c26: số người 2026, c27: số người 2027,
+//   n26: "Tên nhân sự 2026", n27: "Tên nhân sự 2027" }
+// Vacancy = c27 > số người có tên</code></pre>
+
+<h4>orgMove(tid, toK, beforeId)</h4>
+<p>Drag-and-drop: di chuyển team giữa các khối. Tự động save lại layout vào DB sau mỗi thao tác.</p>
+
+<h4>Tính năng hiển thị</h4>
+<ul>
+<li><strong>Zoom</strong>: 40% → 140%, slider control</li>
+<li><strong>Compact mode</strong>: Rút gọn hiển thị (ẩn chi tiết vị trí)</li>
+<li><strong>Year toggle</strong>: Switch giữa headcount 2026 vs 2027</li>
+<li><strong>Search</strong>: Tìm team/vị trí trong org chart</li>
+<li><strong>Avatars</strong>: Hiển thị initials nhân sự, vacancy marker</li>
+<li><strong>Panning</strong>: Drag to pan khi chart rộng hơn viewport</li>
+</ul>
+</div>
+
+<!-- ===== TAB 5 ===== -->
+<h2 id="t5">VI. Tab 5 — Định biên chi tiết</h2>
+
+<div class="card">
+<span class="tag">Core Parser</span> <span class="tag risk">Format-dependent</span>
+
+<h4>parseSheet(rows) — Parser chính (Critical)</h4>
+<p>Đây là hàm core parse file đăng ký từ Google Sheets/Excel. Logic phức tạp:</p>
+
+<pre><code>// Bước 1: Tìm header row
+// Scan rows để tìm dòng chứa "STT" hoặc "Vị trí" hoặc "Chức danh"
+// headerIdx = index của header row
+
+// Bước 2: Map cột theo header
+// Tìm cột: "Định biên hiện tại" → c26
+//          "Định biên 2027" → c27
+//          "T1", "T2"..."T12" → monthly columns
+//          "Nhân sự hiện tại" → n26 (tên người)
+//          "Nhân sự 2027" → n27
+//          "Cấp bậc" / "Level" → lv
+//          "Mức lương" / "Salary range" → sal
+
+// Bước 3: Parse từng row sau header
+// Mỗi row = 1 vị trí:
+// { stt, pos, lv, c26, c27, n26, n27, m[0..11], sal }
+
+// Bước 4: splitNames(nameStr)
+// Tách "Nguyễn A, Trần B" → ["Nguyễn A", "Trần B"]
+// Hỗ trợ dấu phẩy, xuống dòng, dấu chấm phẩy</code></pre>
+
+<h4>detailOf(t) — Output per team</h4>
+<div class="formula">
+Trả về:<br>
+<code>{ src: 'file'|'data', rows: [</code><br>
+&nbsp;&nbsp;<code>{ stt, pos, lv, c26, n26, c27, n27, m[0..11], hires, sal, out, sk }</code><br>
+<code>] }</code><br><br>
+Trong đó:<br>
+- <code>hires</code> = max(0, c27 - c26) = số cần tuyển mới<br>
+- <code>sal</code> = khoảng lương từ file (vd: "12-18 triệu")<br>
+- <code>out</code> = yêu cầu đầu ra (từ MTCV nếu có)<br>
+- <code>sk</code> = khung năng lực (từ MTCV nếu có)
+</div>
+
+<h4>hireOf(t) — Nhu cầu tuyển dụng</h4>
+<pre><code>// Per position:
+// tuyenMoi = max(0, c27 - c26)
+// Nếu c26 = 3, c27 = 5 → tuyển 2
+// Nếu c26 = 5, c27 = 3 → tuyển 0 (giảm biên, không phải tuyển)</code></pre>
+
+<div class="warn-box">
+<strong>Rủi ro parser:</strong> Nếu file đăng ký có format khác chuẩn (merge cells, header ở dòng khác, tên cột khác), parseSheet sẽ không tìm được header → trả về empty positions → headcount = 0.
+</div>
+</div>
+
+<!-- ===== TAB 6 ===== -->
+<h2 id="t6">VII. Tab 6 — MTCV (Mô tả công việc)</h2>
+
+<div class="card">
+<span class="tag accent3">Phức tạp nhất</span> <span class="tag risk">700+ dòng code</span>
+
+<h4>Kiến trúc multi-layer</h4>
+
+<div class="flow">
+<span class="step">1. Drive Folder</span><span class="arrow">&rarr;</span>
+<span class="step">2. List files (.docx)</span><span class="arrow">&rarr;</span>
+<span class="step">3. Download binary</span><span class="arrow">&rarr;</span>
+<span class="step">4. JSZip unzip</span><span class="arrow">&rarr;</span>
+<span class="step">5. XML parse</span><span class="arrow">&rarr;</span>
+<span class="step">6. Extract MTCV</span>
+</div>
+
+<h4>Bước 1: MT_FOLDER — Hardcoded folder IDs</h4>
+<pre><code>// 20 teams mapped:
+const MT_FOLDER = {
+  t01: "1abc...",  // TMĐT Shopee
+  t02: "1def...",  // TMĐT Lazada
+  // ... 20 teams total
+  t20: "1xyz..."   // HCNS
+};</code></pre>
+<div class="warn-box"><strong>Rủi ro:</strong> Thêm team mới phải sửa code, không config được từ UI.</div>
+
+<h4>Bước 2: mtScanTeam(tid) — Scan folder</h4>
+<pre><code>// Scan Google Drive folder tối đa 2 cấp sâu
+// Tìm file có mimeType:
+//   - application/vnd.openxmlformats-officedocument.wordprocessingml.document (.docx)
+//   - application/vnd.google-apps.document (Google Docs)
+// Google Docs → export as .docx trước khi parse
+// Trả về: [{ id, name, mimeType, modifiedTime }]</code></pre>
+
+<h4>Bước 3-5: mtParseText(xml) — Word XML Parser</h4>
+<pre><code>// 1. Download .docx binary qua MCP Drive
+// 2. JSZip extract → document.xml
+// 3. DOMParser parse XML với namespace handling:
+//    - w: = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+//    - Tìm w:p (paragraphs), w:tbl (tables), w:tc (table cells)
+//    - w:r/w:t = text runs
+
+// mtBlocks(xml) trích:
+// - paragraphs: { type:'p', text, bold, size }
+// - table rows: { type:'tr', cells: [text,...] }</code></pre>
+
+<h4>Bước 6: mtParse(xml) — Full MTCV Extractor</h4>
+<div class="formula">
+Output per MTCV file:<br>
+<code>{</code><br>
+&nbsp;&nbsp;<code>who: "Nguyễn Văn A",</code> // Tên người giữ vị trí<br>
+&nbsp;&nbsp;<code>vt: "Nhân viên kinh doanh",</code> // Vị trí<br>
+&nbsp;&nbsp;<code>title: "MTCV Nhân viên KD Shopee",</code><br>
+&nbsp;&nbsp;<code>info: { "Phòng ban": "TMĐT", "Cấp bậc": "NV" },</code> // Key-value metadata<br>
+&nbsp;&nbsp;<code>tasks: [</code> // Danh sách công việc<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>{ name: "Quản lý gian hàng", pct: 30, freq: "Hàng ngày", details: [...] }</code><br>
+&nbsp;&nbsp;<code>],</code><br>
+&nbsp;&nbsp;<code>auth: ["Duyệt đơn hàng dưới 5tr"],</code> // Quyền hạn<br>
+&nbsp;&nbsp;<code>co: ["Phối hợp kho xuất hàng"],</code> // Phối hợp<br>
+&nbsp;&nbsp;<code>tools: ["ERP", "Shopee Seller Center"]</code> // Công cụ<br>
+<code>}</code>
+</div>
+
+<h4>mtTeamInfo(t, files, pos) — Matching logic</h4>
+<pre><code>// So khớp MTCV file với position trong file đăng ký:
+// 1. Exact match: fileName chứa đúng tên position
+// 2. Fuzzy match: normalize tiếng Việt → so sánh từ khóa
+// 3. Manual assign: từ DB settings/mtassign (user override)
+// Nếu không match → hiển thị "Chưa gán" cho user assign thủ công</code></pre>
+
+<h4>mtExport() — Export Excel 5 sheets</h4>
+<ul>
+<li><strong>Công việc</strong>: Team, Vị trí, Tên công việc, Tỷ trọng %, Tần suất, Chi tiết</li>
+<li><strong>Quyền hạn</strong>: Team, Vị trí, Quyền hạn</li>
+<li><strong>Phối hợp</strong>: Team, Vị trí, Nội dung phối hợp</li>
+<li><strong>Vị trí</strong>: Yêu cầu đầu ra, Năng lực cốt lõi</li>
+<li><strong>Danh sách file</strong>: Team, File name, Drive link, Modified date</li>
+</ul>
+</div>
+
+<!-- ===== TAB 7 ===== -->
+<h2 id="t7">VIII. Tab 7 — Chi phí nhân sự 2027</h2>
+
+<div class="card">
+<span class="tag accent2">Core Calculation</span> <span class="tag info">4 nguồn data</span>
+
+<h4>costCtx() — Tham số mặc định</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Tham số</th><th>Giá trị</th><th>Ý nghĩa</th></tr>
+<tr><td><code>meal</code></td><td>30,000 VNĐ</td><td>Tiền ăn ca / ngày</td></tr>
+<tr><td><code>days</code></td><td>26</td><td>Số ngày công / tháng</td></tr>
+<tr><td><code>bh</code></td><td>0.215 (21.5%)</td><td>BHXH + BHYT + BHTN (phía công ty)</td></tr>
+<tr><td><code>cd</code></td><td>0.02 (2%)</td><td>Kinh phí công đoàn</td></tr>
+<tr><td><code>pct</code></td><td>0.75 (75%)</td><td>Vị trí trong rank lương (lo → hi)</td></tr>
+</table></div>
+
+<h4>4 nguồn ưu tiên — costOfTeam(t, ctx)</h4>
+
+<div class="card" style="border-left:4px solid var(--ok)">
+<h4>Nguồn 1: "file" — Sheet Chi phí nhân sự</h4>
+<p>Đọc từ sheet "Chi phí nhân sự 2027" trong file đăng ký. Chứa sẵn salary, BHXH, comm per position.</p>
+<pre><code>// Transformations:
+// applyPct(rows, pct) → điều chỉnh lương theo rank %
+//   lương = lo + pct × (hi - lo)
+//   VD: rank 12-18tr, pct=75% → lương = 12 + 0.75×6 = 16.5tr
+
+// applyNV(rows, P) → Force BHXH nhân viên 2027
+//   Nếu cấp bậc = "Nhân viên" → bhI = 5,700,000đ
+//   (mức lương đóng BHXH chuẩn cho NV)
+
+// fixL13(rows) → Auto-fix lương tháng 13
+//   Nếu thiếu l13 → l13 = (lương_TT + comm) × months/12</code></pre>
+</div>
+
+<div class="card" style="border-left:4px solid var(--accent)">
+<h4>Nguồn 2: "est" — Ước tính từ salary ranges</h4>
+<p>Khi có file đăng ký nhưng KHÔNG có sheet chi phí riêng. Dùng khoảng lương trong file để ước tính.</p>
+<div class="formula">
+Chi phí / người / tháng =<br>
+<code>Lương TT</code> + <code>Ăn ca (780K)</code> + <code>BHXH (21.5% × bhI)</code> + <code>CĐ (2% × bhI)</code> + <code>Comm BQ</code><br><br>
+Trong đó: <code>Lương TT = lo + pct × (hi - lo)</code><br>
+<code>bhI</code> = Mức lương đóng BHXH (theo cấp bậc, NV = 5.7tr)
+</div>
+</div>
+
+<div class="card" style="border-left:4px solid var(--warn)">
+<h4>Nguồn 3: "temp" — Từ bảng lương T11/2026</h4>
+<p>Khi team KHÔNG có file đăng ký. Lấy lương thực tế T11/2026 làm base.</p>
+<pre><code>// tempCost(t, ctx):
+// 1. Tìm nhân sự thuộc team trong bảng lương T11
+// 2. Per person: lương gross, phụ cấp, comm
+// 3. Map vào positions trong Data nguồn
+// 4. Gán salary range = lương thực tế ± 10%</code></pre>
+</div>
+
+<div class="card" style="border-left:4px solid var(--bad)">
+<h4>Nguồn 4: "none" — Không có data</h4>
+<p>Team không có file và không có trong bảng lương → hiển thị cảnh báo, không tính chi phí.</p>
+</div>
+
+<h4>Công thức tổng chi phí năm</h4>
+<div class="formula">
+<strong>Chi phí / vị trí / tháng:</strong><br>
+<code>per = headcount × (lương_TT + ăn_ca + BHXH_cty + CĐ + comm)</code><br><br>
+
+<strong>Chi phí 12 tháng:</strong><br>
+<code>totM[i] = sum(position.m[i] × position.per)</code> cho i = 0..11<br><br>
+
+<strong>Lương tháng 13:</strong><br>
+<code>l13 = (lương_TT + comm) × headcount_months / 12</code><br><br>
+
+<strong>Tổng năm = sum(totM) + sum(l13) + comm_T3 + comm_T8</strong>
+</div>
+
+<h4>Interactive rank selector</h4>
+<p>User chọn: "Theo file" | "30%" | "50%" | "70%" | "Custom" → toàn bộ chi phí recalculate.</p>
+<p>Lưu preference vào DB <code>settings/cost</code>: <code>{ payPct: 0.75 }</code></p>
+</div>
+
+<!-- ===== TAB 8 ===== -->
+<h2 id="t8">IX. Tab 8 — Chi phí thực tế 2026</h2>
+
+<div class="card">
+<span class="tag">Historical Data</span> <span class="tag info">6 sheets parallel</span>
+
+<h4>c26Load() — Đọc 6 sheets song song</h4>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>Sheet name</th><th>Nội dung</th></tr>
+<tr><td>1</td><td>Tổng hợp CPNS theo cá nhân</td><td>Chi phí per person per month (T1-T12)</td></tr>
+<tr><td>2</td><td>Lương</td><td>Lương gross, net, phụ cấp</td></tr>
+<tr><td>3</td><td>Thưởng 2026</td><td>Thưởng KD, comm, bonus</td></tr>
+<tr><td>4</td><td>2026 Doanh thu total</td><td>Doanh thu theo kênh/tháng</td></tr>
+<tr><td>5</td><td>Theo dõi biên chi phí NS</td><td>Budget vs actual tracking</td></tr>
+<tr><td>6</td><td>TỔNG HỢP 2026</td><td>Tổng hợp theo mục chi (lương, thưởng, BHXH, ăn ca...)</td></tr>
+</table></div>
+
+<h4>c26Build(raw) — Xử lý dữ liệu</h4>
+<pre><code>// 1. Merge data từ 3 sheets: cá nhân + lương + thưởng
+// 2. Per person: { mnv: "mã NV", name, dept, pos,
+//                  lg[0..11]: lương, th[0..11]: thưởng,
+//                  m[0..11]: tổng chi phí }
+// 3. Xử lý chuyển phòng ban giữa năm:
+//    Nếu 1 người ở 2 dept → split theo tháng chuyển</code></pre>
+
+<h4>c26Auto(r) — Auto-assign team (30+ rules)</h4>
+<pre><code>// Pattern matching department name → team ID:
+// "Shopee" | "shopee" → t01
+// "Lazada" | "lazada" → t02
+// "Livestream" | "live" → t14
+// "Kho" | "warehouse" → t03
+// "HCNS" | "Nhân sự" → t20
+// ... 30+ patterns
+// Unmatched → hiển thị cho user assign thủ công</code></pre>
+
+<h4>Cross-validation</h4>
+<p>So sánh tổng từ sheet TỔNG HỢP 2026 vs tổng computed từ per-person data. Nếu chênh > 1% → hiển thị warning.</p>
+
+<h4>Revenue channels tracking</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Channel</th><th>Key</th><th>Chi tiết</th></tr>
+<tr><td>E-commerce</td><td><code>ecom</code></td><td>Shopee, Lazada, Tiki, TikTok Shop</td></tr>
+<tr><td>Sỉ</td><td><code>si</code></td><td>Sỉ online + offline</td></tr>
+<tr><td>MT</td><td><code>mt</code></td><td>Modern Trade (Hasaki, Guardian...)</td></tr>
+<tr><td>GT</td><td><code>gt</code></td><td>General Trade</td></tr>
+<tr><td>TTC</td><td><code>ttc</code></td><td>Công ty TTC (đã dừng)</td></tr>
+</table></div>
+</div>
+
+<!-- ===== TAB 9 ===== -->
+<h2 id="t9">X. Tab 9 — Đánh giá chênh lệch 26-27</h2>
+
+<div class="card">
+<span class="tag accent3">Phân tích sâu nhất</span> <span class="tag ok">Auto-explain</span>
+
+<h4>dgCalc(L) — Tách 5 nguyên nhân chênh lệch</h4>
+
+<div class="formula">
+<strong>5 Drivers:</strong><br><br>
+
+1. <strong>hc</strong> (Số người) = <code>(h7 - h6) × rate6</code><br>
+&nbsp;&nbsp;&nbsp;→ Tác động của thay đổi headcount, giữ nguyên mức lương 2026<br><br>
+
+2. <strong>rate</strong> (Mức lương) = <code>s7 - s6 - hc_impact</code><br>
+&nbsp;&nbsp;&nbsp;→ Phần tăng/giảm do thay đổi mức lương per person<br><br>
+
+3. <strong>comm</strong> (Thưởng/comm) = <code>c7 - c6</code><br>
+&nbsp;&nbsp;&nbsp;→ Thay đổi phần thưởng và hoa hồng<br><br>
+
+4. <strong>oth</strong> (BHXH/ăn ca/phụ cấp) = <code>o7 - o6</code><br>
+&nbsp;&nbsp;&nbsp;→ Thay đổi phần phúc lợi bắt buộc<br><br>
+
+5. <strong>ctv</strong> (CTV Livestream) = <code>v7 - v6</code><br>
+&nbsp;&nbsp;&nbsp;→ Chi phí CTV (cộng tác viên) livestream riêng<br><br>
+
+<strong>Validation:</strong> <code>hc + rate + comm + oth + ctv = t7 - t6</code> (luôn khớp)
+</div>
+
+<h4>dgWhy(a) — Tự sinh giải thích tiếng Việt</h4>
+<pre><code>// Chọn top 3 drivers có |value| lớn nhất
+// Sinh câu:
+// "+15.2 bình quân thêm 2.5 người (8 → 10.5)"
+// "+8.3 lương bình quân mỗi người tăng (12.5 → 15.8 triệu)"
+// "-3.1 BHXH, ăn ca, phụ cấp giảm (5.2 → 4.3 triệu/tháng)"</code></pre>
+
+<h4>DG_HINT — Nhận xét gợi ý (pre-written)</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Team</th><th>Nhận xét gợi ý (29/12/2026)</th></tr>
+<tr><td>t14 (Livestream)</td><td>Số phiên live đăng ký 2027 tăng mạnh. Cần giải trình số phiên theo nhãn.</td></tr>
+<tr><td>t18</td><td>File gán cùng mức comm bình quân cho NV, trưởng nhóm mới và dự phòng. Cần tính lại.</td></tr>
+<tr><td>t03 (Kho)</td><td>2027 chưa có thưởng vận hành kho và OT → thực tế có thể cao hơn.</td></tr>
+<tr><td>t24 (Kho)</td><td>Giống t03 — thiếu OT và thưởng vận hành.</td></tr>
+<tr><td>t20</td><td>BQ 2026 thấp vì trống vị trí. Nên so với 3 tháng gần nhất.</td></tr>
+<tr><td>t15, t16</td><td>Team mới hình thành giữa/cuối 2026 → BQ cả năm thấp.</td></tr>
+<tr><td>t07</td><td>2027 có thêm comm đề xuất, 2026 chưa có.</td></tr>
+<tr><td>x:ttc</td><td>Bộ phận đã dừng, NS chuyển sang Sỉ Online.</td></tr>
+<tr><td>x:mcn</td><td>Bộ phận đã dừng, NS chuyển sang Livestream và TMĐT.</td></tr>
+</table></div>
+
+<h4>dgSalary(G) — Phát hiện chênh lệch lương cá nhân</h4>
+<div class="formula">
+Tìm nhân sự có |lương 2027 theo rank - lương thực tế 2026| / lương 2026 &ge; 10%<br><br>
+Logic: So sánh <code>c.g</code> (lương rank 2027) với <code>max(lg cuối 3 tháng 2026)</code><br>
+Output: name, team, position, lương hiện tại, lương 2027, chênh lệch, %
+</div>
+
+<h4>dgMissing(R) — Khoản chi thiếu trong 2027</h4>
+<pre><code>// Scan chi phí 2026 tìm khoản > 5tr/năm mà 2027 = 0:
+// - Làm thêm giờ (OT)
+// - Điện thoại
+// - Xăng xe
+// - Công tác phí
+// - Sinh nhật
+// - Kiêm nhiệm
+// - Lễ tết
+// Output: [tên khoản, số tiền 2026, lý do thiếu]</code></pre>
+
+<h4>Visualizations</h4>
+<ul>
+<li><strong>Waterfall chart</strong>: 2026 → [+hc] → [+rate] → [+comm] → [+oth] → [+ctv] → 2027</li>
+<li><strong>Horizontal bar chart</strong>: Per-team, 2 phía tăng/giảm, tỷ lệ theo width</li>
+<li><strong>Table chi tiết</strong>: Khối → team, BQ 2026, BQ 2027, chênh lệch, 5 drivers, lý do, nhận xét</li>
+</ul>
+</div>
+
+<!-- ===== TAB 10 ===== -->
+<h2 id="t10">XI. Tab 10 — Doanh thu</h2>
+
+<div class="card">
+<span class="tag">Revenue Analysis</span>
+
+<h4>Nguồn data</h4>
+<p>Từ tab Chi phí 2026 (c26): sheet "2026 Doanh thu total" đã được load cùng lúc.</p>
+
+<h4>renderR26(G) — Phân tích doanh thu</h4>
+<div class="formula">
+<strong>Revenue by channel:</strong><br>
+<code>c26.dt[0..n]</code> = Doanh thu tổng per month (n = số tháng có data)<br><br>
+
+<strong>Revenue per channel:</strong> ecom, si, mt, gt, ttc — per month<br><br>
+
+<strong>Department-level:</strong> aff, live, siX, mcnB, mcnN<br><br>
+
+<strong>KPIs:</strong><br>
+- Tổng doanh thu T1-Tn<br>
+- Doanh thu BQ tháng = tổng / n<br>
+- Chi phí NS / doanh thu = sum(cost) / sum(revenue) × 100%<br>
+- Doanh thu per 1 VNĐ chi phí NS = revenue / cost
+</div>
+
+<h4>r26Rows(G) — Team-level comparison</h4>
+<pre><code>// Per team:
+// { name, revenue, cost, ratio: cost/revenue,
+//   perPerson: revenue / headcount }
+// Sorted by ratio (cao → thấp = kém hiệu quả → tốt)</code></pre>
+</div>
+
+<!-- ===== TAB 11 ===== -->
+<h2 id="t11">XII. Tab 11 — Đối chiếu Data</h2>
+
+<div class="card">
+<span class="tag">Reconciliation</span> <span class="tag risk">Duplicate detection</span>
+
+<h4>renderCheck() — Đối chiếu toàn diện</h4>
+
+<h4>1. Duplicate detection</h4>
+<pre><code>// Map cb: tên nhân sự → [team1, team2...]
+// Nếu 1 người xuất hiện ở 2+ teams → cảnh báo
+// User quyết định: tính ở team nào,
+// hoặc tính 0.5 mỗi bên</code></pre>
+
+<h4>2. CTV / Intern handling</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Loại</th><th>Quy tắc mặc định</th><th>User override</th></tr>
+<tr><td>Nhân viên chính thức</td><td>Tính 1</td><td>—</td></tr>
+<tr><td>CTV (cộng tác viên)</td><td>Tính 1</td><td>Tính 1 / 0.5 / 0</td></tr>
+<tr><td>Intern (thực tập)</td><td>Tính 0.5</td><td>Tính 1 / 0.5 / 0</td></tr>
+<tr><td>Thời vụ</td><td>Tính 0.5</td><td>Tính 1 / 0.5 / 0</td></tr>
+</table></div>
+
+<h4>3. Unassigned people</h4>
+<p>Nhân sự trong Data nguồn không mapped vào team nào — do <code>pb</code> (phòng ban) hoặc <code>bp</code> (bộ phận) không khớp.</p>
+
+<h4>4. Per-team reconciliation</h4>
+<pre><code>// So sánh:
+// A = Headcount từ file đăng ký (parseSheet)
+// B = Headcount từ Data nguồn (đếm nhân sự matching)
+//
+// Hiển thị:
+// - Chênh lệch: A - B
+// - Người chỉ có trong Data (không có trong file)
+// - Người chỉ có trong file (không có trong Data)</code></pre>
+
+<h4>5. final26 selector</h4>
+<p>Per team, user chọn số cuối cùng cho ĐB 2026:</p>
+<ul>
+<li><strong>File</strong> — dùng số từ file đăng ký</li>
+<li><strong>Data</strong> — dùng số đếm từ Data nguồn</li>
+<li><strong>Manual</strong> — user nhập tay</li>
+</ul>
+</div>
+
+<!-- ===== CROSS-CUTTING ===== -->
+<h2 id="cross">XIII. Tính năng Cross-cutting</h2>
+
+<div class="card">
+<h3>Doanh thu mục tiêu 2027 (dt27)</h3>
+<p>Nhập doanh thu mục tiêu theo từng brand (tỷ đồng), lưu DB <code>settings/dt27</code>.</p>
+<p>Dùng trong: Tab 9 (cost/revenue projection), Tab 10 (so sánh), Scenario analysis.</p>
+</div>
+
+<div class="card">
+<h3>Scenario Analysis — renderSs27(G)</h3>
+<div class="formula">
+So sánh chi phí NS / doanh thu giữa 2026 (thực tế) và 2027 (kế hoạch):<br><br>
+<code>r6 = sum(cost_2026) / sum(revenue_2026)</code><br>
+<code>r7 = sum(cost_2027_monthly × 12) / sum(revenue_target_2027)</code><br><br>
+Nếu r7 > r6: "Chi phí tăng X% trong khi doanh thu tăng Y%"<br>
+"Để giữ tỷ lệ r6: cần doanh thu = cost_2027 / r6, hoặc giảm chi phí = cost_2027 - r6 × revenue_target"
+</div>
+</div>
+
+<div class="card">
+<h3>Cơ cấu chi phí 2027 — CS_I / csSplit()</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Key</th><th>Mục chi</th></tr>
+<tr><td><code>g</code></td><td>Chi phí lương (thỏa thuận)</td></tr>
+<tr><td><code>comm</code></td><td>Chi phí thưởng, comm</td></tr>
+<tr><td><code>ctv</code></td><td>CTV Livestream (phiên + comm)</td></tr>
+<tr><td><code>meal</code></td><td>Ăn ca (780K/tháng)</td></tr>
+<tr><td><code>bh</code></td><td>BHXH, BHYT, BHTN (21.5%)</td></tr>
+<tr><td><code>cd</code></td><td>Kinh phí công đoàn (2%)</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h3>Export Excel — Toàn bộ</h3>
+<p><code>exportRows()</code> sinh 6 sheets chính + 3 sheets bổ sung:</p>
+<ol>
+<li><strong>Định biên</strong> — per position: khối, team, STT, vị trí, cấp bậc, ĐB 26/27, tên NS, T1-T12, rank lương</li>
+<li><strong>Chi phí theo team</strong> — tổng hợp per team: nguồn, ĐB BQ, lương 13, tổng, BQ/tháng, T1-T12</li>
+<li><strong>Chi phí từng vị trí</strong> — 29 cột: lương đề xuất, rank range, BHXH, comm, T1-T12, lương 13</li>
+<li><strong>Tổng hợp theo khối</strong> — ĐB 26/27, chênh lệch, T1-T12</li>
+<li><strong>Chi tiết team</strong> — data, adj, notes</li>
+<li><strong>Danh sách link</strong> — link, sheet, trạng thái, lỗi</li>
+<li><strong>Đánh giá chi phí 26-27</strong> (dgExport) — 5 drivers, lý do, nhận xét</li>
+<li><strong>Cơ cấu chi phí 2027</strong> (csExport) — 6 mục chi per team</li>
+<li><strong>MTCV</strong> (mtExport) — 5 sheets riêng</li>
+</ol>
+</div>
+
+<!-- ===== RỦI RO ===== -->
+<h2 id="risk">XIV. Rủi ro & Khuyến nghị</h2>
+
+<div class="grid2">
+
+<div class="card" style="border-left:4px solid var(--bad)">
+<h4>1. Phụ thuộc MCP Connector</h4>
+<p>Toàn bộ data đọc qua Google Sheets/Drive MCP. Nếu connector mất kết nối → app không hoạt động.</p>
+<p><strong>Khuyến nghị:</strong> Cache data locally sau mỗi lần fetch thành công.</p>
+</div>
+
+<div class="card" style="border-left:4px solid var(--bad)">
+<h4>2. Parser format-dependent</h4>
+<p><code>parseSheet()</code> giả định cấu trúc header cố định. File đăng ký sai format → data = 0.</p>
+<p><strong>Khuyến nghị:</strong> Thêm validation warnings khi parser không tìm thấy header.</p>
+</div>
+
+<div class="card" style="border-left:4px solid var(--warn)">
+<h4>3. Hardcoded MT_FOLDER</h4>
+<p>20 team MTCV folders hardcoded. Thêm team mới phải sửa code.</p>
+<p><strong>Khuyến nghị:</strong> Chuyển sang config trong Artifact DB.</p>
+</div>
+
+<div class="card" style="border-left:4px solid var(--warn)">
+<h4>4. Word XML parser fragile</h4>
+<p>MTCV parser dựa trên XML structure chuẩn của .docx. File từ Word versions khác hoặc Google Docs export có thể khác structure.</p>
+<p><strong>Khuyến nghị:</strong> Thêm fallback khi parse thất bại + error reporting.</p>
+</div>
+
+<div class="card" style="border-left:4px solid var(--warn)">
+<h4>5. c26Auto 30+ rules</h4>
+<p>Auto-assign team dựa trên pattern matching tên phòng ban. Dễ sai khi có phòng ban mới hoặc đổi tên.</p>
+<p><strong>Khuyến nghị:</strong> Hiển thị rõ unmatched records + cho user assign thủ công.</p>
+</div>
+
+<div class="card" style="border-left:4px solid var(--accent)">
+<h4>6. Rank % ảnh hưởng toàn bộ</h4>
+<p>Thay đổi pct (25% → 75%) thay đổi TOÀN BỘ projection chi phí 2027. User cần hiểu impact.</p>
+<p><strong>Khuyến nghị:</strong> Hiển thị sensitivity analysis (chi phí ở 25%/50%/75%).</p>
+</div>
+
+</div>
+
+<hr>
+<p style="text-align:center;color:var(--accent);font-size:.85em;margin-top:1em">
+Phân tích bởi Agent HCNS — TCR Holdings &middot; 29/12/2026
+</p>
+
+</body>
+</html>
