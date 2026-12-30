@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm soát Công bố Sản phẩm - TCR Holdings</title>
+<meta name="claude:search" content="Dashboard kiểm soát hồ sơ công bố sản phẩm mỹ phẩm nước hoa 14 thương hiệu TCR Holdings. Theo dõi tiến độ rà soát thành phần, kết quả khớp không khớp, các vấn đề pháp chế cần xử lý. Product registration compliance tracker cosmetics fragrances.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --surface:#ffffff;--surface-2:#f8f9fa;--surface-3:#f1f3f5;
+  --border:#e0e0e0;--border-light:#eeeeee;
+  --text-1:#191919;--text-2:#555555;--text-3:#888888;
+  --good:#008a17;--good-bg:#e8f5e9;--good-light:#c8e6c9;
+  --serious:#d32f2f;--serious-bg:#ffebee;--serious-light:#ffcdd2;
+  --warning:#f57c00;--warning-bg:#fff3e0;--warning-light:#ffe0b2;
+  --info:#257de0;--info-bg:#e3f2fd;--info-light:#bbdefb;
+  --cat-1:#257de0;--cat-2:#f47230;--cat-3:#00b894;--cat-4:#f2a600;
+  --cat-5:#ee7fac;--cat-6:#008a17;--cat-7:#6a4ce2;--cat-8:#ec4647;
+  --radius:8px;--radius-sm:4px;--shadow:0 1px 3px rgba(0,0,0,.08);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--text-1);background:var(--surface-2);
+}
+@media(prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    --surface:#1a1a2e;--surface-2:#0f0f1a;--surface-3:#252540;
+    --border:#333355;--border-light:#2a2a45;
+    --text-1:#efefef;--text-2:#b0b0c0;--text-3:#777790;
+    --good:#0aac23;--good-bg:#0d2a12;--good-light:#15431d;
+    --serious:#ef5350;--serious-bg:#3a1515;--serious-light:#4a2020;
+    --warning:#ffb74d;--warning-bg:#3a2a10;--warning-light:#4a3515;
+    --info:#338ced;--info-bg:#152a3a;--info-light:#1d3a4a;
+    --cat-1:#338ced;--cat-2:#e76624;--cat-3:#00a888;--cat-4:#d28e05;
+    --cat-5:#e24d8b;--cat-6:#0aac23;--cat-7:#9887ef;--cat-8:#eb6263;
+  }
+}
+:root[data-theme="dark"]{
+  --surface:#1a1a2e;--surface-2:#0f0f1a;--surface-3:#252540;
+  --border:#333355;--border-light:#2a2a45;
+  --text-1:#efefef;--text-2:#b0b0c0;--text-3:#777790;
+  --good:#0aac23;--good-bg:#0d2a12;--good-light:#15431d;
+  --serious:#ef5350;--serious-bg:#3a1515;--serious-light:#4a2020;
+  --warning:#ffb74d;--warning-bg:#3a2a10;--warning-light:#4a3515;
+  --info:#338ced;--info-bg:#152a3a;--info-light:#1d3a4a;
+  --cat-1:#338ced;--cat-2:#e76624;--cat-3:#00a888;--cat-4:#d28e05;
+  --cat-5:#e24d8b;--cat-6:#0aac23;--cat-7:#9887ef;--cat-8:#eb6263;
+}
+body{padding:16px;max-width:1400px;margin:0 auto;line-height:1.5}
+.header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:16px}
+.header h1{font-size:20px;font-weight:700}
+.header .meta{font-size:13px;color:var(--text-3)}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border-radius:var(--radius);padding:16px 20px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.kpi .label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-3);margin-bottom:4px}
+.kpi .value{font-size:28px;font-weight:700;line-height:1.1}
+.kpi .sub{font-size:12px;color:var(--text-3);margin-top:4px}
+.kpi.good .value{color:var(--good)}
+.kpi.serious .value{color:var(--serious)}
+.kpi.warning .value{color:var(--warning)}
+.kpi.info .value{color:var(--info)}
+.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.card h2{font-size:16px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-light)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 10px;background:var(--surface-2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--text-2);border-bottom:2px solid var(--border)}
+td{padding:8px 10px;border-bottom:1px solid var(--border-light);vertical-align:top}
+tr:hover td{background:var(--surface-2)}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-good{background:var(--good-bg);color:var(--good)}
+.badge-serious{background:var(--serious-bg);color:var(--serious)}
+.badge-warning{background:var(--warning-bg);color:var(--warning)}
+.badge-info{background:var(--info-bg);color:var(--info)}
+.progress-bar{height:20px;background:var(--surface-3);border-radius:10px;overflow:hidden;display:flex;position:relative}
+.progress-bar .seg{height:100%;transition:width .3s}
+.progress-bar .seg-good{background:var(--good)}
+.progress-bar .seg-serious{background:var(--serious)}
+.progress-bar .seg-warning{background:var(--warning-light)}
+.bar-chart{display:flex;flex-direction:column;gap:6px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-label{width:90px;font-size:12px;font-weight:600;text-align:right;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:22px;background:var(--surface-3);border-radius:4px;overflow:hidden;display:flex;position:relative}
+.bar-track .seg{height:100%;min-width:1px}
+.bar-count{width:36px;font-size:11px;color:var(--text-3);text-align:right;flex-shrink:0}
+.legend-row{display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-2)}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.issue-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:8px;background:var(--surface)}
+.issue-card h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.issue-card p{font-size:12px;color:var(--text-2);line-height:1.5}
+.issue-card .tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600;margin-right:4px}
+.priority-high{border-left:3px solid var(--serious)}
+.priority-medium{border-left:3px solid var(--warning)}
+.priority-low{border-left:3px solid var(--info)}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.risk-cell{padding:12px;border-radius:var(--radius-sm);text-align:center;border:1px solid var(--border)}
+.risk-cell .brand{font-size:13px;font-weight:700;margin-bottom:4px}
+.risk-cell .pct{font-size:20px;font-weight:700;line-height:1.2}
+.risk-cell .detail{font-size:11px;color:var(--text-3)}
+.risk-high{background:var(--serious-bg);border-color:var(--serious)}
+.risk-high .pct{color:var(--serious)}
+.risk-medium{background:var(--warning-bg);border-color:var(--warning)}
+.risk-medium .pct{color:var(--warning)}
+.risk-low{background:var(--good-bg);border-color:var(--good)}
+.risk-low .pct{color:var(--good)}
+.risk-none{background:var(--surface-3);border-color:var(--border)}
+.risk-none .pct{color:var(--text-3)}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto}
+.tab{padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;color:var(--text-3);transition:all .15s}
+.tab:hover{color:var(--text-1);background:var(--surface-2)}
+.tab.active{color:var(--info);border-bottom-color:var(--info)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.action-list{list-style:none}
+.action-list li{padding:8px 12px;border-bottom:1px solid var(--border-light);font-size:13px;display:flex;align-items:flex-start;gap:8px}
+.action-list li::before{content:"";display:block;width:6px;height:6px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.action-list li.a-urgent::before{background:var(--serious)}
+.action-list li.a-review::before{background:var(--warning)}
+.action-list li.a-info::before{background:var(--info)}
+.filter-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-btn{padding:4px 12px;border-radius:16px;border:1px solid var(--border);background:var(--surface);font-size:12px;cursor:pointer;transition:all .15s;color:var(--text-2)}
+.filter-btn:hover{background:var(--surface-2)}
+.filter-btn.active{background:var(--info);color:#fff;border-color:var(--info)}
+.donut-container{display:flex;align-items:center;gap:24px;justify-content:center;padding:8px 0}
+.donut-wrap{position:relative;width:140px;height:140px;flex-shrink:0}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.donut-center .num{font-size:28px;font-weight:700;line-height:1}
+.donut-center .lbl{font-size:11px;color:var(--text-3)}
+.donut-legend{display:flex;flex-direction:column;gap:6px}
+.donut-legend-item{display:flex;align-items:center;gap:8px;font-size:13px}
+.donut-legend-item .dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.donut-legend-item .num{font-weight:700;min-width:28px;text-align:right}
+.scroll-table{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Kiểm soát Hồ sơ Công bố Sản phẩm</h1>
+    <div class="meta">TCR Holdings - 14 Thương hiệu | Nguồn: Google Sheet Product Registration</div>
+  </div>
+  <div style="text-align:right">
+    <div class="meta">Cập nhật: 30/12/2026</div>
+    <div class="meta">Agent Pháp chế</div>
+  </div>
+</div>
+
+<div class="kpi-row" id="kpiRow"></div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Tổng quan Rà soát</h2>
+    <div class="donut-container" id="donutChart"></div>
+  </div>
+  <div class="card">
+    <h2>Mức độ Rủi ro theo Thương hiệu</h2>
+    <div class="legend-row">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--serious)"></div>Cao (>50% không khớp)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>Trung bình</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--good)"></div>Thấp</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--text-3)"></div>Chưa rà soát</div>
+    </div>
+    <div class="risk-grid" id="riskGrid"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Tiến độ Rà soát theo Thương hiệu</h2>
+  <div class="legend-row">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--good)"></div>Khớp</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--serious)"></div>Không khớp</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--warning-light)"></div>Chưa rà soát</div>
+  </div>
+  <div class="bar-chart" id="brandBars"></div>
+</div>
+
+<div class="card">
+  <h2>Chi tiết theo Thương hiệu</h2>
+  <div class="tabs" id="brandTabs"></div>
+  <div id="brandTabContents"></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Hành động Ưu tiên</h2>
+    <ul class="action-list" id="actionList"></ul>
+  </div>
+  <div class="card">
+    <h2>Bảng Tổng hợp</h2>
+    <div class="scroll-table">
+      <table id="summaryTable">
+        <thead>
+          <tr><th>Thương hiệu</th><th style="text-align:right">Tổng</th><th style="text-align:right">Khớp</th><th style="text-align:right">Không khớp</th><th style="text-align:right">Chưa rà soát</th><th style="text-align:right">% Hoàn thành</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {brand:"MARVIS",total:24,khop:0,khongkhop:18,chua:6,
+   issues:["Tất cả 18 SP có thành phần 'Aroma' ghi gộp trong công bố nhưng INCI phân tách thành 1-8 hợp chất con (Menthol, Anethole, Mentha Piperita Oil, Pinene...)","Black Forest: Linalool có trong công bố nhưng KHÔNG có trong INCI — cần xác nhận NSX","3 SP có chất gây dị ứng (Cinnamyl Alcohol, Linalool) trong INCI nhưng chưa kê riêng trong công bố","6 SP nước súc miệng chưa hoàn thành rà soát"],
+   actions:["Xin cấp mới LOA từ NSX","Xin lại PIF có % thành phần chi tiết","Làm lại công bố cho tất cả 18 SP không khớp"],
+   priority:"high"},
+
+  {brand:"ARMAF",total:59,khop:7,khongkhop:27,chua:25,
+   issues:["NSX không khớp: Bao bì Dubai ghi Sterling Parfums (UAE) nhưng công bố ghi AIR-VAL PERFUMES (Tây Ban Nha)","Hộp Dubai có 21+ thành phần khác so với công bố","29/12: Công ty xác nhận bao bì hàng Tây Ban Nha giống bản Dubai","Nhiều SP có cả lỗi thành phần và lỗi NSX","25 SP chưa rà soát (chủ yếu body spray, deo, shampoo, shower gel)"],
+   actions:["Xin ảnh mặt thành phần hộp Tây Ban Nha và Ingredient list của AIR-VAL","Đối chiếu INCI list giữa 2 nguồn sản xuất","Xem xét làm lại công bố nếu thành phần khác biệt"],
+   priority:"high"},
+
+  {brand:"VAGISIL",total:10,khop:0,khongkhop:0,chua:10,
+   issues:["Chưa bắt đầu rà soát"],actions:["Lên kế hoạch rà soát — 10 sản phẩm"],priority:"medium"},
+
+  {brand:"HETRAS",total:35,khop:0,khongkhop:0,chua:35,
+   issues:["Chưa bắt đầu rà soát","Các dòng: Handcream Mango (13 variants), Hotel Therapy Body Lotion (7), Body Wash (7), Lip-Essence (1), Perfumed Bubble Hand Wash (7+)"],
+   actions:["Lên kế hoạch rà soát — 35 sản phẩm"],priority:"medium"},
+
+  {brand:"DERMEDIC",total:29,khop:15,khongkhop:14,chua:0,
+   issues:["Lỗi chính tả thành phần: 'Glycoł' vs 'Glycol', '8etaine' vs 'Betaine', 'Trigliceride' vs 'Triglyceride'","Thứ tự thành phần không khớp giữa công bố và bao bì","Tên sản phẩm khác giữa artwork và công bố: 'Cream' vs 'Creamy', 'cleaning' vs 'cleansing', thêm/bớt 'skin'/'BABY'","14/29 SP cần điều chỉnh — chủ yếu lỗi nhỏ có thể sửa nhãn phụ"],
+   actions:["Yêu cầu NSX bổ sung tài liệu chính xác","Điều chỉnh nhãn phụ cho các SP lỗi chính tả","Cập nhật công bố cho SP có thay đổi tên"],
+   priority:"medium"},
+
+  {brand:"LA RIVE",total:76,khop:20,khongkhop:29,chua:27,
+   issues:["Tên artwork thêm 'FOR WOMAN/MAN', 'PARFUM', thiếu '(glittery)' so với công bố","Công thức khác nhau giữa size 100ml và 30ml (30ml có thêm UV filter, CI color)","Lỗi chính tả: Salareol vs Sclareol, Citrus Aurantium Dulcis Oil vs Peel Oil","42 SP đã rà soát xong tên+NSX nhưng 27 SP chưa rà thành phần chi tiết"],
+   actions:["Hoàn thành rà soát thành phần 27 SP còn lại","Xác nhận với NSX về khác biệt công thức theo size","Điều chỉnh tên trên nhãn phụ cho khớp công bố"],
+   priority:"high"},
+
+  {brand:"DR.ALTHEA",total:12,khop:0,khongkhop:0,chua:12,
+   issues:["Chưa bắt đầu rà soát","12 SP skincare: serum, cream, cleanser, toner, pad"],
+   actions:["Lên kế hoạch rà soát — 12 sản phẩm"],priority:"low"},
+
+  {brand:"AFNAN",total:17,khop:0,khongkhop:0,chua:17,
+   issues:["Chưa bắt đầu rà soát","17 SP nước hoa EDP: 9 AM series, 9 PM series, Historic, Supremacy..."],
+   actions:["Lên kế hoạch rà soát — 17 sản phẩm"],priority:"low"},
+
+  {brand:"ASTRID",total:48,khop:0,khongkhop:0,chua:48,
+   issues:["Chưa bắt đầu rà soát","Danh mục lớn nhất chưa rà soát — 48 SP skincare & lip"],
+   actions:["ƯU TIÊN — Danh mục lớn nhất cần lên kế hoạch rà soát ngay"],priority:"medium"},
+
+  {brand:"DEOKLEAR",total:19,khop:0,khongkhop:0,chua:19,
+   issues:["Chưa bắt đầu rà soát","19 SP khử mùi: stick, spray, roll on, powder, serum"],
+   actions:["Lên kế hoạch rà soát — 19 sản phẩm"],priority:"low"},
+
+  {brand:"PRORASO",total:23,khop:0,khongkhop:0,chua:23,
+   issues:["Chưa bắt đầu rà soát","23 SP cạo râu: after shave, pre shave, foam, cream, soap"],
+   actions:["Lên kế hoạch rà soát — 23 sản phẩm"],priority:"low"},
+
+  {brand:"ONCE",total:11,khop:0,khongkhop:0,chua:11,
+   issues:["Chưa bắt đầu rà soát","11 SP EDP"],
+   actions:["Lên kế hoạch rà soát — 11 sản phẩm"],priority:"low"},
+
+  {brand:"O'LYSEE",total:15,khop:0,khongkhop:0,chua:15,
+   issues:["Chưa bắt đầu rà soát","15 SP chăm sóc cá nhân: foam, shampoo, body wash, hand cream, face cream"],
+   actions:["Lên kế hoạch rà soát — 15 sản phẩm"],priority:"low"},
+
+  {brand:"EL GANSO",total:12,khop:0,khongkhop:0,chua:12,
+   issues:["Chưa bắt đầu rà soát","12 SP EDT"],
+   actions:["Lên kế hoạch rà soát — 12 sản phẩm"],priority:"low"}
+];
+
+const TOTAL=DATA.reduce((s,d)=>s+d.total,0);
+const KHOP=DATA.reduce((s,d)=>s+d.khop,0);
+const KK=DATA.reduce((s,d)=>s+d.khongkhop,0);
+const CHUA=DATA.reduce((s,d)=>s+d.chua,0);
+const REVIEWED=KHOP+KK;
+const BRANDS_REVIEWED=DATA.filter(d=>d.khop+d.khongkhop>0).length;
+
+// KPIs
+document.getElementById("kpiRow").innerHTML=[
+  {label:"Tổng sản phẩm",value:TOTAL,sub:"14 thương hiệu",cls:"info"},
+  {label:"Đã rà soát",value:REVIEWED+"/"+TOTAL,sub:Math.round(REVIEWED/TOTAL*100)+"%  hoàn thành",cls:"info"},
+  {label:"Khớp",value:KHOP,sub:REVIEWED>0?Math.round(KHOP/REVIEWED*100)+"% trong đã rà soát":"—",cls:"good"},
+  {label:"Không khớp",value:KK,sub:REVIEWED>0?Math.round(KK/REVIEWED*100)+"% trong đã rà soát":"—",cls:"serious"},
+  {label:"Chưa rà soát",value:CHUA,sub:Math.round(CHUA/TOTAL*100)+"% tổng",cls:"warning"},
+  {label:"Brand đã rà soát",value:BRANDS_REVIEWED+"/14",sub:(14-BRANDS_REVIEWED)+" brand chưa bắt đầu",cls:"info"}
+].map(k=>`<div class="kpi ${k.cls}"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div></div>`).join("");
+
+// Donut
+(function(){
+  const size=140,cx=70,cy=70,r=52,sw=18;
+  const segs=[{v:KHOP,c:"var(--good)"},{v:KK,c:"var(--serious)"},{v:CHUA,c:"var(--warning-light)"}];
+  let acc=0;const C=2*Math.PI*r;
+  const paths=segs.map(s=>{
+    const pct=s.v/TOTAL;const dash=pct*C;const off=-acc*C+C/4;acc+=pct;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.c}" stroke-width="${sw}" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${off}" style="transition:stroke-dasharray .5s"/>`;
+  }).join("");
+  document.getElementById("donutChart").innerHTML=`
+    <div class="donut-wrap">
+      <svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${paths}</svg>
+      <div class="donut-center"><div class="num">${Math.round(REVIEWED/TOTAL*100)}%</div><div class="lbl">Đã rà soát</div></div>
+    </div>
+    <div class="donut-legend">
+      <div class="donut-legend-item"><div class="dot" style="background:var(--good)"></div><div class="num">${KHOP}</div>Khớp</div>
+      <div class="donut-legend-item"><div class="dot" style="background:var(--serious)"></div><div class="num">${KK}</div>Không khớp</div>
+      <div class="donut-legend-item"><div class="dot" style="background:var(--warning-light)"></div><div class="num">${CHUA}</div>Chưa rà soát</div>
+      <div class="donut-legend-item" style="border-top:1px solid var(--border-light);padding-top:6px"><div class="dot" style="background:var(--text-3)"></div><div class="num" style="font-size:16px">${TOTAL}</div>Tổng cộng</div>
+    </div>`;
+})();
+
+// Risk grid
+document.getElementById("riskGrid").innerHTML=DATA.map(d=>{
+  const reviewed=d.khop+d.khongkhop;
+  if(reviewed===0) return `<div class="risk-cell risk-none"><div class="brand">${d.brand}</div><div class="pct">—</div><div class="detail">${d.total} SP chưa rà soát</div></div>`;
+  const kkPct=Math.round(d.khongkhop/reviewed*100);
+  const cls=kkPct>50?"risk-high":kkPct>30?"risk-medium":"risk-low";
+  return `<div class="risk-cell ${cls}"><div class="brand">${d.brand}</div><div class="pct">${kkPct}%</div><div class="detail">không khớp (${d.khongkhop}/${reviewed})</div></div>`;
+}).join("");
+
+// Bar chart
+const maxTotal=Math.max(...DATA.map(d=>d.total));
+document.getElementById("brandBars").innerHTML=DATA.map(d=>{
+  const w=d.total/maxTotal*100;
+  const wK=d.total?d.khop/d.total*100:0;
+  const wKK=d.total?d.khongkhop/d.total*100:0;
+  const wC=d.total?d.chua/d.total*100:0;
+  return `<div class="bar-row">
+    <div class="bar-label" title="${d.brand}">${d.brand}</div>
+    <div class="bar-track" style="width:${w}%">
+      ${wK?`<div class="seg" style="width:${wK}%;background:var(--good)"></div>`:""}
+      ${wKK?`<div class="seg" style="width:${wKK}%;background:var(--serious)"></div>`:""}
+      ${wC?`<div class="seg" style="width:${wC}%;background:var(--warning-light)"></div>`:""}
+    </div>
+    <div class="bar-count">${d.total}</div>
+  </div>`;
+}).join("");
+
+// Tabs
+const tabsEl=document.getElementById("brandTabs");
+const contentsEl=document.getElementById("brandTabContents");
+DATA.forEach((d,i)=>{
+  const tab=document.createElement("div");
+  tab.className="tab"+(i===0?" active":"");
+  tab.textContent=d.brand;
+  tab.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("tc-"+i).classList.add("active");
+  };
+  tabsEl.appendChild(tab);
+
+  const reviewed=d.khop+d.khongkhop;
+  const pctDone=d.total?Math.round(reviewed/d.total*100):0;
+  const pctKhop=reviewed?Math.round(d.khop/reviewed*100):0;
+  const priorityBadge=d.priority==="high"?`<span class="badge badge-serious">Ưu tiên cao</span>`:d.priority==="medium"?`<span class="badge badge-warning">Trung bình</span>`:`<span class="badge badge-info">Thấp</span>`;
+
+  const content=document.createElement("div");
+  content.id="tc-"+i;
+  content.className="tab-content"+(i===0?" active":"");
+  content.innerHTML=`
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+      <span style="font-size:18px;font-weight:700">${d.brand}</span>
+      ${priorityBadge}
+      <span class="badge badge-info">${d.total} sản phẩm</span>
+      <span style="font-size:13px;color:var(--text-3)">Tiến độ: ${pctDone}%</span>
+    </div>
+    <div style="margin-bottom:12px">
+      <div class="progress-bar">
+        ${d.khop?`<div class="seg seg-good" style="width:${d.khop/d.total*100}%"></div>`:""}
+        ${d.khongkhop?`<div class="seg seg-serious" style="width:${d.khongkhop/d.total*100}%"></div>`:""}
+        ${d.chua?`<div class="seg seg-warning" style="width:${d.chua/d.total*100}%"></div>`:""}
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-top:4px">
+        <span>Khớp: ${d.khop}</span><span>Không khớp: ${d.khongkhop}</span><span>Chưa rà soát: ${d.chua}</span>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:14px;font-weight:600;margin-bottom:8px">Vấn đề phát hiện</h3>
+        ${d.issues.map(is=>`<div class="issue-card priority-${d.priority}"><p>${is}</p></div>`).join("")}
+      </div>
+      <div>
+        <h3 style="font-size:14px;font-weight:600;margin-bottom:8px">Hành động cần thực hiện</h3>
+        <ul class="action-list">
+          ${d.actions.map(a=>`<li class="a-${d.priority==='high'?'urgent':d.priority==='medium'?'review':'info'}">${a}</li>`).join("")}
+        </ul>
+      </div>
+    </div>`;
+  contentsEl.appendChild(content);
+});
+
+// Priority actions
+document.getElementById("actionList").innerHTML=[
+  {t:"MARVIS — Xin cấp mới LOA + PIF có % thành phần, làm lại công bố 18 SP",cls:"a-urgent"},
+  {t:"ARMAF — Xin ảnh thành phần hộp Tây Ban Nha + Ingredient list AIR-VAL",cls:"a-urgent"},
+  {t:"LA RIVE — Hoàn thành rà soát 27 SP còn lại + xác nhận công thức theo size",cls:"a-urgent"},
+  {t:"ASTRID — Lên kế hoạch rà soát 48 SP (danh mục lớn nhất chưa kiểm)",cls:"a-review"},
+  {t:"HETRAS — Lên kế hoạch rà soát 35 SP",cls:"a-review"},
+  {t:"DERMEDIC — Điều chỉnh nhãn phụ cho 14 SP lỗi chính tả/tên",cls:"a-review"},
+  {t:"PRORASO — Lên kế hoạch rà soát 23 SP",cls:"a-info"},
+  {t:"DEOKLEAR — Lên kế hoạch rà soát 19 SP",cls:"a-info"},
+  {t:"AFNAN — Lên kế hoạch rà soát 17 SP",cls:"a-info"},
+  {t:"O'LYSEE — Lên kế hoạch rà soát 15 SP",cls:"a-info"},
+  {t:"DR.ALTHEA, ONCE, EL GANSO — Rà soát 35 SP còn lại",cls:"a-info"}
+].map(a=>`<li class="${a.cls}">${a.t}</li>`).join("");
+
+// Summary table
+document.querySelector("#summaryTable tbody").innerHTML=DATA.map(d=>{
+  const reviewed=d.khop+d.khongkhop;
+  const pct=d.total?Math.round(reviewed/d.total*100):0;
+  return `<tr>
+    <td style="font-weight:600">${d.brand}</td>
+    <td style="text-align:right">${d.total}</td>
+    <td style="text-align:right"><span class="badge badge-good">${d.khop}</span></td>
+    <td style="text-align:right"><span class="badge badge-serious">${d.khongkhop}</span></td>
+    <td style="text-align:right"><span class="badge badge-warning">${d.chua}</span></td>
+    <td style="text-align:right;font-weight:600">${pct}%</td>
+  </tr>`;
+}).join("")+`<tr style="font-weight:700;border-top:2px solid var(--border)">
+  <td>TỔNG CỘNG</td>
+  <td style="text-align:right">${TOTAL}</td>
+  <td style="text-align:right"><span class="badge badge-good">${KHOP}</span></td>
+  <td style="text-align:right"><span class="badge badge-serious">${KK}</span></td>
+  <td style="text-align:right"><span class="badge badge-warning">${CHUA}</span></td>
+  <td style="text-align:right">${Math.round(REVIEWED/TOTAL*100)}%</td>
+</tr>`;
+</script>
+</body>
+</html>
