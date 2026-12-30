@@ -250,6 +250,27 @@ Khi cần:    thresholds, goods_in_transit, supplier_credits
 Ngày 15 & cuối tháng: Chốt snapshot tổng TS
 ```
 
+## SCHEDULED TASKS (Auto-sync)
+
+| Task | Trigger ID | Lịch | Nội dung |
+|------|-----------|------|----------|
+| Treasury Daily Sync | `trig_01R7PMZZVy2c51aka12Zqxnd` | Mon-Sat 8:05 VN | Sync cash, AR, AP, revenue → artifact db |
+
+**Config URL**: https://claude.ai/code/routines/trig_01R7PMZZVy2c51aka12Zqxnd
+**⚠️ CẦN**: Thêm connectors Google Sheets + Google Drive vào trigger qua URL trên
+
+**Quy trình sync tự động**:
+1. 8:05 VN: Treasury sync chạy → đọc 4 Google Sheets → ghi vào artifact db
+2. App mở: onSnapshot listeners tự động nhận dữ liệu mới từ db → hiển thị real-time
+3. Fallback: nếu onSnapshot không fire trong 10s → app tự gọi .get() lấy dữ liệu
+
+**Sync thủ công** (khi cần cập nhật ngay):
+- Anh yêu cầu qua chat → em đọc sheet + ghi db_write trực tiếp
+- Loans: đọc từ screenshot (file chưa share qua connector)
+- ERP inventory: cần login ERP API (token TTL 15 phút)
+
+---
+
 ## LƯU Ý CHO SESSION MỚI
 
 1. **KHÔNG cần đọc lại toàn bộ** — dữ liệu đã có trong DB, chỉ update delta
