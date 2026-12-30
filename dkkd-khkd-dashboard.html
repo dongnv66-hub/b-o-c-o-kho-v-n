@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ĐKKD & KHKD 2027 – TCR Holdings</title>
+<meta name="claude:search" content="Dashboard tổng hợp Giấy đăng ký kinh doanh (ĐKKD) và Kế hoạch kinh doanh 2027 của TCR Holdings. Dành cho bộ phận pháp chế và tài chính kế toán. Bao gồm thông tin pháp nhân, vốn điều lệ, mục tiêu doanh thu, P&L dự kiến 2027.">
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--card:#fff;--border:#e2e8f0;--accent:#1e40af;--accent2:#7c3aed;--accent-light:#dbeafe;--accent2-light:#ede9fe;--green:#059669;--green-light:#d1fae5;--red:#dc2626;--red-light:#fee2e2;--orange:#d97706;--orange-light:#fef3c7;--muted:#64748b;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--fg:#e2e8f0;--card:#1e293b;--border:#334155;--accent:#60a5fa;--accent2:#a78bfa;--accent-light:#1e3a5f;--accent2-light:#2e1065;--green:#34d399;--green-light:#064e3b;--red:#f87171;--red-light:#7f1d1d;--orange:#fbbf24;--orange-light:#78350f;--muted:#94a3b8;--shadow:0 1px 3px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--card:#1e293b;--border:#334155;--accent:#60a5fa;--accent2:#a78bfa;--accent-light:#1e3a5f;--accent2-light:#2e1065;--green:#34d399;--green-light:#064e3b;--red:#f87171;--red-light:#7f1d1d;--orange:#fbbf24;--orange-light:#78350f;--muted:#94a3b8;--shadow:0 1px 3px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+.header{padding:24px 0 16px;border-bottom:2px solid var(--accent)}
+.header h1{font-size:22px;font-weight:700;color:var(--accent)}
+.header .sub{color:var(--muted);font-size:13px;margin-top:4px}
+.tabs{display:flex;gap:4px;padding:16px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{padding:10px 20px;border-radius:8px 8px 0 0;cursor:pointer;font-weight:600;font-size:13px;border:1px solid var(--border);border-bottom:none;background:var(--bg);color:var(--muted);white-space:nowrap;transition:all .2s}
+.tab.active{background:var(--card);color:var(--accent);border-color:var(--accent);position:relative}
+.tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--card)}
+.tab:hover:not(.active){background:var(--accent-light);color:var(--accent)}
+.panel{display:none;padding:20px 0}
+.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;font-weight:700;margin-bottom:12px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.card h3{font-size:15px;font-weight:600;margin:16px 0 8px;color:var(--fg)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-blue{background:var(--accent-light);color:var(--accent)}
+.badge-purple{background:var(--accent2-light);color:var(--accent2)}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-red{background:var(--red-light);color:var(--red)}
+.badge-orange{background:var(--orange-light);color:var(--orange)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.stat{padding:16px;border-radius:10px;border:1px solid var(--border);background:var(--bg)}
+.stat .label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600}
+.stat .value{font-size:24px;font-weight:700;margin-top:4px;color:var(--accent)}
+.stat .value.purple{color:var(--accent2)}
+.stat .value.green{color:var(--green)}
+.stat .value.red{color:var(--red)}
+.stat .note{font-size:11px;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:var(--bg)}
+td{color:var(--fg)}
+tr:hover td{background:var(--accent-light)}
+.text-right{text-align:right}
+.text-center{text-align:center}
+.fw-bold{font-weight:700}
+.info-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.info-row:last-child{border-bottom:none}
+.info-label{min-width:180px;font-weight:600;color:var(--muted);font-size:12px}
+.info-value{flex:1;min-width:0;font-weight:500}
+.highlight{background:var(--accent-light);padding:12px 16px;border-radius:8px;border-left:3px solid var(--accent);margin:12px 0}
+.highlight.warning{border-left-color:var(--orange);background:var(--orange-light)}
+.highlight.danger{border-left-color:var(--red);background:var(--red-light)}
+.bar-chart{margin:12px 0}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.bar-label{min-width:120px;font-size:12px;font-weight:500;text-align:right}
+.bar-track{flex:1;height:24px;background:var(--bg);border-radius:4px;overflow:hidden;position:relative;min-width:0}
+.bar-fill{height:100%;border-radius:4px;transition:width .5s ease;display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:600;color:#fff;white-space:nowrap}
+.bar-fill.blue{background:var(--accent)}
+.bar-fill.purple{background:var(--accent2)}
+.bar-fill.green{background:var(--green)}
+.bar-amt{min-width:80px;font-size:12px;font-weight:600;text-align:right}
+.section-divider{height:1px;background:var(--border);margin:20px 0}
+.flex-row{display:flex;gap:16px;flex-wrap:wrap}
+.flex-row > *{flex:1;min-width:280px}
+@media(max-width:600px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stat .value{font-size:20px}
+  .info-label{min-width:140px}
+  .bar-label{min-width:80px;font-size:11px}
+  .flex-row > *{min-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>TCR Holdings — ĐKKD & KHKD 2027</h1>
+  <div class="sub">Cập nhật: 30/12/2026 &middot; Nguồn: Google Drive &middot; Dành cho: Pháp chế &amp; Tài chính Kế toán</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('overview')">Tổng quan</div>
+  <div class="tab" onclick="showTab('dkkd')">Pháp chế — ĐKKD</div>
+  <div class="tab" onclick="showTab('khkd')">KHKD 2027</div>
+  <div class="tab" onclick="showTab('pnl')">P&amp;L 2027</div>
+  <div class="tab" onclick="showTab('brands')">Nhãn hàng</div>
+  <div class="tab" onclick="showTab('risks')">Rủi ro &amp; KPI</div>
+</div>
+
+<!-- TAB: TỔNG QUAN -->
+<div id="overview" class="panel active">
+  <div class="card">
+    <h2>Tổng quan hai file mới cập nhật</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="label">MST Doanh nghiệp</div>
+        <div class="value">0110564707</div>
+        <div class="note">ĐKKD lần 4 — 23/11/2026</div>
+      </div>
+      <div class="stat">
+        <div class="label">Vốn điều lệ</div>
+        <div class="value purple">98 tỷ</div>
+        <div class="note">9,800,000 cổ phần × 10,000đ</div>
+      </div>
+      <div class="stat">
+        <div class="label">DT Mục tiêu 2027</div>
+        <div class="value green">850–880 tỷ</div>
+        <div class="note">Cam kết 850 · Phấn đấu 880</div>
+      </div>
+      <div class="stat">
+        <div class="label">LNST Dự kiến 2027</div>
+        <div class="value green">91–95 tỷ</div>
+        <div class="note">Biên 10,7–10,8%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex-row">
+    <div class="card">
+      <h2>Pháp chế — Giấy ĐKKD</h2>
+      <div class="highlight">
+        <strong>Giấy ĐKKD TCR Holdings</strong> — đăng ký thay đổi lần thứ 4 ngày 23/11/2026. Vốn điều lệ 98 tỷ VNĐ, 9.8 triệu cổ phần. Người đại diện pháp luật: Nguyễn Văn Đồng, TGĐ.
+      </div>
+      <div class="info-row">
+        <div class="info-label">Tên công ty</div>
+        <div class="info-value">CT CP TẬP ĐOÀN TCR HOLDINGS</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Tên quốc tế</div>
+        <div class="info-value">TCR HOLDINGS GROUP JOINT STOCK COMPANY</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Địa chỉ</div>
+        <div class="info-value">Thôn Rùa Hạ 2, Xã Tam Hưng, TP Hà Nội</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tài chính — KHKD 2027</h2>
+      <div class="highlight">
+        <strong>Mục tiêu 2027:</strong> Doanh thu thuần 850 tỷ (cam kết) – 880 tỷ (phấn đấu), tăng 22–26% so ước 699 tỷ năm 2026. LNST 91–95,3 tỷ (10,7–10,8%).
+      </div>
+      <div class="info-row">
+        <div class="info-label">DT ước 2026</div>
+        <div class="info-value"><strong>699 tỷ</strong> (+61% so 2025)</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Tăng trưởng mục tiêu</div>
+        <div class="info-value"><strong>+22% ~ +26%</strong></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">B2B : B2C</div>
+        <div class="info-value">511,5 tỷ (60%) : 342,8 tỷ (40%)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: PHÁP CHẾ — ĐKKD -->
+<div id="dkkd" class="panel">
+  <div class="card">
+    <h2>Giấy chứng nhận Đăng ký Doanh nghiệp</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <span class="badge badge-blue">Công ty Cổ phần</span>
+      <span class="badge badge-green">Đang hoạt động</span>
+      <span class="badge badge-purple">Thay đổi lần 4</span>
+    </div>
+
+    <div class="info-row"><div class="info-label">MST / Mã doanh nghiệp</div><div class="info-value fw-bold">0110564707</div></div>
+    <div class="info-row"><div class="info-label">Đăng ký lần đầu</div><div class="info-value">07/12/2023</div></div>
+    <div class="info-row"><div class="info-label">Thay đổi lần thứ 4</div><div class="info-value fw-bold">23/11/2026</div></div>
+    <div class="info-row"><div class="info-label">Tên tiếng Việt</div><div class="info-value">CÔNG TY CỔ PHẦN TẬP ĐOÀN TCR HOLDINGS</div></div>
+    <div class="info-row"><div class="info-label">Tên tiếng Anh</div><div class="info-value">TCR HOLDINGS GROUP JOINT STOCK COMPANY</div></div>
+    <div class="info-row"><div class="info-label">Tên viết tắt</div><div class="info-value">TCR HOLDINGS GROUP</div></div>
+    <div class="info-row"><div class="info-label">Địa chỉ trụ sở</div><div class="info-value">Thôn Rùa Hạ 2, Xã Tam Hưng, Thành phố Hà Nội, Việt Nam</div></div>
+    <div class="info-row"><div class="info-label">Điện thoại</div><div class="info-value">089 6460793</div></div>
+    <div class="info-row"><div class="info-label">Email</div><div class="info-value">tcrholdings2023@gmail.com</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Vốn điều lệ &amp; Cổ phần</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="label">Vốn điều lệ</div>
+        <div class="value">98 tỷ</div>
+        <div class="note">98,000,000,000 VNĐ</div>
+      </div>
+      <div class="stat">
+        <div class="label">Mệnh giá cổ phần</div>
+        <div class="value purple">10,000đ</div>
+      </div>
+      <div class="stat">
+        <div class="label">Tổng số cổ phần</div>
+        <div class="value green">9,800,000</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Người đại diện theo pháp luật</h2>
+    <div class="info-row"><div class="info-label">Họ tên</div><div class="info-value fw-bold">NGUYỄN VĂN ĐỒNG</div></div>
+    <div class="info-row"><div class="info-label">Chức danh</div><div class="info-value">Tổng Giám đốc</div></div>
+    <div class="info-row"><div class="info-label">Giới tính</div><div class="info-value">Nam</div></div>
+    <div class="info-row"><div class="info-label">Ngày sinh</div><div class="info-value">06/06/1987</div></div>
+    <div class="info-row"><div class="info-label">Quốc tịch</div><div class="info-value">Việt Nam</div></div>
+    <div class="info-row"><div class="info-label">CCCD</div><div class="info-value">040087029598</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Lưu ý cho Bộ phận Pháp chế</h2>
+    <div class="highlight warning">
+      <strong>Cần kiểm tra:</strong> Nội dung thay đổi lần 4 (23/11/2026) so với lần 3 — xác nhận các thay đổi đã được phản ánh đầy đủ trong hồ sơ nội bộ, giấy ủy quyền, và các hợp đồng hiện hành.
+    </div>
+    <div class="highlight">
+      <strong>Cập nhật:</strong> Thông tin ĐKKD mới nhất cần được đồng bộ vào tất cả hồ sơ pháp lý, hợp đồng mẫu, và các giấy tờ giao dịch ngân hàng.
+    </div>
+  </div>
+</div>
+
+<!-- TAB: KHKD 2027 -->
+<div id="khkd" class="panel">
+  <div class="card">
+    <h2>Tổng kết 2026 vs 2025</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="label">DT T1-T10/2026</div>
+        <div class="value">573,9 tỷ</div>
+        <div class="note">+74% so cùng kỳ 2025 (329,4 tỷ)</div>
+      </div>
+      <div class="stat">
+        <div class="label">DT Ước cả năm 2026</div>
+        <div class="value green">699 tỷ</div>
+        <div class="note">+61% so 2025 (433 tỷ)</div>
+      </div>
+      <div class="stat">
+        <div class="label">Tỷ trọng B2B/B2C</div>
+        <div class="value purple">63/37%</div>
+        <div class="note">2025: 76/24% → B2C tăng mạnh</div>
+      </div>
+      <div class="stat">
+        <div class="label">Hoàn thành KH</div>
+        <div class="value green">102%</div>
+        <div class="note">512 tỷ / 500,6 tỷ (9 tháng)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Doanh thu theo Kênh 2026 (T1-T10)</h2>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Sỉ online</div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:46.5%">46,5%</div></div>
+        <div class="bar-amt">266,6 tỷ</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Ecom (B2C)</div>
+        <div class="bar-track"><div class="bar-fill purple" style="width:36.7%">36,7%</div></div>
+        <div class="bar-amt">210,4 tỷ</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">MT</div>
+        <div class="bar-track"><div class="bar-fill green" style="width:12.7%">12,7%</div></div>
+        <div class="bar-amt">72,8 tỷ</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">GT</div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:4.2%">4,2%</div></div>
+        <div class="bar-amt">24,2 tỷ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Mục tiêu 2027</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="label">Cam kết</div>
+        <div class="value">850 tỷ</div>
+        <div class="note">+21,6% so ước 2026</div>
+      </div>
+      <div class="stat">
+        <div class="label">KH theo Nhãn</div>
+        <div class="value purple">854,3 tỷ</div>
+        <div class="note">Tổng KH cộng từ từng nhãn</div>
+      </div>
+      <div class="stat">
+        <div class="label">Phấn đấu</div>
+        <div class="value green">880 tỷ</div>
+        <div class="note">+25,9% so ước 2026</div>
+      </div>
+      <div class="stat">
+        <div class="label">LNST Mục tiêu</div>
+        <div class="value green">91–95 tỷ</div>
+        <div class="note">Biên 10,7–10,8%</div>
+      </div>
+    </div>
+
+    <h3>Kênh phân phối 2027</h3>
+    <table>
+      <thead>
+        <tr><th>Kênh</th><th class="text-right">Ước 2026</th><th class="text-right">KH 2027</th><th class="text-right">Tăng</th><th class="text-right">Tỷ trọng</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sỉ online</td><td class="text-right">326,9</td><td class="text-right fw-bold">378,4</td><td class="text-right" style="color:var(--green)">+15,7%</td><td class="text-right">74%</td></tr>
+        <tr><td>MT</td><td class="text-right">86,3</td><td class="text-right fw-bold">102,5</td><td class="text-right" style="color:var(--green)">+19%</td><td class="text-right">20%</td></tr>
+        <tr><td>GT</td><td class="text-right">29,3</td><td class="text-right fw-bold">30,6</td><td class="text-right" style="color:var(--green)">+4%</td><td class="text-right">6%</td></tr>
+        <tr class="fw-bold"><td>Tổng B2B</td><td class="text-right">442,6</td><td class="text-right">511,5</td><td class="text-right" style="color:var(--green)">+15,6%</td><td class="text-right">59,9%</td></tr>
+        <tr class="fw-bold"><td>Ecom (B2C)</td><td class="text-right">257,7</td><td class="text-right">342,8</td><td class="text-right" style="color:var(--green)">+33%</td><td class="text-right">40,1%</td></tr>
+        <tr class="fw-bold" style="background:var(--accent-light)"><td>TỔNG</td><td class="text-right">699,1</td><td class="text-right">854,3</td><td class="text-right" style="color:var(--green)">+22,2%</td><td class="text-right">100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB: P&L 2027 -->
+<div id="pnl" class="panel">
+  <div class="card">
+    <h2>P&amp;L Dự kiến 2027</h2>
+    <table>
+      <thead>
+        <tr><th>Chỉ tiêu</th><th class="text-right">B2B</th><th class="text-right">B2C</th><th class="text-right">Tổng</th><th class="text-right">% DTT</th><th class="text-right">Cam kết 850</th><th class="text-right">P.đấu 880</th></tr>
+      </thead>
+      <tbody>
+        <tr class="fw-bold"><td>Doanh thu thuần</td><td class="text-right">511,5</td><td class="text-right">342,8</td><td class="text-right">854,3</td><td class="text-right">100%</td><td class="text-right">850,0</td><td class="text-right">880,0</td></tr>
+        <tr><td>Lợi nhuận gộp</td><td class="text-right">144,0</td><td class="text-right">206,4</td><td class="text-right">350,4</td><td class="text-right">41,0%</td><td class="text-right">348,6</td><td class="text-right">360,9</td></tr>
+        <tr><td>Định phí</td><td class="text-right">26,1</td><td class="text-right">12,3</td><td class="text-right">38,4</td><td class="text-right">4,5%</td><td class="text-right">38,4</td><td class="text-right">38,4</td></tr>
+        <tr><td>Biến phí</td><td class="text-right">31,5</td><td class="text-right">166,0</td><td class="text-right">197,5</td><td class="text-right">23,1%</td><td class="text-right">196,5</td><td class="text-right">203,4</td></tr>
+        <tr class="fw-bold"><td>LN trước thuế</td><td class="text-right">86,4</td><td class="text-right">28,1</td><td class="text-right">114,5</td><td class="text-right">13,4%</td><td class="text-right">113,7</td><td class="text-right">119,1</td></tr>
+        <tr><td>Thuế TNDN (20%)</td><td class="text-right">17,3</td><td class="text-right">5,6</td><td class="text-right">22,9</td><td class="text-right">2,7%</td><td class="text-right">22,7</td><td class="text-right">23,8</td></tr>
+        <tr class="fw-bold" style="background:var(--green-light)"><td>LNST</td><td class="text-right">69,1</td><td class="text-right">22,5</td><td class="text-right">91,6</td><td class="text-right">10,7%</td><td class="text-right">91,0</td><td class="text-right">95,3</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:8px;color:var(--muted);font-size:12px">(Đơn vị: tỷ đồng · Nguồn: KHKD-2027-TCR-Holdings.pdf)</div>
+  </div>
+
+  <div class="card">
+    <h2>Phân tích cấu trúc chi phí 2026</h2>
+    <div class="flex-row">
+      <div>
+        <h3>B2B — Chi phí bán hàng</h3>
+        <table>
+          <thead><tr><th>Khoản</th><th class="text-right">Định biên</th><th class="text-right">Thực chi</th><th class="text-right">% Dùng</th></tr></thead>
+          <tbody>
+            <tr><td>MKT B2B</td><td class="text-right">3,32%</td><td class="text-right">1,57%</td><td class="text-right" style="color:var(--green)">47%</td></tr>
+            <tr><td>Bán hàng B2B</td><td class="text-right">5,72%</td><td class="text-right">4,46%</td><td class="text-right">78%</td></tr>
+            <tr class="fw-bold"><td>Cộng B2B</td><td class="text-right">9,04%</td><td class="text-right">6,03%</td><td class="text-right" style="color:var(--green)">67%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>B2C — Chi phí bán hàng</h3>
+        <table>
+          <thead><tr><th>Khoản</th><th class="text-right">Định biên</th><th class="text-right">Thực chi</th><th class="text-right">% Dùng</th></tr></thead>
+          <tbody>
+            <tr><td>MKT B2C</td><td class="text-right">18,27%</td><td class="text-right">19,80%</td><td class="text-right" style="color:var(--red)">108%</td></tr>
+            <tr><td>Bán hàng B2C</td><td class="text-right">31,18%</td><td class="text-right">30,22%</td><td class="text-right">97%</td></tr>
+            <tr class="fw-bold"><td>Cộng B2C</td><td class="text-right">49,45%</td><td class="text-right">50,02%</td><td class="text-right" style="color:var(--orange)">101%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="highlight warning" style="margin-top:16px">
+      <strong>Lưu ý cho Kế toán:</strong> Thuế TNDN B2B 2026 đang ghi sổ ~26% LNTT, kế hoạch 2027 tính 20% — cần xác nhận lại cách tính. Affiliate B2C vượt 3,4 tỷ so định biên.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Chi phí MT theo Hợp đồng — T1-T10/2026</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="label">Tổng chi MT theo HĐ</div>
+        <div class="value">3,79 tỷ</div>
+        <div class="note">+113% so 2025 (1,78 tỷ)</div>
+      </div>
+      <div class="stat">
+        <div class="label">% DT MT</div>
+        <div class="value red">5,2%</div>
+        <div class="note">2025: 3,85% · Định biên: 2,55 tỷ</div>
+      </div>
+    </div>
+    <h3>Top chuỗi (T2-T10, 3,41 tỷ)</h3>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Guardian</div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:54.5%">54,5%</div></div>
+        <div class="bar-amt">1,858 tr</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">AEON</div>
+        <div class="bar-track"><div class="bar-fill purple" style="width:11.6%">11,6%</div></div>
+        <div class="bar-amt">397 tr</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Big C / GO!</div>
+        <div class="bar-track"><div class="bar-fill green" style="width:10.5%">10,5%</div></div>
+        <div class="bar-amt">359 tr</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Chưa ghi tên</div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:9.9%;opacity:.6">9,9%</div></div>
+        <div class="bar-amt">336 tr</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Matsumoto</div>
+        <div class="bar-track"><div class="bar-fill purple" style="width:4.4%"></div></div>
+        <div class="bar-amt">150 tr</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: NHÃN HÀNG -->
+<div id="brands" class="panel">
+  <div class="card">
+    <h2>Danh mục Nhãn &amp; Mục tiêu DT 2027</h2>
+    <table>
+      <thead>
+        <tr><th>Vai trò</th><th>Nhãn</th><th class="text-right">B2B 2027</th><th class="text-right">B2C 2027</th><th class="text-right">Tổng 2027</th><th class="text-right">Tỷ trọng</th></tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--accent-light)"><td><span class="badge badge-blue">Trụ cột</span></td><td class="fw-bold">Armaf</td><td class="text-right">194,6</td><td class="text-right">151,8</td><td class="text-right fw-bold">346,4</td><td class="text-right">40,5%</td></tr>
+        <tr style="background:var(--accent-light)"><td><span class="badge badge-blue">Trụ cột</span></td><td class="fw-bold">Marvis</td><td class="text-right">158,6</td><td class="text-right">71,4</td><td class="text-right fw-bold">230,0</td><td class="text-right">26,9%</td></tr>
+        <tr><td><span class="badge badge-purple">Chiến lược</span></td><td>Vagisil</td><td class="text-right">11,0</td><td class="text-right">59,0</td><td class="text-right fw-bold">70,0</td><td class="text-right">8,2%</td></tr>
+        <tr><td><span class="badge badge-purple">Chiến lược</span></td><td>Hetras</td><td class="text-right">41,2</td><td class="text-right">5,7</td><td class="text-right fw-bold">46,9</td><td class="text-right">5,5%</td></tr>
+        <tr><td><span class="badge badge-purple">Chiến lược</span></td><td>Dermedic</td><td class="text-right">13,3</td><td class="text-right">4,2</td><td class="text-right fw-bold">17,5</td><td class="text-right">2,0%</td></tr>
+        <tr><td><span class="badge badge-orange">Thương mại</span></td><td>Dr.Althea</td><td class="text-right">38,2</td><td class="text-right">4,3</td><td class="text-right fw-bold">42,5</td><td class="text-right">5,0%</td></tr>
+        <tr><td><span class="badge badge-orange">Thương mại</span></td><td>La Rive</td><td class="text-right">20,5</td><td class="text-right">2,4</td><td class="text-right fw-bold">22,9</td><td class="text-right">2,7%</td></tr>
+        <tr><td><span class="badge badge-orange">Thương mại</span></td><td>Deoklear+</td><td class="text-right">6,1</td><td class="text-right">1,9</td><td class="text-right fw-bold">8,1</td><td class="text-right">0,9%</td></tr>
+        <tr style="background:var(--orange-light)"><td><span class="badge badge-red">Mới</span></td><td class="fw-bold">Nhãn mới</td><td class="text-right">28,0</td><td class="text-right">42,0</td><td class="text-right fw-bold">70,0</td><td class="text-right">8,2%</td></tr>
+        <tr class="fw-bold" style="background:var(--accent-light)"><td></td><td>TỔNG</td><td class="text-right">511,5</td><td class="text-right">342,8</td><td class="text-right">854,3</td><td class="text-right">100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Phân nhóm Nhãn</h2>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Ổn định (Marvis, Armaf)</div>
+        <div class="bar-track"><div class="bar-fill blue" style="width:67%">576,4 tỷ — 67%</div></div>
+        <div class="bar-amt">576,4</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Chiến lược</div>
+        <div class="bar-track"><div class="bar-fill purple" style="width:16%">134,4 tỷ — 16%</div></div>
+        <div class="bar-amt">134,4</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Thương mại + Mới</div>
+        <div class="bar-track"><div class="bar-fill green" style="width:17%">143,5 tỷ — 17%</div></div>
+        <div class="bar-amt">143,5</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Bài học 2026 cho 2027</h2>
+    <div class="highlight">
+      <strong>1.</strong> Tăng trưởng 2026 đến từ kênh và nhãn mới, không phải nhãn cũ ở kênh cũ. Armaf & Marvis sỉ online gần như đi ngang.
+    </div>
+    <div class="highlight">
+      <strong>2.</strong> MT đã chạm trần ~7,3 tỷ/tháng. Muốn lên 8,5 tỷ/tháng cần SKU mới (bodycare Armaf) và hệ thống mới (nhà thuốc cho Vagisil, Dermedic).
+    </div>
+    <div class="highlight warning">
+      <strong>3.</strong> Ecom là động cơ doanh thu nhưng biên mỏng (LN 6,4% vs B2B 12,7%) — phí sàn + Affiliate chiếm ~40% DT.
+    </div>
+    <div class="highlight warning">
+      <strong>4.</strong> Nhãn mới cần KH thực tế: Dr.Althea đạt 85%, Dermedic chỉ 16% KH. Ngược lại La Rive (112%) và Hetras (103%) vượt.
+    </div>
+  </div>
+</div>
+
+<!-- TAB: RỦI RO & KPI -->
+<div id="risks" class="panel">
+  <div class="card">
+    <h2>Rủi ro chính 2027</h2>
+    <div class="highlight danger">
+      <strong>Biên an toàn mỏng:</strong> Mức cam kết 850 tỷ chỉ thấp hơn KH nhãn 4,3 tỷ. Nếu 1 nhãn lớn hụt → cần nhãn khác bù ngay trong quý.
+    </div>
+    <div class="highlight danger">
+      <strong>Nhãn mới 70 tỷ:</strong> Chưa có danh sách nhãn cụ thể. Chậm launch → thiếu hụt rơi thẳng vào mức cam kết.
+    </div>
+    <div class="highlight warning">
+      <strong>B2C tăng nhanh, biên mỏng:</strong> Tỷ trọng B2B chỉ còn 59,9%, dưới khung 65-70%. Biên LN chung bị kéo xuống.
+    </div>
+    <div class="highlight warning">
+      <strong>Chi phí B2C:</strong> Vòng debate trần phí sàn, Affiliate, Ads theo nhãn chưa chốt (La Rive Affiliate 38%, Vagisil 21%).
+    </div>
+    <div class="highlight warning">
+      <strong>Dermedic:</strong> 2026 đạt 16% KH → 2027 cần gấp 4 lần. Cần KH listing và ngân sách MKT riêng.
+    </div>
+    <div class="highlight">
+      <strong>Dr.Althea:</strong> Giảm -16% (đã chốt). Ưu tiên cải thiện biên lãi (B2B 18%), tránh xả hàng lấy số.
+    </div>
+    <div class="highlight">
+      <strong>Thuế TNDN:</strong> 2026 ghi sổ ~26% LNTT phần B2B, KH 2027 tính 20% — kế toán cần xác nhận.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>KPI Theo dõi Hằng tháng</h2>
+    <table>
+      <thead><tr><th>KPI</th><th>Mục tiêu 2027</th><th>Nguồn</th></tr></thead>
+      <tbody>
+        <tr><td>DT thuần theo nhãn × kênh</td><td>Theo tab B2B/B2C theo tháng</td><td>P&L hằng tháng</td></tr>
+        <tr><td>Tổng DT năm</td><td class="fw-bold">850 tỷ cam kết / 880 tỷ p.đấu</td><td>P&L lũy kế</td></tr>
+        <tr><td>DT bodycare Armaf B2B</td><td>44,2 tỷ (23% Armaf B2B)</td><td>DT-GV theo mặt hàng</td></tr>
+        <tr><td>Lãi gộp B2B / B2C</td><td>28,1% / 60,2%</td><td>P&L hằng tháng</td></tr>
+        <tr><td>Phí sàn + Aff + Ads / DT B2C</td><td>Chốt sau debate (~44% năm 2026)</td><td>P&L B2C</td></tr>
+        <tr><td>LNST</td><td class="fw-bold">91–95,3 tỷ (10,7–10,8%)</td><td>P&L lũy kế</td></tr>
+        <tr><td>DT nhãn mới</td><td>70 tỷ (~5,8 tỷ/tháng)</td><td>P&L hằng tháng</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Sáng kiến chính 2027</h2>
+    <div class="flex-row">
+      <div>
+        <h3>Nhóm Trụ cột</h3>
+        <ul style="padding-left:20px;line-height:2">
+          <li>Armaf: scale bodycare (sữa tắm, lăn nách, xịt body) trên cả B2B/B2C</li>
+          <li>Armaf: cắt mã nước hoa âm biên, rà giá theo kênh</li>
+          <li>Marvis: launch hero SKU mới, tăng listing MT → 230-250 tỷ</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Nhóm Chiến lược</h3>
+        <ul style="padding-left:20px;line-height:2">
+          <li>Hetras: nhãn scale B2B mạnh nhất (+50%); đầu tư MKT</li>
+          <li>Vagisil: mở Long Châu, An Khang; giảm phụ thuộc Ads Affiliate</li>
+          <li>Dermedic: KH listing + ngân sách MKT riêng (4→17,5 tỷ)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  const names = ['overview','dkkd','khkd','pnl','brands','risks'];
+  const idx = names.indexOf(id);
+  if (idx >= 0 && tabs[idx]) tabs[idx].classList.add('active');
+}
+if (location.hash) {
+  const h = location.hash.slice(1);
+  if (['overview','dkkd','khkd','pnl','brands','risks'].includes(h)) showTab(h);
+}
+window.addEventListener('hashchange', () => {
+  const h = location.hash.slice(1);
+  if (['overview','dkkd','khkd','pnl','brands','risks'].includes(h)) showTab(h);
+});
+</script>
+</body>
+</html>
