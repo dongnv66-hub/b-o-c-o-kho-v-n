@@ -99,11 +99,12 @@
 | `ln_ttc` | VCB TTC | TTC | 25.5 | 0 | 25.5 | - |
 | `ln_hkd_ha` | HKD Hà | HKD | 12.5 | 0 | 12.5 | - |
 | `ln_trung_han_cn` | Trung hạn CN | Cá nhân | 50 | 38.61 | 11.39 | - |
-| **TỔNG** | | | **204.5** | **137.26** | **67.24** | |
+| **TỔNG CT** | | | **154.5** | **98.65** | **55.85** | |
+
+**Vay cá nhân** (tách riêng, `exclude_from_total: true`): Trung hạn 38.61 tỷ / HM 50 tỷ — KHÔNG tính vào tổng công ty
 
 **⚠️ CẢNH BÁO**:
 - Vietinbank VƯỢT HẠN MỨC 4.74 tỷ!
-- Trung hạn cá nhân ĐÁO HẠN 30/12/2026 → cần xử lý
 - VCB TCR: 31/12 cắt gốc 1 tỷ → dư nợ 24 tỷ
 
 **Cách sync khi file được share**:
