@@ -1,0 +1,15 @@
+{
+  "name": "zalo-claude-bot",
+  "version": "1.0.0",
+  "description": "Zalo Web bridge for Claude - TCR Holdings CEO Assistant",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "login": "node login.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "playwright": "^1.52.0",
+    "dotenv": "^16.4.7"
+  }
+}
