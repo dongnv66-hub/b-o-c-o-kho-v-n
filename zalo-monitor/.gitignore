@@ -1,0 +1,8 @@
+node_modules/
+browser-data/
+secrets/
+.env
+workspace/
+chat-history.json
+monitor-log.json
+*.log

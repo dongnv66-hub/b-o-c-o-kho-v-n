@@ -1,0 +1,17 @@
+{
+  "name": "zalo-monitor",
+  "version": "2.0.0",
+  "description": "Zalo Monitor + AI Self-Coder - TCR Holdings IT Agent",
+  "main": "monitor.js",
+  "scripts": {
+    "start": "node monitor.js",
+    "login": "node login.js",
+    "dev": "node monitor.js --verbose"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "googleapis": "^144.0.0",
+    "playwright": "^1.52.0",
+    "dotenv": "^16.4.7"
+  }
+}
