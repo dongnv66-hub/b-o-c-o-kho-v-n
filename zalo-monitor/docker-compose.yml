@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  zalo-monitor:
+    build: .
+    container_name: zalo-monitor
+    restart: unless-stopped
+    volumes:
+      - ./browser-data:/app/browser-data
+      - ./secrets:/app/secrets
+      - ./workspace:/app/workspace
+      - ./.env:/app/.env
+    environment:
+      - NODE_ENV=production
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
