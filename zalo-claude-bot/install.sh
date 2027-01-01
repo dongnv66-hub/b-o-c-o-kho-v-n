@@ -1,20 +1,18 @@
 #!/bin/bash
-# Cài đặt Zalo-Claude Bot trên VPS Ubuntu/Debian
-
 set -e
-echo "=== Cài đặt Zalo-Claude Bot ==="
+echo "=== Cai dat Zalo-Claude Bot v2 ==="
 
-# 1. Cài Node.js 20
+# 1. Node.js 20
 if ! command -v node &> /dev/null; then
-  echo "[1/5] Cài Node.js 20..."
+  echo "[1/6] Cai Node.js 20..."
   curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
   sudo apt-get install -y nodejs
 else
-  echo "[1/5] Node.js đã có: $(node -v)"
+  echo "[1/6] Node.js da co: $(node -v)"
 fi
 
-# 2. Cài dependencies cho Playwright
-echo "[2/5] Cài dependencies hệ thống..."
+# 2. System dependencies cho Playwright
+echo "[2/6] Cai dependencies he thong..."
 sudo apt-get update
 sudo apt-get install -y \
   libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
@@ -22,34 +20,33 @@ sudo apt-get install -y \
   libxrandr2 libgbm1 libpango-1.0-0 libcairo2 \
   libasound2 libxshmfence1 fonts-noto-color-emoji
 
-# 3. Cài npm packages
-echo "[3/5] Cài npm packages..."
+# 3. npm packages
+echo "[3/6] Cai npm packages..."
 npm install
 
-# 4. Cài Playwright browsers
-echo "[4/5] Cài Playwright Chromium..."
+# 4. Playwright Chromium
+echo "[4/6] Cai Playwright Chromium..."
 npx playwright install chromium
 
-# 5. Tạo file .env
+# 5. Tao thu muc secrets
+echo "[5/6] Tao thu muc..."
+mkdir -p secrets browser-data
+
+# 6. .env
 if [ ! -f .env ]; then
   cp .env.example .env
-  echo "[5/5] Đã tạo file .env - CẦN SỬA API KEY!"
-  echo ""
-  echo "⚠️  Sửa file .env:"
-  echo "   nano .env"
-  echo "   - Điền ANTHROPIC_API_KEY"
-  echo "   - Điền OWNER_ZALO_NAME"
+  echo "[6/6] Da tao file .env"
 else
-  echo "[5/5] File .env đã tồn tại"
+  echo "[6/6] File .env da ton tai"
 fi
 
-# 6. Tạo systemd service
+# Tao systemd service
 echo ""
-echo "Tạo systemd service..."
+echo "Tao systemd service..."
 WORK_DIR=$(pwd)
 sudo tee /etc/systemd/system/zalo-bot.service > /dev/null << EOF
 [Unit]
-Description=Zalo Claude Bot
+Description=Zalo Claude Bot v2
 After=network.target
 
 [Service]
@@ -68,13 +65,23 @@ EOF
 sudo systemctl daemon-reload
 
 echo ""
-echo "=== CÀI ĐẶT XONG ==="
+echo "=== CAI DAT XONG ==="
 echo ""
-echo "Các bước tiếp theo:"
-echo "1. Sửa file .env:     nano .env"
-echo "2. Đăng nhập Zalo:    npm run login"
-echo "   (Quét QR trên điện thoại Zalo phụ)"
-echo "3. Test thử:          npm start"
-echo "4. Chạy nền 24/7:     sudo systemctl enable --now zalo-bot"
-echo "5. Xem log:           sudo journalctl -u zalo-bot -f"
+echo "Cac buoc tiep theo:"
+echo "1. Sua file .env:           nano .env"
+echo "   - Dien ANTHROPIC_API_KEY"
+echo "   - Dien OWNER_ZALO_NAME"
+echo ""
+echo "2. Google Sheets (tuy chon):"
+echo "   - Tao Service Account: console.cloud.google.com"
+echo "   - Bat Google Sheets API + Google Drive API"
+echo "   - Tai JSON key -> secrets/service_account.json"
+echo "   - Share cac Google Sheets cho email service account"
+echo ""
+echo "3. Dang nhap Zalo:          npm run login"
+echo "   (Quet QR tren dien thoai Zalo phu)"
+echo ""
+echo "4. Test thu:                npm start"
+echo "5. Chay nen 24/7:           sudo systemctl enable --now zalo-bot"
+echo "6. Xem log:                 sudo journalctl -u zalo-bot -f"
 echo ""

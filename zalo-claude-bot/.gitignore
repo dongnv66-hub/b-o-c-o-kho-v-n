@@ -2,3 +2,4 @@ node_modules/
 browser-data/
 chat-history.json
 .env
+secrets/

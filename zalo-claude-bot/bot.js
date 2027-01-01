@@ -4,28 +4,41 @@ const path = require('path');
 const fs = require('fs');
 require('dotenv').config();
 
+const { SheetsClient } = require('./sheets-client');
+const { TOOL_DEFINITIONS, executeTools } = require('./tools');
+
 const DATA_DIR = path.resolve(process.env.BROWSER_DATA_DIR || './browser-data');
 const OWNER_NAME = process.env.OWNER_ZALO_NAME || '';
 const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-4-20250514';
 const HISTORY_FILE = './chat-history.json';
+const SERVICE_ACCOUNT_PATH = process.env.GOOGLE_SERVICE_ACCOUNT || './secrets/service_account.json';
+const TASK_QUEUE_SHEET_ID = process.env.TASK_QUEUE_SHEET_ID || '';
 
 const SYSTEM_PROMPT = `Bạn là trợ lý CEO của TCR Holdings - tập đoàn phân phối mỹ phẩm, nước hoa.
 CEO: Nguyễn Văn Đồng (anh Đồng). Giao tiếp: anh = CEO, em = bạn.
-Trả lời ngắn gọn, đúng trọng tâm, bằng tiếng Việt.
+Trả lời ngắn gọn, đúng trọng tâm, bằng tiếng Việt. Giữ tin nhắn ngắn phù hợp Zalo.
 
 Hệ thống công ty TCR:
-- TCR Distributing (phân phối chính)
-- Saka Beauty, Aura Link, RooCare (phân phối)
-- TTC (thương mại), TTC-FRA (XNK)
-- TCR Holdings (holding), ASTRID (brand)
+| Mã | Công ty | Vai trò |
+|---|---|---|
+| TCR-DIST | CT CP TCR Distributing | Phân phối chính |
+| SAKA | CT TNHH PP Saka Beauty | Phân phối |
+| AURA | CT TNHH TM & DV Aura Link | Phân phối |
+| ROOCARE | CT TNHH PP RooCare | Phân phối |
+| TTC | CT TNHH PT TM & DV TTC | Thương mại |
+| TTC-FRA | CT TNHH XNK & DV TTC-FRA | XNK |
+| HOLDINGS | CT CP TĐ TCR Holdings | Holding |
+| ASTRID | ASTRID - Công ty RooCare | Brand |
 
 Thương hiệu: Armaf, Hetras, Marvis, Vagisil, Dr.Althea, Deoklear, Dermedic, Proraso, Larive, DMD, Astrid, Manhae, Etiaxil, EL Ganso
 
-Quy tắc:
+Quy tắc QUAN TRỌNG:
 - LUÔN loại trừ "Kho hàng hóa" và "Kho hàng gửi bán" khỏi tính toán tồn kho
 - Khoản vay trung hạn cá nhân (38.61 tỷ) KHÔNG tính vào tổng dư nợ công ty
-- Trả lời ngắn, phù hợp với nhắn tin Zalo (không quá dài)
-- Nếu cần tra dữ liệu chi tiết, nói anh mở Claude app để em xử lý`;
+- Khi anh hỏi về số liệu tài chính, hãy dùng tools để đọc dữ liệu real-time từ Google Sheets
+- Nếu cần xử lý phức tạp (gửi email, truy vấn ERP, tạo báo cáo), dùng tool queue_task
+- Giữ tin nhắn ngắn gọn, chia nhỏ nếu dài
+- Số tiền format: X.XX tỷ hoặc X triệu`;
 
 class ZaloClaudeBot {
   constructor() {
@@ -35,6 +48,7 @@ class ZaloClaudeBot {
     this.processedMessages = new Set();
     this.chatHistory = this.loadHistory();
     this.running = true;
+    this.sheets = null;
   }
 
   loadHistory() {
@@ -56,8 +70,25 @@ class ZaloClaudeBot {
     } catch {}
   }
 
+  async initSheets() {
+    if (fs.existsSync(SERVICE_ACCOUNT_PATH)) {
+      try {
+        this.sheets = new SheetsClient(SERVICE_ACCOUNT_PATH, TASK_QUEUE_SHEET_ID);
+        await this.sheets.init();
+        console.log('[Sheets] Google Sheets connected');
+      } catch (e) {
+        console.error('[Sheets] Loi ket noi:', e.message);
+        this.sheets = null;
+      }
+    } else {
+      console.log('[Sheets] Khong tim thay service_account.json - chay khong co Sheets');
+    }
+  }
+
   async start() {
-    console.log('[Bot] Khởi động Zalo-Claude Bot...');
+    console.log('[Bot] Khoi dong Zalo-Claude Bot v2...');
+
+    await this.initSheets();
 
     this.browser = await chromium.launchPersistentContext(DATA_DIR, {
       headless: true,
@@ -67,19 +98,19 @@ class ZaloClaudeBot {
 
     this.page = this.browser.pages()[0] || await this.browser.newPage();
 
-    console.log('[Bot] Mở Zalo Web...');
+    console.log('[Bot] Mo Zalo Web...');
     await this.page.goto('https://chat.zalo.me/', { waitUntil: 'networkidle', timeout: 60000 });
 
     try {
       await this.page.waitForSelector('[data-id]', { timeout: 30000 });
-      console.log('[Bot] ✅ Đã đăng nhập Zalo Web');
+      console.log('[Bot] Da dang nhap Zalo Web');
     } catch {
-      console.error('[Bot] ❌ Chưa đăng nhập. Chạy: npm run login');
+      console.error('[Bot] Chua dang nhap. Chay: npm run login');
       await this.browser.close();
       process.exit(1);
     }
 
-    console.log('[Bot] Bắt đầu theo dõi tin nhắn...');
+    console.log('[Bot] Bat dau theo doi tin nhan...');
     this.pollMessages();
   }
 
@@ -88,7 +119,7 @@ class ZaloClaudeBot {
       try {
         await this.checkNewMessages();
       } catch (e) {
-        console.error('[Bot] Lỗi poll:', e.message);
+        console.error('[Bot] Loi poll:', e.message);
         await this.reconnect();
       }
       await this.sleep(3000);
@@ -122,7 +153,7 @@ class ZaloClaudeBot {
   }
 
   async handleConversation(conv) {
-    console.log(`[Bot] Tin nhắn mới từ: ${conv.name}`);
+    console.log(`[Bot] Tin nhan moi tu: ${conv.name}`);
 
     const convElement = await this.page.$(`[data-id="${conv.id}"]`);
     if (!convElement) return;
@@ -152,10 +183,10 @@ class ZaloClaudeBot {
 
     for (const msg of newMessages) {
       this.processedMessages.add(msg.id);
-      console.log(`[Bot] Nhận: "${msg.text}"`);
+      console.log(`[Bot] Nhan: "${msg.text}"`);
 
       const reply = await this.askClaude(msg.text);
-      console.log(`[Bot] Trả lời: "${reply.slice(0, 100)}..."`);
+      console.log(`[Bot] Tra loi: "${reply.slice(0, 100)}..."`);
 
       await this.sendZaloMessage(reply);
     }
@@ -165,20 +196,53 @@ class ZaloClaudeBot {
     this.chatHistory.push({ role: 'user', content: userMessage });
 
     try {
-      const response = await this.claude.messages.create({
-        model: CLAUDE_MODEL,
-        max_tokens: 1024,
-        system: SYSTEM_PROMPT,
-        messages: this.chatHistory.slice(-20),
-      });
+      const tools = this.sheets ? TOOL_DEFINITIONS : [];
+      let messages = this.chatHistory.slice(-20);
+      let maxIterations = 5;
 
-      const reply = response.content[0].text;
-      this.chatHistory.push({ role: 'assistant', content: reply });
-      this.saveHistory();
-      return reply;
+      while (maxIterations-- > 0) {
+        const response = await this.claude.messages.create({
+          model: CLAUDE_MODEL,
+          max_tokens: 2048,
+          system: SYSTEM_PROMPT,
+          messages,
+          ...(tools.length > 0 ? { tools } : {}),
+        });
+
+        if (response.stop_reason === 'tool_use') {
+          const toolBlocks = response.content.filter(b => b.type === 'tool_use');
+
+          messages.push({ role: 'assistant', content: response.content });
+
+          const toolResults = [];
+          for (const toolBlock of toolBlocks) {
+            console.log(`[Tool] Calling: ${toolBlock.name}`);
+            const result = await executeTools(toolBlock.name, toolBlock.input, this.sheets);
+            toolResults.push({
+              type: 'tool_result',
+              tool_use_id: toolBlock.id,
+              content: result,
+            });
+          }
+
+          messages.push({ role: 'user', content: toolResults });
+          continue;
+        }
+
+        const textContent = response.content
+          .filter(b => b.type === 'text')
+          .map(b => b.text)
+          .join('\n');
+
+        this.chatHistory.push({ role: 'assistant', content: textContent });
+        this.saveHistory();
+        return textContent || 'Em da xu ly xong.';
+      }
+
+      return 'Em dang xu ly nhieu buoc, vui long doi...';
     } catch (e) {
-      console.error('[Claude] Lỗi API:', e.message);
-      return 'Em gặp lỗi kết nối Claude. Anh thử lại sau nhé.';
+      console.error('[Claude] Loi API:', e.message);
+      return 'Em gap loi ket noi. Anh thu lai sau nhe.';
     }
   }
 
@@ -187,7 +251,7 @@ class ZaloClaudeBot {
     for (const chunk of chunks) {
       const input = await this.page.$('[data-id="composer"] [contenteditable], [class*="input-message"] [contenteditable], #input_message, [contenteditable="true"]');
       if (!input) {
-        console.error('[Bot] Không tìm thấy ô nhập tin nhắn');
+        console.error('[Bot] Khong tim thay o nhap tin nhan');
         return;
       }
       await input.click();
@@ -216,13 +280,13 @@ class ZaloClaudeBot {
   }
 
   async reconnect() {
-    console.log('[Bot] Đang reconnect...');
+    console.log('[Bot] Dang reconnect...');
     try {
       await this.page.reload({ waitUntil: 'networkidle', timeout: 30000 });
       await this.page.waitForSelector('[data-id]', { timeout: 15000 });
-      console.log('[Bot] ✅ Reconnect thành công');
+      console.log('[Bot] Reconnect thanh cong');
     } catch {
-      console.log('[Bot] Thử lại sau 30s...');
+      console.log('[Bot] Thu lai sau 30s...');
       await this.sleep(30000);
     }
   }
@@ -234,7 +298,7 @@ class ZaloClaudeBot {
   async stop() {
     this.running = false;
     if (this.browser) await this.browser.close();
-    console.log('[Bot] Đã dừng.');
+    console.log('[Bot] Da dung.');
   }
 }
 
